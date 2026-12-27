@@ -143,7 +143,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="view">
 <div class="inner">
   <header>
-    <div class="kicker">Testversion 56</div>
+    <div class="kicker">Testversion 57</div>
     <h1>Windkanal für Läufer</h1>
   </header>
 
@@ -207,7 +207,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>Mindestabstand</dt>
       <dd>Wie dicht ein Pacer an dich oder einen anderen Läufer heran darf, hängt vom seitlichen Versatz ab (Mitte zu Mitte):
         <span style="display:block;margin-top:4px">unter 25 cm seitlich: mindestens 1,4 m längs<br>25 bis 45 cm: mindestens 0,5 m<br>45 bis 60 cm: mindestens 0,3 m<br>ab 60 cm: nebeneinander möglich</span>
-        Die 1,4 m passen auch zum Beinschwung der Figuren: Bei 3:00 min/km bleiben zwischen deinen Beinen und denen des Vordermanns 9 bis 19 cm Platz, je nach Takt. Bei 1,2 m ist es selbst im besten Takt nur etwa 1 cm, das geht in echt nur leicht seitlich versetzt. Die Pacer in deiner Spur laufen deshalb im günstigsten Takt. Die 1,4 m direkt hintereinander stammen aus dem Drohnenvideo der INEOS 1:59 Challenge: So weit liefen Kipchoge und der Pacer vor ihm auseinander, weil die Füße bei diesem Tempo weit nach vorn und hinten schwingen. Die Aufstellungen aus den Studien (1,2 und 1,3 m) bleiben als Knöpfe erhalten, auch wenn sie die Regel unterschreiten. Seitlich um 28 bis 31 cm versetzt liefen die Pacer dort nur 0,53 m hintereinander. Die Stufe 45 bis 60 cm ist eine eigene Annahme.</dd>
+        Die 1,4 m passen auch zum Beinschwung der Figuren: Bei 3:00 min/km bleiben zwischen deinen Beinen und denen des Vordermanns 9 bis 19 cm Platz, je nach Takt. Bei 1,2 m ist es selbst im besten Takt nur etwa 1 cm, das geht in echt nur leicht seitlich versetzt. Die Pacer in deiner Spur laufen deshalb im günstigsten Takt. Die 1,4 m direkt hintereinander stammen aus dem Drohnenvideo der INEOS 1:59 Challenge: So weit liefen Kipchoge und der Pacer vor ihm auseinander, weil die Füße bei diesem Tempo weit nach vorn und hinten schwingen. Die Aufstellungen aus den Studien (1,2 und 1,3 m) bleiben als Knöpfe erhalten, auch wenn sie die Regel unterschreiten. Verschiebst du dort einen Pacer, springt er auf den nächsten erlaubten Platz. Ist ein Zug gesperrt, steht oben der Grund, und wer im Weg ist, bekommt einen orangen Ring. Seitlich um 28 bis 31 cm versetzt liefen die Pacer dort nur 0,53 m hintereinander. Die Stufe 45 bis 60 cm ist eine eigene Annahme.</dd>
       <dt>Beste Aufstellungen</dt>
       <dd>Unter „Aufstellung“ wählst du mit den Zahlen 1 bis 10 die beste gefundene Aufstellung mit so vielen Pacern, wahlweise nur vor dir oder auch hinter dir. Gefunden hat sie eine Suche mit der Abstandsregel: Für jeden weiteren Pacer wurde jeder erlaubte Platz im 20-cm-Raster probiert, danach wurden alle Pacer noch einmal verschoben. Es ist deshalb die beste Aufstellung, die schrittweise entsteht, nicht sicher die beste überhaupt.
         <span style="display:block;margin-top:4px">Nur vor dir: 57, 68, 72, 74, 75, 76, 76, 75, 76, 76 % für 1 bis 10 Pacer.<br>Auch hinter dir: 57, 68, 77, 84, 86, 88, 89, 90, 91, 92 %.</span>
@@ -488,7 +488,7 @@ let SETTLE=3000;                     // Schritte, bis sich die Strömung beruhig
 let sim={ux:new Float32Array(NX*NY),uy:new Float32Array(NX*NY).fill(PAR.U),body:new Uint8Array(NX*NY)};
 const me={x:MX,y:MY,a:A,b:B};
 const MAXP=10;                         // höchstens zehn Pacemaker
-let pacers=[], sel=-1, paused=false, preset="f1";
+let pacers=[], sel=-1, paused=false, preset="p14";
 // ---- Messung im Web Worker: erst grob, dann fein --------------------------
 // Grob: halbe Auflösung (6 cm). Ein Viertel der Zellen und halb so viele Schritte: nach etwa einer Sekunde steht
 // eine erste Schätzung, und das grobe Feld dient als Startfeld der feinen Rechnung.
@@ -654,7 +654,8 @@ document.addEventListener("visibilitychange",()=>post({cmd:"pause",on:paused||do
 const mk=(vor,seit)=>({x:MX+seit/DX,y:MY-vor/DX,a:A,b:B});
 const PRESETS=[
   {k:"solo",t:"Allein",p:[]},
-  {k:"f1",t:"1 vorn",p:[[1.2,0]],note:"Studien: 70 und 53 % · Mitte 61 %"},
+  {k:"p14",t:"1 vorn, 1,4 m",p:[[1.4,0]],note:"Direkt hinter dem Pacer · etwa ± 7 Punkte"},
+  {k:"f1",t:"1 vorn, 1,2 m",p:[[1.2,0]],note:"Studien: 70 und 53 % · Mitte 61 %"},
   {k:"f2",t:"vorn + hinten",p:[[1.2,0],[-1.2,0]],note:"Studien: 76 und 62 % · Mitte 69 %"},
   {k:"f3",t:"2 vorn, Lücke",p:[[1.2,-0.35],[1.2,0.35]],note:"Studien: 41 und 42 %"},
   {k:"f4",t:"vorn + seitlich",p:[[1.2,0],[0,-0.7],[0,0.7]],note:"Studie: 33 % weniger"},
@@ -719,36 +720,37 @@ function loadPreset(k){const P=PRESETS.find(p=>p.k===k);
   if(P.big&&sizeIx===0){pacers=[]; setZoom(1); fieldMsg=0;}   // Formation passt nur ins große Feld
   preset=k; pacers=P.p.map(q=>mk(q[0],q[1])); sel=-1; apply(); ui();}
 // Mindestabstand längs (Mitte zu Mitte) je nach seitlichem Versatz.
-// Unter 25 cm laufen die Füße in einer Spur: 1 m nach Pugh 1970. Die Stufe 25–45 cm stützt sich auf die INEOS-Formation
+// Unter 25 cm laufen die Füße in einer Spur: 1,4 m nach dem Drohnenvideo der INEOS 1:59 Challenge. Die Stufe 25–45 cm stützt sich auf die INEOS-Formation
 // (dort 0,53 m längs bei 0,28 bis 0,31 m seitlich), die Stufe 45–60 cm ist eine eigene Annahme.
 const GAPS=[[0.25,1.4],[0.45,0.5],[0.6,0.3]];
 const minGap=w=>{for(const [lim,g] of GAPS) if(w<lim) return g; return 0;};
 const cm=v=>Math.round(v*100);
 // Liefert null, wenn q frei ist, sonst den Grund. skip = Index des Pacers, der gerade bewegt wird (−1 für einen neuen).
+let near=[], foul=[];   // near: wer der zuletzt geprüften Stelle zu nah ist (0 = du), foul: davon gerade orange markiert
 function check(q,skip){
-  if(q.x<A+1||q.x>NX-A-2||q.y<B+14||q.y>NY-B-16) return "Rand des Felds erreicht.";
+  near=[]; let why=null;
+  if(q.x<A+1||q.x>NX-A-2||q.y<B+14||q.y>NY-B-16) return "ist der Rand des Felds.";
   const all=[me].concat(pacers);
   for(let i=0;i<all.length;i++){
     if(skip>=0&&i===skip+1) continue;
     const o=all[i], w=cm(Math.abs(o.x-q.x)*DX)/100, d=cm(Math.abs(o.y-q.y)*DX)/100, g=minGap(w);
     const overlap=Math.abs(o.x-q.x)<2*A+1&&Math.abs(o.y-q.y)<2*B+1;
     if(d<g-1e-9||overlap){
-      const wer=i===0?"dir":"einem anderen Pacer";
-      return w<0.25?"Zu dicht an "+wer+": hintereinander mindestens 1,4 m."
-                  :"Zu dicht an "+wer+": bei "+cm(w)+" cm seitlich mindestens "+de(g,1)+" m längs.";
+      near.push(i);
+      why=why||"zu dicht an "+(i===0?"dir":"einem Pacer")+": "+de(d,1)+" m längs, nötig sind "+de(g,1)+" m.";
     }
   }
-  return null;
+  return why;
 }
-const free=(q,skip)=>!check(q,skip);
 let note="", noteN=0;
 let warnT=0;
 const HINT="Pfeile verschieben um 10 cm.";
 function warn(t){const w=$("toast"); clearTimeout(warnT);   // Warnung als Banner oben am Bildschirm
   if(t){w.textContent="⚠ "+t; w.classList.add("show"); warnT=setTimeout(()=>warn(null),3500);}
-  else w.classList.remove("show");}
+  else {w.classList.remove("show"); foul=[];}}
 function block(q,skip,btn){const r=pacers.length>=MAXP&&skip<0?"Höchstens "+MAXP+" Pacer.":check(q,skip);
-  if(r){warn(r);
+  if(r){const wo={nU:"Nach vorn ",nD:"Nach hinten ",nL:"Nach links ",nR:"Nach rechts "}[btn&&btn.id]||""; foul=near;
+    warn(wo?wo+r:/^ist/.test(r)?"Rand des Felds erreicht.":r[0].toUpperCase()+r.slice(1));
     if(btn){btn.classList.remove("nope"); void btn.offsetWidth; btn.classList.add("nope");}}
   else {noteN=0; warn(null);}   // erfolgreicher Zug löscht die alte Warnung
   readout(); return !r;}
@@ -779,14 +781,16 @@ const cell=ev=>{const r=cv.getBoundingClientRect();return [(ev.clientX-r.left)/r
 // Trefferfläche wächst mit, wenn das Feld klein dargestellt wird (mindestens 16 Bildpunkte Rand für den Finger)
 function hit(x,y){const pad=Math.max(4,16*NX/cv.getBoundingClientRect().width); let best=-1,bd=1e9;
   pacers.forEach((q,i)=>{const dx=Math.abs(q.x-x),dy=Math.abs(q.y-y); if(dx<A+pad&&dy<B+pad&&dx+dy<bd){bd=dx+dy;best=i;}}); return best;}
-let dragging=-1, moved=false;
+let dragging=-1, moved=false, grab=null;   // grab: wo der Finger aufsetzte und wo der Pacer da stand
 cv.addEventListener("touchstart",ev=>{const t=ev.touches[0];if(hit(...cell(t))>=0)ev.preventDefault();},{passive:false});
 cv.addEventListener("touchmove",ev=>{if(dragging>=0)ev.preventDefault();},{passive:false});
 cv.addEventListener("pointerdown",ev=>{const [x,y]=cell(ev);dragging=hit(x,y);moved=false;
-  if(dragging>=0){sel=dragging;try{cv.setPointerCapture(ev.pointerId);}catch(e){}ui();}});
-cv.addEventListener("pointermove",ev=>{if(dragging<0)return;const [cx,cy]=cell(ev),q=pacers[dragging],n={x:snap(cx,MX),y:snap(cy,MY),a:A,b:B};
+  if(dragging>=0){sel=dragging;grab={x,y,px:pacers[sel].x,py:pacers[sel].y};try{cv.setPointerCapture(ev.pointerId);}catch(e){}ui();}});
+cv.addEventListener("pointermove",ev=>{if(dragging<0)return;const [cx,cy]=cell(ev),q=pacers[dragging],dx=cx-grab.x,dy=cy-grab.y;
+  if(!moved&&Math.hypot(dx,dy)*cv.getBoundingClientRect().width/NX<4) return;   // Zittern beim Antippen ist noch kein Ziehen
+  moved=true; const n={x:snap(grab.px+dx,MX),y:snap(grab.py+dy,MY),a:A,b:B};
   if(n.x===q.x&&n.y===q.y) return;
-  if(block(n,dragging)){q.x=n.x;q.y=n.y;moved=true;preset="";apply();ui();}});
+  if(block(n,dragging)){q.x=n.x;q.y=n.y;preset="";apply();ui();}});
 const drop=()=>{dragging=-1;};
 cv.addEventListener("pointerup",drop); cv.addEventListener("pointercancel",drop);
 cv.addEventListener("click",ev=>{if(moved){moved=false;return;}const [x,y]=cell(ev);const h=hit(x,y);
@@ -794,7 +798,11 @@ cv.addEventListener("click",ev=>{if(moved){moved=false;return;}const [x,y]=cell(
   const n={x:snap(x,MX),y:snap(y,MY),a:A,b:B};
   if(block(n,-1)){pacers.push(n);sel=pacers.length-1;preset="";apply();showTab("pacer");ui();}});
 const snap=(v,o)=>o+Math.round((v-o)*DX*10)/10/DX;      // auf volle 10 cm Abstand zu dir
-function nudge(dx,dy,btn){const q=pacers[sel];if(!q)return;const n={x:dx?snap(q.x+dx*0.1/DX,MX):q.x,y:dy?snap(q.y+dy*0.1/DX,MY):q.y,a:A,b:B};
+function nudge(dx,dy,btn){const q=pacers[sel];if(!q)return;
+  const at=k=>({x:dx?snap(q.x+dx*k*0.1/DX,MX):q.x,y:dy?snap(q.y+dy*k*0.1/DX,MY):q.y,a:A,b:B}); let n=at(1);
+  // Studienknöpfe stehen teils enger als die Regel (1,2 m). Mit einzelnen 10-cm-Schritten käme der Pacer dort nie heraus,
+  // deshalb springt der Pfeil auf den ersten erlaubten Platz in seiner Richtung.
+  if(check(q,sel)) for(let k=2;k<=6&&check(n,sel);k++) if(!check(at(k),sel)) n=at(k);
   if(block(n,sel,btn)){q.x=n.x;q.y=n.y;preset="";apply();ui();}}
 $("nU").onclick=()=>nudge(0,-1,$("nU")); $("nD").onclick=()=>nudge(0,1,$("nD")); $("nL").onclick=()=>nudge(-1,0,$("nL")); $("nR").onclick=()=>nudge(1,0,$("nR"));
 $("del").onclick=()=>{if(sel<0)return;pacers.splice(sel,1);sel=-1;preset=pacers.length?"":"solo";apply();ui();};
@@ -974,11 +982,13 @@ function draw(k){
     segs[airClass(road,calm?1:s,v)+(Math.min(age,left)<FADE?3:0)].push((x-u*26*cf)*S,Y(y-v*26*cf),x*S,Y(y));
   }
   strokeSegs(ctx,road,3);
+  drawScale();
   // Läufer
   [me].concat(pacers).forEach((q,i)=>{
     const X=q.x*S, Y=q.y*S;
     ctx.fillStyle=i===0?"#dba84a":"#aab8c8"; ctx.beginPath(); ctx.ellipse(X,Y,q.a*S,q.b*S,0,0,7); ctx.fill();
     ctx.fillStyle=i===0?"#8a6410":"#6c7c8e"; ctx.beginPath(); ctx.arc(X,Y,3.3*S,0,7); ctx.fill();
+    if(foul.includes(i)){ctx.strokeStyle="#ff9a4d";ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(X,Y,q.a*S+8,q.b*S+8,0,0,7);ctx.stroke();}
     if(i>0&&i-1===sel){ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(X,Y,q.a*S+7,q.b*S+7,0,0,7);ctx.stroke();}
     if(M.shown&&!vortex&&Math.abs(relKmh())>=3&&(i===0||(rev?q.y-MY:MY-q.y)*DX>-0.3)){const p=100*(M.rel[i+1]-1);   // Läufer im Windschatten hinter dir (bei Wind von hinten: vor dir) sind durchlässig gerechnet, ihr eigener Wert wäre irreführend
       ctx.font="700 "+((i===0?13:11)/cssScale)+"px system-ui,sans-serif";ctx.textAlign="center";ctx.fillStyle=i===0?"#f3c86a":"#e8edf3";   // du in Gold und etwas größer
@@ -1002,7 +1012,11 @@ function drawGrid(){
     lines(10,i=>i===0,"rgba(200,215,235,"+0.36*k+")",1.2);
     lines(1e6,i=>i!==0,"rgba(219,168,74,"+0.60*Math.min(1.5,k)+")",1.6);     // Nulllinien durch dich
   }
-  // Beschriftung: links der Abstand nach vorn (+) und hinten (−), oben der Abstand zur Seite
+}
+// Beschriftung: links der Abstand nach vorn (+) und hinten (−), oben der Abstand zur Seite. Kommt nach den Luftteilchen,
+// sonst macht ein Strich quer über dem Minus daraus ein Plus.
+function drawScale(){
+  const W=cv.width,H=cv.height,x0=MX*S,y0=MY*S,d=0.1/DX*S;
   const fs=13/cssScale; ctx.font="700 "+fs+"px system-ui,sans-serif"; ctx.textBaseline="middle";
   const tag=(t,x,y,al)=>{const w=ctx.measureText(t).width+fs*0.6, bx=al==="left"?x:x-w/2;
     ctx.fillStyle="rgba(10,19,32,.78)"; ctx.fillRect(bx,y-fs*0.7,w,fs*1.4);
@@ -1465,11 +1479,7 @@ function drawSide(n){
     if(grid===2){cS.strokeStyle="rgba(200,215,235,.10)"; cS.beginPath();
       for(let m=-40;m<=40;m++){const X=(YME-m*0.1/DXS)*S2; cS.moveTo(X,0); cS.lineTo(X,gy);} cS.stroke();}
     for(let h=0.5;h<3.2;h+=0.5){const Y=gy-h*k; cS.strokeStyle="rgba(200,215,235,.22)"; cS.beginPath(); cS.moveTo(0,Y); cS.lineTo(cvS.width,Y); cS.stroke();}
-    cS.font="700 22px system-ui,sans-serif"; cS.textBaseline="middle";
-    const tag=(t,x,y,al)=>{const w=cS.measureText(t).width+12, bx=al==="left"?x:x-w/2; cS.fillStyle="rgba(10,19,32,.78)"; cS.fillRect(bx,y-15,w,30); cS.fillStyle="#e8edf3"; cS.textAlign=al; cS.fillText(t,al==="left"?x+6:x,y+1);};
-    for(let m=-3;m<=3;m++){const X=(YME-m/DXS)*S2; if(X<40||X>cvS.width-40) continue; tag(m===0?"0":(m>0?"+":"−")+Math.abs(m)+" m",X,20,"center");}
-    for(let h=0.5;h<3.2;h+=0.5) tag(de(h,1)+" m",4,gy-h*k,"left");
-    cS.textBaseline="alphabetic";}
+  }
   // Luftteilchen
   if(showAir){
     const len=17*Math.min(1.5,sp.air), h=n*sp.air/2;
@@ -1484,6 +1494,12 @@ function drawSide(n){
     }
     strokeSegs(cS,road,2.4);
   }
+  if(grid){const k=S2/DXS;   // Meterzahlen erst jetzt, sonst liegen Teilchenstriche darüber
+    cS.font="700 22px system-ui,sans-serif"; cS.textBaseline="middle";
+    const tag=(t,x,y,al)=>{const w=cS.measureText(t).width+12, bx=al==="left"?x:x-w/2; cS.fillStyle="rgba(10,19,32,.78)"; cS.fillRect(bx,y-15,w,30); cS.fillStyle="#e8edf3"; cS.textAlign=al; cS.fillText(t,al==="left"?x+6:x,y+1);};
+    for(let m=-3;m<=3;m++){const X=(YME-m/DXS)*S2; if(X<40||X>cvS.width-40) continue; tag(m===0?"0":(m>0?"+":"−")+Math.abs(m)+" m",X,20,"center");}
+    for(let h=0.5;h<3.2;h+=0.5) tag(de(h,1)+" m",4,gy-h*k,"left");
+    cS.textBaseline="alphabetic";}
   // Läufer: erst die außerhalb der Schnittebene (blass, als ganze Ebene), dann die in der Ebene, du zuletzt
   const L=sideRunners(), out=L.filter(r=>Math.abs(r.lat)>=SLICE), inn=L.filter(r=>Math.abs(r.lat)<SLICE).sort((a,b)=>(a.me?1:0)-(b.me?1:0));
   // je weiter seitlich, desto stärker zum Hintergrund hin abgedunkelt (deckend gezeichnet: schneller als eine durchscheinende Ebene)
@@ -1607,7 +1623,7 @@ function loop(now){
     if(frame++%6===0) readout();
   }
 }
-sendSetup(); loadPreset("f1"); setWind(0); setPace(180); setCad(180); setKg(BODY.m); setCm(BODY.h); setFps(0); setView(false); loop();
+sendSetup(); loadPreset("p14"); setWind(0); setPace(180); setCad(180); setKg(BODY.m); setCm(BODY.h); setFps(0); setView(false); loop();
 </script>
 </body>
 </html>
