@@ -42,6 +42,8 @@ h2{font:700 1.2rem var(--display);margin:0 0 10px;text-wrap:balance}
 p{margin:0 0 10px;max-width:70ch}
 .small{font-size:.83rem;color:var(--muted)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.viewbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:420px;margin:-6px auto;padding:6px 0;background:var(--paper)}
+.viewbar button{min-height:40px}
 .stage{position:relative;border-radius:14px;overflow:hidden;background:#0a1320;line-height:0;max-width:420px;width:100%;margin:auto}
 canvas{width:100%;height:auto;display:block}
 #busy{position:absolute;left:0;top:0;height:4px;width:0;background:var(--gold);pointer-events:none}
@@ -82,6 +84,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;touch-action:pan-x;overscroll-behavior:contain}
 .chips button{flex:none}
 .row{display:flex;gap:6px;align-items:center}
+.row[hidden]{display:none}
+.fpsl{margin-left:auto} #figRow[hidden]+.fpsl{margin-left:0}
+@media (max-width:389px){#figRow button{padding:8px 5px}}
 .row .sq{width:42px;height:38px;padding:0;font-size:1rem;flex:none}
 .prow{display:flex;gap:12px;align-items:flex-start}
 .dpad{flex:none;display:grid;grid-template-columns:44px 44px 44px;grid-template-rows:38px 38px;gap:5px;
@@ -130,10 +135,14 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="view">
 <div class="inner">
   <header>
-    <div class="kicker">Testversion 49</div>
+    <div class="kicker">Testversion 50</div>
     <h1>Windkanal für Läufer</h1>
   </header>
 
+  <div class="viewbar" role="group" aria-label="Ansicht">
+    <button type="button" id="vTop" aria-pressed="true">Von oben</button>
+    <button type="button" id="vSide" aria-pressed="false">Von der Seite</button>
+  </div>
   <div class="stage">
     <canvas id="cv" width="768" height="1440" aria-label="Draufsicht auf die Läufer im Luftstrom"></canvas>
     <canvas id="cvS" width="1125" height="582" hidden aria-label="Seitenansicht: Läufer im Längsschnitt mit Luftströmung"></canvas>
@@ -175,7 +184,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>Fahrtwind und mitgerissene Luft</dt>
       <dd>Beides ist dieselbe Strömung, nur anders betrachtet. Unter „Bild“ wechselst du die Sicht. Bei „Fahrtwind“ stehst du still und die Luft strömt an dir vorbei. Bei „Mitgerissene Luft“ steht die Luft, und du siehst, was die Läufer mit ihr machen: Vorn schieben sie sie weg, hinter sich reißen sie sie mit. Die dunkle, ruhige Zone der einen Sicht ist der Sog der anderen.</dd>
       <dt>Seitenansicht</dt>
-      <dd>Unter „Bild“ schaltest du auf „Von der Seite“. Gezeigt wird ein senkrechter Schnitt längs der Laufrichtung durch dich, mit laufenden Figuren, je nach Gerät in Echtzeit oder leichter Zeitlupe. Unten rechts stehen die Zeitlupe und die Bilder pro Sekunde. Mit dem kleinen Drehrad „Bilder/s“ unter „Bild“ lässt sich die Bildrate begrenzen. Wind ändert den Schrittrhythmus der Figuren nicht, nur das Tempo der Luftteilchen. Die Luft ist dafür eigens gerechnet, mit bewegten Armen und Beinen und einer Straße, die mit deinem Lauftempo unter dir durchläuft. Weil in einem Längsschnitt kein Weg seitlich um die Läufer herum frei ist, lässt ein schwacher Druckausgleich Luft aus der Ebene entweichen. Ohne ihn würde die Luft mit doppeltem Tempo über die Köpfe schießen. Diese Rechnung ist nicht geeicht und dient dem Bild. Die Zahlen oben kommen weiter aus der Draufsicht. Pacer, die höchstens 20 cm seitlich versetzt laufen, stehen voll in der Schnittebene. Weiter seitlich versetzte bremsen die Luft in diesem Bild nur teilweise: bei 30 cm zu zwei Dritteln, bei 60 cm zu einem Drittel, ab 90 cm gar nicht mehr. Sie sind entsprechend blasser gezeichnet. Diese Abstufung ist eine eigene Annahme.</dd>
+      <dd>Über dem Bild schaltest du auf „Von der Seite“. Gezeigt wird ein senkrechter Schnitt längs der Laufrichtung durch dich, mit laufenden Figuren, je nach Gerät in Echtzeit oder leichter Zeitlupe. Unten rechts stehen die Zeitlupe und die Bilder pro Sekunde. Mit dem kleinen Drehrad „Bilder/s“ unter „Bild“ lässt sich die Bildrate begrenzen. Wind ändert den Schrittrhythmus der Figuren nicht, nur das Tempo der Luftteilchen. Die Luft ist dafür eigens gerechnet, mit bewegten Armen und Beinen und einer Straße, die mit deinem Lauftempo unter dir durchläuft. Weil in einem Längsschnitt kein Weg seitlich um die Läufer herum frei ist, lässt ein schwacher Druckausgleich Luft aus der Ebene entweichen. Ohne ihn würde die Luft mit doppeltem Tempo über die Köpfe schießen. Diese Rechnung ist nicht geeicht und dient dem Bild. Die Zahlen oben kommen weiter aus der Draufsicht. Pacer, die höchstens 20 cm seitlich versetzt laufen, stehen voll in der Schnittebene. Weiter seitlich versetzte bremsen die Luft in diesem Bild nur teilweise: bei 30 cm zu zwei Dritteln, bei 60 cm zu einem Drittel, ab 90 cm gar nicht mehr. Sie sind entsprechend blasser gezeichnet. Diese Abstufung ist eine eigene Annahme.</dd>
       <dt>Laufstil der Figuren</dt>
       <dd>Der schnelle Laufstil ist aus einer Zeitlupenaufnahme von Eliud Kipchoge bei 2:52 min/km ausgemessen: Oberschenkel von 29° hinter bis 55° vor der Senkrechten, Knie bis 144° gebeugt, Ferse fast am Gesäß, Bodenkontakt 26 % des Doppelschritts. Der Oberarm pendelt hinter der Senkrechten. Für langsames Laufen gibt es keine solche Messung, dort gelten eigene Annahmen nach den Spitzenwerten von Fukuchi et al. Dazwischen wird nach Tempo gemischt.</dd>
       <dt>Schrittfrequenz</dt>
@@ -261,23 +270,21 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
     <input type="hidden" id="pace" value="180"><input type="hidden" id="wind" value="0">
   </div>
   <div class="pane" id="pane-view" hidden>
-    <div class="row">
-      <button type="button" id="vTop" aria-pressed="true">Von oben</button>
-      <button type="button" id="vSide" aria-pressed="false">Von der Seite</button>
-      <span class="small" style="font-weight:700;margin-left:auto">Bilder/s</span>
-      <div class="wcell" style="flex:0 0 62px;padding:0"><div id="wFps"></div></div>
-    </div>
-    <div class="row" id="slowRow" style="margin-top:8px">
+    <div class="row" id="slowRow" style="margin-bottom:8px" hidden>
       <span class="small" style="font-weight:700">Zeitlupe</span>
       <button type="button" data-s="0" aria-pressed="true">Auto</button>
       <button type="button" data-s="1" aria-pressed="false">Echtzeit</button>
       <button type="button" data-s="1.5" aria-pressed="false">×1,5</button>
       <button type="button" data-s="2" aria-pressed="false">×2</button>
     </div>
-    <div class="row" id="figRow" style="margin-top:8px" hidden>
-      <span class="small" style="font-weight:700">Figuren</span>
-      <button type="button" data-f="0" aria-pressed="true">aktuell</button>
-      <button type="button" data-f="1" aria-pressed="false">erste Fassung</button>
+    <div class="row" style="flex-wrap:wrap">
+      <div class="row" id="figRow" hidden>
+        <span class="small" style="font-weight:700">Figuren</span>
+        <button type="button" data-f="0" aria-pressed="true">aktuell</button>
+        <button type="button" data-f="1" aria-pressed="false">erste Fassung</button>
+      </div>
+      <span class="small fpsl" style="font-weight:700">Bilder/s</span>
+      <div class="wcell" style="flex:0 0 62px;padding:0"><div id="wFps"></div></div>
     </div>
     <div class="row" style="margin-top:8px">
       <button type="button" id="vTunnel" aria-pressed="true">Fahrtwind</button>
@@ -741,7 +748,9 @@ document.querySelectorAll("#slowRow [data-s]").forEach(b=>b.onclick=()=>{slowMod
   document.querySelectorAll("#slowRow [data-s]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));});
 document.querySelectorAll("#figRow [data-f]").forEach(b=>b.onclick=()=>{oldFig=b.dataset.f==="1";
   document.querySelectorAll("#figRow [data-f]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));});
-$("vTop").onclick=()=>enterSide(false); $("vSide").onclick=()=>enterSide(true);
+// Beim Umschalten nach oben scrollen, sonst wechselt das Bild unsichtbar außerhalb des Bildschirms
+const switchView=on=>{enterSide(on); document.querySelector(".view").scrollTop=0;};
+$("vTop").onclick=()=>switchView(false); $("vSide").onclick=()=>switchView(true);
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grid=+b.dataset.g;document.querySelectorAll("[data-g]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));});
 $("air").onclick=()=>{showAir=!showAir;$("air").setAttribute("aria-pressed",String(showAir));};
 addEventListener("resize",measure);
@@ -764,7 +773,7 @@ function setZoom(z){
     sendSetup(); apply(); ui();
   } else lost=0;
   const st=document.querySelector(".stage"), v=document.querySelector(".view");
-  if(fit){st.style.maxWidth=Math.max(150,Math.floor((v.clientHeight-78)*NX/NY))+"px"; v.scrollTop=0;} else st.style.maxWidth="";
+  if(fit){st.style.maxWidth=Math.max(150,Math.floor((v.clientHeight-78-document.querySelector(".viewbar").offsetHeight-2)*NX/NY))+"px"; v.scrollTop=0;} else st.style.maxWidth="";
   st.classList.toggle("tiny",fit);
   $("zOut").disabled=zoom===ZOOMS.length-1; $("zIn").disabled=zoom===0; measure();
   fieldMsg=40; readout();
@@ -1237,7 +1246,8 @@ function sideStep(){
   return Math.max(1,n);
 }
 function enterSide(on){
-  sideView=on; $("vTop").setAttribute("aria-pressed",String(!on)); $("vSide").setAttribute("aria-pressed",String(on)); $("figRow").hidden=!on;
+  sideView=on; $("vTop").setAttribute("aria-pressed",String(!on)); $("vSide").setAttribute("aria-pressed",String(on)); $("figRow").hidden=$("slowRow").hidden=!on;   // Zeitlupe und Figuren wirken nur in der Seitenansicht
+ 
   cv.hidden=on; cvS.hidden=!on; const st=document.querySelector(".stage");
   st.classList.toggle("side",on);
   if(on){ if(!sim2){sim2=createSim(NX2,NY2,PAR2); map2=new Uint8Array(NX2*NY2); pmap=new Uint8Array(NX2*NY2);} startSideWorker();
