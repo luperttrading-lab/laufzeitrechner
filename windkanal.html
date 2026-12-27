@@ -968,7 +968,11 @@ let sim2=null, sideT=0;
 // Stützphase: Das Knie setzt mit gut 20° Beugung auf, federt bis 40–45° ein und streckt dann bis zum Abstoß durch;
 // die Ferse hebt so weit ab, wie es diese Streckung verlangt. Die Hüfte folgt dem Wurf (Absenken im Stand, Flugbogen).
 const SEG={thigh:0.44,shank:0.44,torso:0.52,uarm:0.29,farm:0.26};
-const RAD=Math.PI/180, HS=0.055, HEEL=0.07, BALL=0.2;        // Sohle unter dem Sprunggelenk, Ferse und Ballen längs des Fußes
+const RAD=Math.PI/180, HS=0.078, HEEL=0.07, BALL=0.2, TOE=0.065;   // Sprunggelenk über der Sohle, Ferse und Schuhspitze längs des Fußes, Länge der Zehen
+// Abrollen: Die Ferse hebt ab, die Zehen bleiben flach (Knick im Zehengelenk). Ab etwa 11° Fersenhub rollen auch die Zehen mit, der Knick bleibt unter 23°.
+const toeUp=th=>{const q=(th-0.2)/0.4; return q<=0?0:q<1?0.2*q*q:th-0.4;};
+// Ort des Sprunggelenks bei Fersenhub th, Schuhspitze fest bei gx auf dem Boden
+function overBall(gx,th){const c=Math.cos(th),sn=Math.sin(th),t=toeUp(th),r=BALL-TOE; return {x:gx-TOE*Math.cos(t)-r*c+HS*sn,z:TOE*Math.sin(t)+r*sn+HS*c,th};}
 // Schwungphase: [Anteil, vor, hoch] des Sprunggelenks relativ zum Hüftgelenk
 // "fast" ist aus einer Seitenaufnahme von Eliud Kipchoge bei 2:52 min/km gemessen (Berlin, 3 Doppelschritte, 30 Bilder/s,
 // Gelenkpunkte der eingeblendeten Skelettlinien): 186 Schritte je Minute, Stützphase 26 %, Oberschenkel −29 bis +55°, Knie bis 144°.
@@ -1021,7 +1025,7 @@ function flatFoot(s,G){
   // Aufsetzen: langsam über die Ferse (th < 0, Spitze oben), schnell über den Vorfuß (th > 0, Ferse oben). Der Fuß senkt sich
   // gleich nach dem Aufsetzen zügig ab und fängt so den Stoß ab, bevor das Knie nachgibt; danach liegt die Sohle flach.
   const gh=(G.xtd+G.px)-HEEL-G.Ls*s, sc=Math.max(0,s), th=sc<G.sR?G.thTd*(1-sc/G.sR)*(1-sc/G.sR)*(1+0.5*sc/G.sR):0, c=Math.cos(th), sn=Math.sin(th);
-  if(th>0) return {x:gh+HEEL+BALL-BALL*c+HS*sn,z:BALL*sn+HS*c,th,gh};                 // Drehpunkt Ballen
+  if(th>0){const o=overBall(gh+HEEL+BALL,th); o.gh=gh; return o;}                       // Drehpunkt Ballen
   return {x:gh+HEEL*c+HS*sn,z:-HEEL*sn+HS*c,th,gh};                                    // Drehpunkt Ferse
 }
 // Kniebeugung des Standbeins nach der größten Beugung: streckt bis kurz vor dem Abstoß und beugt dann schon leicht für den Schwung
@@ -1031,7 +1035,7 @@ function stanceFoot(s,G){
   const f=flatFoot(s,G);
   if(G.sH===undefined) return f;
   const thM=G.thM*sstep((s-0.68)/0.32);                 // die Ferse hebt mindestens so weit ab
-  const gb=f.gh+HEEL+BALL, at=th=>{const c=Math.cos(th),sn=Math.sin(th); return {x:gb-BALL*c+HS*sn,z:BALL*sn+HS*c,th};};
+  const gb=f.gh+HEEL+BALL, at=th=>overBall(gb,th);
   let th=0;
   if(s>G.sH){
     const q=s*G.duty, hx=hipX(((q%1)+1)%1,G), hz=hipHeight(q,G), dd=(SEG.thigh+SEG.shank)*Math.cos(stanceKnee(s,G)/2);
@@ -1052,8 +1056,8 @@ function stanceRel(p,G){const f=stanceFoot(p/G.duty,G); return [f.x-hipX(((p%1)+
 function leg(ph,G,raw){
   ph=((ph%1)+1)%1; const d=G.duty, H=[hipX(ph,G),hipHeight(ph,G)];
   const rel=p=>stanceRel(p,G);
-  let ax,az,th;
-  if(ph<=d){const f=stanceFoot(ph/d,G); ax=f.x; az=f.z; th=f.th;}
+  let ax,az,th,fx=0;                                                 // fx = Knick im Zehengelenk
+  if(ph<=d){const f=stanceFoot(ph/d,G); ax=f.x; az=f.z; th=f.th; fx=th>0?th-toeUp(th):0;}
   else{
     // Schwung: Kurve durch die Stützpunkte, an beiden Enden mit Ort und Geschwindigkeit der Stützphase
     const w=(ph-d)/(1-d), e=0.004, a=rel(d-e), b=rel(d), c2=rel(0), c3=rel(e), q=(1-d)/e;
@@ -1073,9 +1077,12 @@ function leg(ph,G,raw){
     th=-ash-(dTo+(dTd-dTo)*sstep(w/0.5));
     if(u<tau) th+=lo.m*u*(1-u/tau)*(1-u/tau);                       // Fuß dreht nach dem Abstoß mit gleichem Schwung weiter
     if(w>0.86) th+=(G.thTd-th)*sstep((w-0.86)/0.14);              // weich in die Landestellung, kein Ruck beim Aufsetzen
+    const f0=fo.th-toeUp(fo.th), f1=Math.max(0,G.thTd);             // die Zehen federn nach dem Abstoß zurück
+    fx=f0*(1-sstep(u/0.09))+(f1)*sstep((w-0.8)/0.2);
   }
   const fd=[Math.cos(th),-Math.sin(th)], dn=[Math.sin(th),Math.cos(th)], ank=[ax,az];
-  return {hip:H,knee,ank,fd,dn,tha,ash,heel:[ax-HEEL*fd[0]-HS*dn[0],az-HEEL*fd[1]-HS*dn[1]],toe:[ax+BALL*fd[0]-HS*dn[0],az+BALL*fd[1]-HS*dn[1]]};
+  const r=BALL-TOE, mt=[ax+r*fd[0]-HS*dn[0],az+r*fd[1]-HS*dn[1]];       // Zehengelenk an der Sohle
+  return {hip:H,knee,ank,fd,dn,tha,ash,ph,fx,mt,heel:[ax-HEEL*fd[0]-HS*dn[0],az-HEEL*fd[1]-HS*dn[1]],toe:[mt[0]+TOE*Math.cos(th-fx),mt[1]-TOE*Math.sin(th-fx)]};
 }
 // Unterschenkelwinkel bei Abstoß und Landung (für den Übergang des Sprunggelenks), je Tempo gemerkt
 leg._ends=G=>{ if(G._e) return G._e; const sh=(p)=>{const f=stanceFoot(p/G.duty,G), H=[hipX(p,G),hipHeight(p,G)];
@@ -1097,51 +1104,74 @@ function pose(ph,v){
   const sh=up(SEG.torso-0.04), amp=(16+11*s)*RAD, mid=-(14+13*s)*RAD;
   // Die Schulter wandert mit dem Arm vor und zurück (gemessen etwa ±5 cm): der Oberkörper dreht gegen das Becken
   const arm=p=>{const cs=Math.cos(2*Math.PI*(p-G.duty-0.04)), al=mid+amp*cs, sj=[sh[0]+(0.03+0.02*s)*cs,sh[1]];   // vorn, wenn das eigene Bein hinten abstößt
-    const el=[sj[0]+SEG.uarm*Math.sin(al),sj[1]-SEG.uarm*Math.cos(al)], b=al+(96+8*cs)*RAD;
-    return {sh:sj,el,ha:[el[0]+SEG.farm*Math.sin(b),el[1]-SEG.farm*Math.cos(b)]};};
+    // Ellenbogen: vorn weiter gebeugt (Hand bis vor die untere Brust), hinten offener (Hand an der Hüfte). Der Unterarm schwingt etwas nach
+    // und wandert vorn zur Körpermitte, im Seitenbild ist er dort kürzer. Eigene Festlegung.
+    const ce=Math.cos(2*Math.PI*(p-G.duty-0.075)), el=[sj[0]+SEG.uarm*Math.sin(al),sj[1]-SEG.uarm*Math.cos(al)], b=al+(101+(11+4*s)*ce)*RAD, fl=SEG.farm*(0.96-0.04*ce);
+    return {sh:sj,el,ha:[el[0]+fl*Math.sin(b),el[1]-fl*Math.cos(b)],w:ce};};
   const hd=up(SEG.torso+0.17); hd[0]+=0.03;
-  return {hip:[0,hz],chest:up(0.36),neck:up(SEG.torso),neckLo:up(SEG.torso-0.03),neckHi:[hd[0]-0.04,hd[1]-0.065],head:hd,sh,A,B,armN:arm(ph+0.5),armF:arm(ph),lean,Tc:G.Tc,duty:G.duty,G};
+  const lm=(5+2.5*s)*RAD;                                                  // mittlere Vorlage: der Blick bleibt ruhig nach vorn gerichtet
+  return {hip:[0,hz],chest:up(0.36),neck:up(SEG.torso),neckLo:up(SEG.torso-0.03),neckHi:[hd[0]-0.04,hd[1]-0.065],head:hd,sh,A,B,armN:arm(ph+0.5),armF:arm(ph),lean,lm,ph,Tc:G.Tc,duty:G.duty,G};
 }
+// Umrisse der Körperteile: [Anteil der Länge, Dicke vorn, Dicke hinten] in Metern vom Gelenkstrahl aus.
+const THIGH=[[0,0.082,0.1],[0.22,0.09,0.094],[0.5,0.084,0.076],[0.78,0.066,0.056],[1,0.054,0.05]];         // vorn Strecker, hinten Beuger
+const SHANK=[[0,0.054,0.05],[0.14,0.047,0.062],[0.32,0.043,0.07],[0.55,0.038,0.054],[0.8,0.031,0.034],[1,0.031,0.033]];   // vorn Schienbein, hinten Wade
+const UARM=[[0,0.044,0.046],[0.35,0.043,0.042],[0.75,0.036,0.036],[1,0.033,0.035]], FARM=[[0,0.033,0.035],[0.25,0.037,0.035],[0.7,0.027,0.027],[1,0.022,0.022]];
+const DARK={};
+function dark(h,f){const key=h+f; if(DARK[key]) return DARK[key]; const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
+  return DARK[key]="rgb("+[r,g,b].map(x=>Math.round(Math.min(255,x*f))).join(",")+")";}
 // Figur zeichnen: X(p), Y(p) rechnen Meter in Bildpunkte um, k = Bildpunkte je Meter
 function drawRunnerFig(c,P,X,Y,k,col,faded){
   c.save(); c.globalAlpha=faded?0.32:1; c.lineJoin="round"; c.lineCap="round";
-  const dark=(h,f)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return "rgb("+[r,g,b].map(x=>Math.round(Math.min(255,x*f))).join(",")+")";};
   const pt=p=>[X(p),Y(p)], lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
-  // Glied mit zwei Radien: Trapez zwischen den Endkreisen
-  const taper=(p,q,r1,r2,fill)=>{const [x1,y1]=pt(p),[x2,y2]=pt(q),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1e-6,nx=-dy/L,ny=dx/L,a=r1*k,b=r2*k;
-    c.fillStyle=fill; c.beginPath(); c.moveTo(x1+nx*a,y1+ny*a); c.lineTo(x2+nx*b,y2+ny*b); c.lineTo(x2-nx*b,y2-ny*b); c.lineTo(x1-nx*a,y1-ny*a); c.closePath(); c.fill();
-    c.beginPath(); c.arc(x1,y1,a,0,7); c.fill(); c.beginPath(); c.arc(x2,y2,b,0,7); c.fill();};
-  // Stück mit geradem Abschluss am Ende (Hosenbein, Ärmel): oben rund, unten gerade Kante
-  const cuff=(p,q,r1,r2,fill,edge)=>{const [x1,y1]=pt(p),[x2,y2]=pt(q),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1e-6,nx=-dy/L,ny=dx/L,a=r1*k,b=r2*k;
-    c.fillStyle=fill; c.beginPath(); c.arc(x1,y1,a,0,7); c.fill();
-    c.beginPath(); c.moveTo(x1+nx*a,y1+ny*a); c.lineTo(x2+nx*b,y2+ny*b); c.lineTo(x2-nx*b,y2-ny*b); c.lineTo(x1-nx*a,y1-ny*a); c.closePath(); c.fill();
-    if(edge){c.strokeStyle=edge; c.lineWidth=0.012*k; c.lineCap="butt"; c.beginPath(); c.moveTo(x2+nx*b,y2+ny*b); c.lineTo(x2-nx*b,y2-ny*b); c.stroke(); c.lineCap="round";}};
-  const shoe=(L,f)=>{const a=L.ank,fd=L.fd,dn=L.dn,o=(u,w)=>pt([a[0]+fd[0]*u+dn[0]*w,a[1]+fd[1]*u+dn[1]*w]);
-    const S=[o(-0.085,-0.055),o(0.2,-0.055),o(0.218,-0.035),o(0.19,-0.005),o(0.1,0.025),o(0.03,0.05),o(-0.05,0.055),o(-0.09,0.01)];
-    c.fillStyle=dark(col.shoe,f); c.beginPath(); S.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.closePath(); c.fill();
-    const s1=o(-0.088,-0.055),s2=o(0.203,-0.055),s3=o(0.214,-0.036),s4=o(-0.092,-0.034);   // Sohle
-    c.fillStyle=dark(col.sole,f); c.beginPath(); c.moveTo(...s1); c.lineTo(...s2); c.lineTo(...s3); c.lineTo(...s4); c.closePath(); c.fill();};
-  const leg=(L,f)=>{const mid=lerp(L.knee,L.ank,0.35);
-    taper(L.hip,L.knee,0.082,0.056,dark(col.skin,f)); taper(L.knee,mid,0.056,0.06,dark(col.skin,f)); taper(mid,L.ank,0.06,0.034,dark(col.skin,f));
-    shoe(L,f); cuff(L.hip,lerp(L.hip,L.knee,0.47),0.105,0.098,dark(col.shorts,f),dark(col.shorts,f*1.35));};   // Hosenbein, leicht ausgestellt
+  // geschlossene, geglättete Kurve durch die Kantenmitten der Punkte (in Metern)
+  const blob=(pts,fill)=>{const q=pts.map(pt), n=q.length; c.fillStyle=fill; c.beginPath(); c.moveTo((q[n-1][0]+q[0][0])/2,(q[n-1][1]+q[0][1])/2);
+    for(let i=0;i<n;i++){const e=q[(i+1)%n]; c.quadraticCurveTo(q[i][0],q[i][1],(q[i][0]+e[0])/2,(q[i][1]+e[1])/2);} c.closePath(); c.fill();};
+  const ball=(p,r,fill)=>{c.fillStyle=fill; c.beginPath(); c.arc(X(p),Y(p),r*k,0,7); c.fill();};
+  // Glied von p nach q mit Umriss F; f = Seite nach vorn
+  const limb=(p,q,F,fill)=>{const dx=q[0]-p[0],dz=q[1]-p[1],L=Math.hypot(dx,dz)||1e-6,fx=-dz/L,fz=dx/L, a=[],b=[];
+    for(const [t,v,h] of F){const x=p[0]+dx*t,z=p[1]+dz*t; a.push(pt([x+fx*v,z+fz*v])); b.push(pt([x-fx*h,z-fz*h]));}
+    b.reverse(); c.fillStyle=fill; c.beginPath(); c.moveTo(a[0][0],a[0][1]);
+    const run=v=>{for(let i=1;i<v.length-1;i++){const e=i===v.length-2?v[i+1]:[(v[i][0]+v[i+1][0])/2,(v[i][1]+v[i+1][1])/2]; c.quadraticCurveTo(v[i][0],v[i][1],e[0],e[1]);}};
+    run(a); c.lineTo(b[0][0],b[0][1]); run(b); c.closePath(); c.fill();
+    ball(p,(F[0][1]+F[0][2])/2,fill); const e=F[F.length-1]; ball(q,(e[1]+e[2])/2,fill);};
+  // Schuh aus zwei Teilen: Rückfuß und Zehen, im Zehengelenk geknickt. Unten die dicke, vorn hochgezogene Sohle.
+  const shoe=(L,f)=>{const a=L.ank,fd=L.fd,dn=L.dn,r=BALL-TOE,cs=Math.cos(L.fx),sn=Math.sin(L.fx),m=[a[0]+r*fd[0]-HS*dn[0],a[1]+r*fd[1]-HS*dn[1]];
+    const o=(u,w)=>[a[0]+fd[0]*u+dn[0]*(w-HS),a[1]+fd[1]*u+dn[1]*(w-HS)];                          // Rückfuß: u längs ab Knöchel, w über der Sohle
+    const td=[fd[0]*cs+dn[0]*sn,fd[1]*cs+dn[1]*sn], tn=[dn[0]*cs-fd[0]*sn,dn[1]*cs-fd[1]*sn], z=(u,w)=>[m[0]+td[0]*u+tn[0]*w,m[1]+td[1]*u+tn[1]*w];   // Zehen ab dem Zehengelenk
+    blob([o(-0.078,0.018),o(-0.085,0.05),o(-0.07,0.088),o(-0.055,0.112),o(-0.02,0.104),o(0.032,0.1),o(0.07,0.082),o(r-0.01,0.062),z(0.03,0.05),z(0.07,0.038),z(0.09,0.02),z(0.05,0.012),z(0,0.012),o(0.03,0.012)],dark(col.shoe,f));
+    blob([o(-0.082,0.004),o(-0.094,0.03),o(-0.078,0.036),o(-0.02,0.03),o(0.06,0.026),o(r,0.024),z(0.05,0.022),z(0.086,0.026),z(0.09,0.014),z(0.06,0),z(0.01,0),o(r-0.03,0),o(0.03,0),o(-0.05,0)],dark(col.sole,f));};
+  const leg=(L,f)=>{const sk=dark(col.skin,f);
+    limb(L.knee,L.ank,SHANK,sk); limb(L.hip,L.knee,THIGH,sk); shoe(L,f);
+    // Hosenbein: leicht ausgestellt, der Saum hinkt dem Schwung des Oberschenkels etwas nach
+    const dx=L.knee[0]-L.hip[0],dz=L.knee[1]-L.hip[1],n=Math.hypot(dx,dz)||1e-6,fx=-dz/n,fz=dx/n,lag=0.016*Math.sin(2*Math.PI*((L.ph||0)-0.85)),g=(t,w)=>[L.hip[0]+dx*t+fx*w,L.hip[1]+dz*t+fz*w];
+    const A=[g(-0.02,0.1),g(0.2,0.1),g(0.44,0.102+lag),g(0.46,-0.098+lag),g(0.22,-0.106),g(0,-0.112)].map(pt); c.fillStyle=dark(col.shorts,f);
+    ball(L.hip,0.105,c.fillStyle); c.beginPath(); c.moveTo(A[0][0],A[0][1]); c.quadraticCurveTo(A[1][0],A[1][1],A[2][0],A[2][1]); c.lineTo(A[3][0],A[3][1]); c.quadraticCurveTo(A[4][0],A[4][1],A[5][0],A[5][1]); c.closePath(); c.fill();
+    c.strokeStyle=dark(col.shorts,f*1.35); c.lineWidth=0.012*k; c.lineCap="butt"; c.beginPath(); c.moveTo(A[2][0],A[2][1]); c.lineTo(A[3][0],A[3][1]); c.stroke(); c.lineCap="round";};
   // lockere Läuferfaust: abgerundeter Block in Unterarmrichtung, Daumen oben
   const fist=(e,h,f)=>{const [x1,y1]=pt(e),[x2,y2]=pt(h),ang=Math.atan2(y2-y1,x2-x1);
-    c.save(); c.translate(x2,y2); c.rotate(ang); const up=Math.sin(ang)>0?-1:1, L=0.078*k, W=0.037*k, r=0.03*k;
-    c.fillStyle=dark(col.skin,f); c.beginPath(); c.moveTo(-0.01*k,-W); c.lineTo(L-r,-W); c.quadraticCurveTo(L,-W,L,-W+r); c.lineTo(L,W-r); c.quadraticCurveTo(L,W,L-r,W);
-    c.lineTo(-0.01*k,W); c.closePath(); c.fill();
-    c.strokeStyle=dark(col.skin,f*0.8); c.lineWidth=0.005*k; c.beginPath(); for(const t of [0.45,0.7]){c.moveTo(L*t,-W*0.85*up); c.lineTo(L*t,W*0.2*up);} c.stroke();
-    c.fillStyle=dark(col.skin,f*0.93); c.beginPath(); c.ellipse(L*0.55,W*0.95*up,0.03*k,0.014*k,0.25*up,0,7); c.fill(); c.restore();};
-  const arm=(a,f)=>{taper(a.sh,a.el,0.047,0.036,dark(col.skin,f)); taper(a.el,a.ha,0.036,0.026,dark(col.skin,f)); fist(a.el,a.ha,f);
-    cuff(a.sh,lerp(a.sh,a.el,0.42),0.06,0.054,dark(col.shirt,f),null);};
+    c.save(); c.translate(x2,y2); c.rotate(ang); const up=X([1,0])<X([0,0])?1:-1, L=0.08*k, W=0.034*k, r=0.028*k;      // Daumen liegt oben, in beiden Laufrichtungen
+    c.fillStyle=dark(col.skin,f); c.beginPath(); c.moveTo(-0.012*k,-W*0.7); c.quadraticCurveTo(L*0.3,-W*1.05,L-r,-W); c.quadraticCurveTo(L,-W,L,-W+r); c.lineTo(L,W-r); c.quadraticCurveTo(L,W,L-r,W);
+    c.quadraticCurveTo(L*0.3,W*1.05,-0.012*k,W*0.7); c.closePath(); c.fill();
+    c.strokeStyle=dark(col.skin,f*0.8); c.lineWidth=0.005*k; c.beginPath(); for(const t of [0.5,0.74]){c.moveTo(L*t,-W*0.8*up); c.lineTo(L*t,W*0.2*up);} c.stroke();
+    c.fillStyle=dark(col.skin,f*0.93); c.beginPath(); c.ellipse(L*0.55,W*0.9*up,0.03*k,0.013*k,0.2*up,0,7); c.fill(); c.restore();};
+  const arm=(a,f)=>{const sk=dark(col.skin,f); limb(a.sh,a.el,UARM,sk); limb(a.el,a.ha,FARM,sk); fist(a.el,a.ha,f);
+    const dx=a.el[0]-a.sh[0],dz=a.el[1]-a.sh[1],n=Math.hypot(dx,dz)||1e-6,fx=-dz/n,fz=dx/n,g=(t,w)=>pt([a.sh[0]+dx*t+fx*w,a.sh[1]+dz*t+fz*w]), A=[g(0,0.058),g(0.42,0.052),g(0.4,-0.054),g(0,-0.06)];   // Ärmel
+    c.fillStyle=dark(col.shirt,f===1?0.94:f); c.beginPath(); c.arc(X(a.sh),Y(a.sh),0.058*k,0,7); c.fill(); c.beginPath(); A.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.closePath(); c.fill();};
+  // Rumpf: Koordinaten längs der Wirbelsäule (w ab Hüfte) und quer (u nach vorn). Becken und Brustkorb drehen gegeneinander,
+  // die Lendenwirbelsäule geht dabei leicht ins Hohlkreuz, wenn ein Bein hinten abstößt.
+  const ux=Math.sin(P.lean),uz=Math.cos(P.lean),T=(u,w)=>[P.hip[0]+ux*w+uz*u,P.hip[1]+uz*w-ux*u], ph=P.ph||0;
+  const tilt=0.007*Math.cos(4*Math.PI*(ph-(P.duty||0.27))), fl=0.007*Math.sin(4*Math.PI*ph+1);        // Beckenkippung und Flattern des Hemdsaums
   arm(P.armF,0.62); leg(P.B,0.62);                                   // ferne Seite dunkler
-  taper(P.neckLo,P.neckHi,0.058,0.05,dark(col.skin,0.92));           // Hals: aus dem Kragen schräg in die Schädelbasis
-  taper(lerp(P.hip,P.chest,0.3),P.chest,0.108,0.122,col.shirt); taper(P.chest,P.sh,0.122,0.098,col.shirt);
-  // Hose am Becken: gerader Bund quer zum Rumpf, darunter das Becken
-  cuff(P.hip,lerp(P.hip,P.chest,0.36),0.108,0.11,col.shorts,dark(col.shorts,1.35));
-  leg(P.A,1); arm(P.armN,1);
+  limb(P.neckLo,P.neckHi,[[0,0.05,0.062],[0.5,0.046,0.052],[1,0.05,0.05]],dark(col.skin,0.92));           // Hals: aus dem Kragen schräg in die Schädelbasis
+  // Becken mit Gesäß
+  blob([T(0.098,0.19),T(0.104+tilt,0.06),T(0.085,-0.06),T(-0.03,-0.1),T(-0.112,-0.04),T(-0.122-tilt,0.05),T(-0.092,0.19)],col.shorts);
+  leg(P.A,1);
+  // Hemd: Brust, flacher Bauch, runder oberer Rücken, Einzug in der Lende. Der Saum liegt über der Hose
+  blob([T(0.03,0.59),T(0.088,0.505),T(0.124,0.41),T(0.122,0.31),T(0.106+tilt,0.2),T(0.112+tilt,0.085),T(0.112+tilt,0.083),T(-0.118-tilt+fl,0.083),T(-0.118-tilt+fl,0.085),T(-0.092-tilt,0.2),T(-0.114,0.31),T(-0.126,0.42),T(-0.1,0.525),T(-0.05,0.6)],col.shirt);
+  arm(P.armN,1);
   // Kopf im Profil, Blick in Laufrichtung. Lokale Koordinaten in Einheiten des Kopfradius: u nach vorn, w nach oben.
   const R=0.112*k, fwd=X([1,0])<X([0,0])?-1:1;
-  c.save(); c.translate(X(P.head),Y(P.head)); c.rotate(-fwd*P.lean*0.5); c.scale(fwd,1);
+  c.save(); c.translate(X(P.head),Y(P.head)); c.rotate(-fwd*(P.lm||P.lean)*0.5); c.scale(fwd,1);
   const path=pts=>{const n=pts.length, m=(a,b)=>[(a[0]+b[0])/2*R,-(a[1]+b[1])/2*R]; let s0=m(pts[n-1],pts[0]);   // geschlossene, geglättete Kurve
     c.beginPath(); c.moveTo(s0[0],s0[1]); for(let i=0;i<n;i++){const e=m(pts[i],pts[(i+1)%n]); c.quadraticCurveTo(pts[i][0]*R,-pts[i][1]*R,e[0],e[1]);} c.closePath();};
   c.fillStyle=col.skin;
