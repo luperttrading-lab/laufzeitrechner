@@ -143,7 +143,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="view">
 <div class="inner">
   <header>
-    <div class="kicker">Testversion 55</div>
+    <div class="kicker">Testversion 56</div>
     <h1>Windkanal für Läufer</h1>
   </header>
 
@@ -194,7 +194,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <li><strong>INEOS ist nicht gemessen.</strong> Der Wert ist aus der Endzeit zurückgerechnet. Schuhe, Strecke und Form stecken mit drin.</li>
       <li><strong>Die 17 % sind eine Schätzung.</strong> Eine Messung dazu nennt der Artikel nicht. Er steht im Blog eines Herstellers von Leistungsmessern.</li>
     </ul>
-    <p class="cap" style="margin:10px 0 0">Quellen: <a href="https://blog.stryd.com/2019/12/20/what-is-the-theoretical-impact-of-air-resistance/">Stryd-Blog 2019</a>, <a href="https://arxiv.org/abs/2104.11976">Schickhofer und Hanson 2021</a>. Die Arbeiten von Pugh und Davies, auf die sich der Artikel stützt, sind nicht im Original geprüft.</p>
+    <p class="cap" style="margin:10px 0 0">Quellen: <a href="https://blog.stryd.com/2019/12/20/what-is-the-theoretical-impact-of-air-resistance/">Stryd-Blog 2019</a>, <a href="https://arxiv.org/abs/2104.11976">Schickhofer und Hanson 2021</a>, <a href="https://doi.org/10.1186/s40798-024-00802-9">Fernandes et al. 2025</a>. Die Arbeiten von Pugh und Davies, auf die sich der Artikel stützt, sind nicht im Original geprüft.</p>
   </section>
 
   <section class="panel">
@@ -203,20 +203,20 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>80 % weniger Widerstand</dt>
       <dd>Die Luft bremst dich nur noch mit einem Fünftel der Kraft, die sie im Alleinlauf bei gleichem Tempo hätte. Darunter steht die Kraft in Newton. Das sind nicht 80 % weniger Anstrengung: Der Luftwiderstand macht nur wenige Prozent deines Energiebedarfs aus.</dd>
       <dt>Berechnung läuft</dt>
-      <dd>Nach jeder Änderung rechnet die App zuerst grob, mit halber Auflösung. Nach etwa einer Sekunde steht eine erste Schätzung mit „≈“ da, sie liegt meist bis zu 3 Punkte daneben. Danach verfeinert sie, ausgehend vom groben Ergebnis. Solange gemessen wird, steht „≈“ vor dem Wert, und er kann noch um einige Punkte wandern. Fertig ist die Messung, wenn vier Blöcke von je 100 Rechenschritten höchstens 0,4 Punkte auseinanderliegen. Dann verschwindet das „≈“, darunter steht „✓ fertig“, und angezeigt wird der Mittelwert dieser Blöcke. Der goldene Balken am oberen Bildrand zeigt den Fortschritt. Danach rechnet die App mit wenig Last weiter und mittelt über einen längeren Zeitraum. Das zeigt ein blasser Balken an derselben Stelle. Der Wert ändert sich dabei meist nur noch um Zehntelpunkte. Tempo und Wind ändern nur die Umrechnung und brauchen keine neue Berechnung.</dd>
+      <dd>Nach jeder Änderung rechnet die App zuerst grob, mit halber Auflösung. Nach etwa einer Sekunde steht eine erste Schätzung mit „≈“ da, sie liegt meist bis zu 3 Punkte daneben. Danach verfeinert sie, ausgehend vom groben Ergebnis. Solange gemessen wird, steht „≈“ vor dem Wert, und er kann noch um einige Punkte wandern. Fertig ist die Messung, wenn acht Blöcke von je 100 Rechenschritten höchstens 0,4 Punkte auseinanderliegen. Mit vier Blöcken wie früher hielt die App manchmal zu früh an und lag bis zu 3 Punkte daneben. Dann verschwindet das „≈“, darunter steht „✓ fertig“, und angezeigt wird der Mittelwert der letzten vier Blöcke. Der goldene Balken am oberen Bildrand zeigt den Fortschritt. Danach rechnet die App mit wenig Last weiter und mittelt über einen längeren Zeitraum. Das zeigt ein blasser Balken an derselben Stelle. Der Wert ändert sich dabei meist nur noch um Zehntelpunkte. Tempo und Wind ändern nur die Umrechnung und brauchen keine neue Berechnung.</dd>
       <dt>Mindestabstand</dt>
       <dd>Wie dicht ein Pacer an dich oder einen anderen Läufer heran darf, hängt vom seitlichen Versatz ab (Mitte zu Mitte):
         <span style="display:block;margin-top:4px">unter 25 cm seitlich: mindestens 1,4 m längs<br>25 bis 45 cm: mindestens 0,5 m<br>45 bis 60 cm: mindestens 0,3 m<br>ab 60 cm: nebeneinander möglich</span>
         Die 1,4 m passen auch zum Beinschwung der Figuren: Bei 3:00 min/km bleiben zwischen deinen Beinen und denen des Vordermanns 9 bis 19 cm Platz, je nach Takt. Bei 1,2 m ist es selbst im besten Takt nur etwa 1 cm, das geht in echt nur leicht seitlich versetzt. Die Pacer in deiner Spur laufen deshalb im günstigsten Takt. Die 1,4 m direkt hintereinander stammen aus dem Drohnenvideo der INEOS 1:59 Challenge: So weit liefen Kipchoge und der Pacer vor ihm auseinander, weil die Füße bei diesem Tempo weit nach vorn und hinten schwingen. Die Aufstellungen aus den Studien (1,2 und 1,3 m) bleiben als Knöpfe erhalten, auch wenn sie die Regel unterschreiten. Seitlich um 28 bis 31 cm versetzt liefen die Pacer dort nur 0,53 m hintereinander. Die Stufe 45 bis 60 cm ist eine eigene Annahme.</dd>
       <dt>Beste Aufstellungen</dt>
       <dd>Unter „Aufstellung“ wählst du mit den Zahlen 1 bis 10 die beste gefundene Aufstellung mit so vielen Pacern, wahlweise nur vor dir oder auch hinter dir. Gefunden hat sie eine Suche mit der Abstandsregel: Für jeden weiteren Pacer wurde jeder erlaubte Platz im 20-cm-Raster probiert, danach wurden alle Pacer noch einmal verschoben. Es ist deshalb die beste Aufstellung, die schrittweise entsteht, nicht sicher die beste überhaupt.
-        <span style="display:block;margin-top:4px">Nur vor dir: 66, 77, 81, 82, 82, 82, 83, 84, 84, 84 % für 1 bis 10 Pacer.<br>Auch hinter dir: 66, 77, 82, 87, 88, 90, 91, 91, 91, 92 %.</span>
-        Nur vor dir ist ab vier Pacern kaum noch etwas zu holen, das passt zu den etwa 85 %, die da Silva et al. als Grenze nennen. Mit Läufern hinter dir steigen die Werte bis 92 %. Sie sind unsicherer, weil es für einen Läufer allein hinter dir nur zwei Studienwerte gibt, beide mit 1,2 m Abstand: Er bringt dort 5,5 und 9 Punkte, im Modell knapp 4. Für die 0,6 m aus der Suche gibt es keinen.</dd>
+        <span style="display:block;margin-top:4px">Nur vor dir: 57, 68, 72, 74, 75, 76, 76, 75, 76, 76 % für 1 bis 10 Pacer.<br>Auch hinter dir: 57, 68, 77, 84, 86, 88, 89, 90, 91, 92 %.</span>
+        Nur vor dir ist ab fünf Pacern bei 75 bis 76 % Schluss, da Silva et al. nennen etwa 85 % als Grenze. Mit Läufern hinter dir steigen die Werte bis 92 %. Diesen Werten solltest du wenig trauen: Es gibt nur zwei Studienwerte für einen Läufer hinter dir, beide mit 1,2 m Abstand. Er bringt dort 5,5 und 9 Punkte, im Modell gut 4. Für die 0,5 m aus der Suche gibt es keinen.</dd>
       <dt>INEOS ideal und INEOS Rennen</dt>
-      <dd>Beide Knöpfe zeigen dieselbe Aufstellung. „INEOS ideal“ hat gleichmäßige Abstände, 1,2 m bis zum Pacer vor dir, und kommt im Modell auf 88 %, mit 1,4 m auf 85 %. „INEOS Rennen“ steht so, wie die Läufer im Drohnenvideo liefen: 1,42 m, leicht schief, die hinteren zwei 2,2 m zurück. Das ergibt 78 %. Eigene Aufstellungen vergleichst du am besten mit „INEOS ideal“, denn auch deine Pacer stehen perfekt.
+      <dd>Beide Knöpfe zeigen dieselbe Aufstellung. „INEOS ideal“ hat gleichmäßige Abstände, 1,2 m bis zum Pacer vor dir, und kommt im Modell auf 83 %, mit 1,4 m auf 79 %. „INEOS Rennen“ steht so, wie die Läufer im Drohnenvideo liefen: 1,42 m, leicht schief, die hinteren zwei 2,2 m zurück. Das ergibt 68 %. Eigene Aufstellungen vergleichst du am besten mit „INEOS ideal“, denn auch deine Pacer stehen perfekt.
         <span style="display:block;margin-top:4px">Die Entwickler nennen 78 bis 85 % aus Simulation und Windkanal (<a href="https://doi.org/10.1098/rspa.2024.0027">Blocken 2024</a>). Ein anderer Windkanalversuch mit Figuren im Maßstab 1:10 kam nur auf 53 % (Marro et al. 2023, Zahl nach Blocken, der die Figuren für unrealistisch hält).</span></dd>
-      <dt>± 9 Punkte</dt>
-      <dd>So weit liegt das Modell typisch neben zwölf Aufstellungen, die es nicht kannte. Liegen zwei eigene Aufstellungen nur wenige Punkte auseinander, sagt das nicht, welche in echt besser ist.</dd>
+      <dt>± 7 Punkte</dt>
+      <dd>So weit liegt das Modell typisch neben den Werten aus den Studien. Liegen zwei eigene Aufstellungen nur wenige Punkte auseinander, sagt das nicht, welche in echt besser ist.</dd>
       <dt>Gefühlter Wind</dt>
       <dd>So stark müsste der Fahrtwind im Alleinlauf sein, damit dich dieselbe Kraft bremst wie jetzt. Die Kraft wächst mit dem Quadrat des Winds, deshalb gilt: gefühlter Wind = Fahrtwind × Wurzel aus dem Rest-Widerstand. Beispiel: 70 % weniger Widerstand lässt 30 % übrig, die Wurzel daraus ist 0,55, bei 15 km/h sind das 8,2 km/h. Läufst du allein, steht dort dein voller Fahrtwind.</dd>
       <dt>Sekunden pro Kilometer</dt>
@@ -226,7 +226,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>Fahrtwind und mitgerissene Luft</dt>
       <dd>Beides ist dieselbe Strömung, nur anders betrachtet. Unter „Bild“ wechselst du die Sicht. Bei „Fahrtwind“ stehst du still und die Luft strömt an dir vorbei. Bei „Mitgerissene Luft“ steht die Luft, und du siehst, was die Läufer mit ihr machen: Vorn schieben sie sie weg, hinter sich reißen sie sie mit. Die dunkle, ruhige Zone der einen Sicht ist der Sog der anderen.</dd>
       <dt>Seitenansicht</dt>
-      <dd>Über dem Bild schaltest du auf „Von der Seite“. Gezeigt wird ein senkrechter Schnitt längs der Laufrichtung durch dich, mit laufenden Figuren, je nach Gerät in Echtzeit oder leichter Zeitlupe. Unten rechts stehen die Zeitlupe und die Bilder pro Sekunde. Mit dem kleinen Drehrad „Bilder/s“ unter „Bild“ lässt sich die Bildrate begrenzen. Wind ändert den Schrittrhythmus der Figuren nicht, nur das Tempo der Luftteilchen. Die Luft ist dafür eigens gerechnet, mit bewegten Armen und Beinen und einer Straße, die mit deinem Lauftempo unter dir durchläuft. In echt strömt Luft auch seitlich um die Läufer und füllt den Windschatten von dort wieder auf. Beides ist im Längsschnitt als Ersatz eingebaut. Die Stärke ist so gewählt, dass der Wind hinter einem Pacer zum gefühlten Wind der Studie passt: bei 1,0, 1,2, 1,5 und 2,0 m auf 1 bis 3 Punkte genau. Bei Gruppen dient das Bild nur der Anschauung. Die Zahlen oben kommen weiter aus der Draufsicht. Seitlich versetzte Pacer geben dir in diesem Bild so viel Windschatten wie in der geeichten Ansicht von oben: bei 20 cm rund zwei Drittel, bei 30 cm knapp die Hälfte, ab gut 50 cm nichts mehr. Sie sind entsprechend blasser gezeichnet.</dd>
+      <dd>Über dem Bild schaltest du auf „Von der Seite“. Gezeigt wird ein senkrechter Schnitt längs der Laufrichtung durch dich, mit laufenden Figuren, je nach Gerät in Echtzeit oder leichter Zeitlupe. Unten rechts stehen die Zeitlupe und die Bilder pro Sekunde. Mit dem kleinen Drehrad „Bilder/s“ unter „Bild“ lässt sich die Bildrate begrenzen. Wind ändert den Schrittrhythmus der Figuren nicht, nur das Tempo der Luftteilchen. Die Luft ist dafür eigens gerechnet, mit bewegten Armen und Beinen und einer Straße, die mit deinem Lauftempo unter dir durchläuft. In echt strömt Luft auch seitlich um die Läufer und füllt den Windschatten von dort wieder auf. Beides ist im Längsschnitt als Ersatz eingebaut. Die Stärke ist so gewählt, dass der Wind hinter einem Pacer zum gefühlten Wind der Draufsicht passt: bei 1,0, 1,2, 1,5 und 2,0 m auf 2 Punkte genau. Bei Gruppen dient das Bild nur der Anschauung. Die Zahlen oben kommen weiter aus der Draufsicht. Seitlich versetzte Pacer geben dir in diesem Bild so viel Windschatten wie in der geeichten Ansicht von oben: bei 20 cm rund drei Viertel, bei 30 cm gut die Hälfte, bei 50 cm noch ein Sechstel, ab 80 cm nichts mehr. Sie sind entsprechend blasser gezeichnet.</dd>
       <dt>Laufstil der Figuren</dt>
       <dd>Der schnelle Laufstil ist aus einer Zeitlupenaufnahme von Eliud Kipchoge bei 2:52 min/km ausgemessen: Oberschenkel von 29° hinter bis 55° vor der Senkrechten, Knie bis 144° gebeugt, Ferse fast am Gesäß, Bodenkontakt 26 % des Doppelschritts. Der Oberarm pendelt hinter der Senkrechten. Für langsames Laufen gibt es keine solche Messung, dort gelten eigene Annahmen nach den Spitzenwerten von Fukuchi et al. Dazwischen wird nach Tempo gemischt.</dd>
       <dt>Kniehub und Schrittlänge</dt>
@@ -236,41 +236,35 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>Zeitlupe</dt>
       <dd>In der Seitenansicht wird die Luft um die bewegten Arme und Beine laufend neu gerechnet. Das braucht viele Rechenschritte pro Sekunde, mehr als manches Handy in Echtzeit schafft. Deshalb laufen die Figuren auf „Auto“ so langsam, dass die Luft genau mitkommt. Ist das Gerät schnell genug, laufen sie in Echtzeit. Unter „Bild“ bei „Zeitlupe“ stellst du das Tempo fest ein: Echtzeit, ×1,5 oder ×2 (halb so schnell). Schafft das Gerät die Luft dann nicht, läuft sie verzögert hinter den Figuren her, das Bild bleibt aber gleichmäßig. Unten rechts im Bild steht, was gerade gilt.</dd>
       <dt>Wirbel</dt>
-      <dd>Der Schalter unter „Bild“ zeigt, wie sich hinter den Läufern Wirbel ablösen. Die Wirbel sind berechnet, nicht aufgemalt. Gemessen wird trotzdem im ruhigen Modus, weil nur der an der Studie geeicht ist.</dd>
+      <dd>Der Schalter unter „Bild“ zeigt, wie sich hinter den Läufern Wirbel ablösen. Die Wirbel sind berechnet, nicht aufgemalt. Gemessen wird trotzdem im ruhigen Modus, weil nur der an den Studien geeicht ist.</dd>
       <dt>Tempo und Wind</dt>
       <dd>Unter „Tempo + Wind“ stehen zwei Räder wie im Laufzeit-Rechner: senkrecht drehen, oder den Wert darüber oder darunter antippen. Beim Wind bedeutet Plus Gegenwind und Minus Rückenwind, darunter steht es ausgeschrieben. Bei Windstille entsteht der ganze Fahrtwind durch dein Lauftempo. Gegenwind kommt dazu, Rückenwind geht ab. Beide Räder gehen bis 30 km/h. Ist der Rückenwind so schnell wie du, steht die Luft um dich und es gibt keine Zahlen. Ist er schneller, kommt die Luft von hinten und schiebt: Beide Ansichten drehen die Strömung um, und Läufer hinter dir nehmen dir Schub weg. Diese Rechnung ist dieselbe wie von vorn, nur gespiegelt, und nicht an Studien geeicht. Im Modell ändert das die Kräfte und den Zeitgewinn, nicht die Prozentzahl. Seitenwind ist nicht enthalten.</dd>
     </dl>
   </section>
 
   <section class="panel">
-    <h2>Wie gut trifft das Modell die Studie?</h2>
-    <p class="small">Das Modell hat zwei Stellschrauben, geeicht an zwei Werten von Schickhofer und Hanson. Läufer hinter dir sind durchlässig gerechnet, abgestimmt am dritten Wert. Alle anderen Zeilen sind Vorhersagen, die das Modell vorher nicht kannte.</p>
+    <h2>Wie gut trifft das Modell die Studien?</h2>
+    <p class="small">Weniger Luftwiderstand in Prozent. Für einen Pacer mit 1,2 m nennt Studie A 70 %, Studie B 53 %. Beides sind Computersimulationen, keine Messungen. Das Modell ist deshalb auf die Mitte eingestellt.</p>
     <div class="scroll">
       <table>
-        <thead><tr><th>Aufstellung</th><th class="num">Studie</th><th class="num">Modell</th><th>Rolle</th></tr></thead>
+        <thead><tr><th>Aufstellung</th><th class="num">A</th><th class="num">B</th><th class="num">Modell</th></tr></thead>
         <tbody id="valid"></tbody>
       </table>
     </div>
-    <p class="small" style="margin:16px 0 8px"><strong>Härterer Test:</strong> zwölf Aufstellungen einer zweiten Arbeitsgruppe, alle mit 1,2 m Abstand, die das Modell nicht kannte. Es ordnet sie ähnlich (Rangkorrelation 0,84) und sieht wie die Studie INEOS vorn. Einzelne Werte liegen aber typisch 9 Punkte daneben, im Mittel 5 zu hoch. Auch die Studien widersprechen sich: Für einen Pacer mit 1,2 m nennt die erste 70 %, die zweite 53 %.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Aufstellung</th><th class="num">Studie</th><th class="num">Modell</th><th class="num">Punkte</th></tr></thead>
-        <tbody id="valid2"></tbody>
-      </table>
-    </div>
-    <p class="cap" style="margin:10px 0 0">Quelle: <a href="https://doi.org/10.1186/s40798-024-00802-9">Fernandes, Gandur und Santos 2025</a>, 3D-Simulation.</p>
+    <p class="small" style="margin:12px 0 0">Gegen alle 20 Einzelwerte liegt das Modell typisch 7 Punkte daneben, im Mittel 2 zu niedrig. Die Reihenfolge aus Studie B trifft es weitgehend (Rangkorrelation 0,92). An diesen Werten ist es eingestellt, sie sind also kein unabhängiger Test.</p>
+    <p class="cap" style="margin:10px 0 0">A: <a href="https://arxiv.org/abs/2104.11976">Schickhofer und Hanson 2021</a>. B: <a href="https://doi.org/10.1186/s40798-024-00802-9">Fernandes, Gandur und Santos 2025</a>. * Dreierreihe nach Polidori et al. 2020, Fünferkette nach Beaumont et al. Wo kein Abstand steht, sind es 1,2 m bis zur Reihe vor dir.</p>
   </section>
 
   <section class="panel">
     <h2>Modellannahmen</h2>
     <ul>
       <li><strong>Zwei Dimensionen.</strong> Gerechnet wird eine waagerechte Scheibe auf Brusthöhe. Jeder Läufer ist eine Ellipse von 45 × 25 cm, ohne Arme, Beine und Bewegung.</li>
-      <li><strong>Ersatz für die dritte Dimension.</strong> In echt weicht Luft über die Köpfe aus und füllt den Windschatten von oben wieder auf. Das Modell bildet beides mit je einer Stellschraube nach.</li>
-      <li><strong>Messmodus und Wirbelmodus.</strong> Im Messmodus zeigt das Modell den zeitlichen Mittelwert: eine ruhige, lange Zone langsamer Luft. Der Schalter „Wirbel“ rechnet die Strömung ohne die beiden Stellschrauben. Dann lösen sich echte Wirbel ab, aber die Prozentwerte stimmen nicht mehr, hinter einem Pacer käme fast 90 % heraus. Deshalb zeigt der Wirbelmodus nur das Bild und die Zahl aus dem Messmodus.</li>
+      <li><strong>Ersatz für die dritte Dimension.</strong> In echt weicht Luft über die Köpfe aus und füllt den Windschatten von oben wieder auf. Das Modell bildet beides mit je einer Stellschraube nach. Eine dritte ist die Zähigkeit der Luft: Sie bestimmt, wie schnell der Windschatten nach hinten ausläuft.</li>
+      <li><strong>Messmodus und Wirbelmodus.</strong> Im Messmodus zeigt das Modell den zeitlichen Mittelwert: eine ruhige, lange Zone langsamer Luft. Der Schalter „Wirbel“ rechnet die Strömung ohne diese Stellschrauben. Dann lösen sich echte Wirbel ab, aber die Prozentwerte stimmen nicht mehr, hinter einem Pacer käme fast 90 % heraus. Deshalb zeigt der Wirbelmodus nur das Bild und die Zahl aus dem Messmodus.</li>
       <li><strong>Prozentwert unabhängig vom Tempo.</strong> Tempo und Wind ändern im Modell die Kraft in Newton, nicht den Anteil.</li>
       <li><strong>Pacer so breit wie du.</strong> Gewicht und Größe ändern die Kraft, nicht den Anteil. Bist du deutlich breiter als dein Pacer, sparst du in echt weniger als angezeigt.</li>
-      <li><strong>Läufer hinter dir sind durchlässig.</strong> In der Rechenebene auf Brusthöhe wären zwei Läufer nebeneinander hinter dir eine fast geschlossene Wand. Davor staut sich die Luft und schiebt dich an, im Modell bis über 100 %. In echt strömt sie zwischen den Beinen und über die Schultern weg. Läufer, die mindestens 30 cm hinter dir laufen, bremsen die Luft deshalb nur in ihrer Fläche, statt sie abprallen zu lassen. Die Stärke ist so gewählt, dass „vorn + hinten“ 73,9 statt 75,6 % ergibt: 1,7 Punkte unter der Studie, so viel wie die übliche Abweichung von dieser Studie, dafür bleiben Wände aus Läufern hinter dir unter 85 %. Über diesen Läufern steht keine Prozentzahl, weil ihr eigener Wert bei dieser Rechnung nicht aussagekräftig ist. Zwei frühere Versuche haben nicht gereicht: eine dritte Stellschraube im Rechenkern (63 Einstellungen ohne Kompromiss) und ein fester Abschlag auf den Schub von hinten (bei mehreren Läufern hinten zu schwach).</li>
-      <li><strong>Geeicht, nicht unabhängig.</strong> Weil das Modell an der Studie von Schickhofer und Hanson ausgerichtet ist, kann es deren Zahlen nicht bestätigen.</li>
+      <li><strong>Läufer hinter dir sind durchlässig.</strong> In der Rechenebene auf Brusthöhe wären zwei Läufer nebeneinander hinter dir eine fast geschlossene Wand. Davor staut sich die Luft und schiebt dich an, im Modell bis über 100 %. In echt strömt sie zwischen den Beinen und über die Schultern weg. Läufer, die mindestens 30 cm hinter dir laufen, bremsen die Luft deshalb nur in ihrer Fläche, statt sie abprallen zu lassen. Die Stärke ist so gewählt, dass ein Läufer 1,2 m hinter dir gut 4 Punkte bringt. Die beiden Studien nennen 5,5 und 9 Punkte, das ist also die vorsichtige Seite. Für dichtere Läufer hinter dir gibt es keinen Studienwert. Über diesen Läufern steht keine Prozentzahl, weil ihr eigener Wert bei dieser Rechnung nicht aussagekräftig ist.</li>
+      <li><strong>Geeicht, nicht unabhängig.</strong> Weil das Modell auf die Mitte der Studien eingestellt ist, kann es keine davon bestätigen. Die Mitte ist eine Annahme: Für die hohen Werte spricht eine Messung von Pugh 1970 (bis 80 % bei 1 m), für die niedrigen eine Angabe der TU Eindhoven (50 % für einen Pacer, ohne Abstand).</li>
     </ul>
     <p class="small" style="margin:10px 0 0">Verfahren: Gitter-Boltzmann (D2Q9) mit Wirbelviskosität nach Smagorinsky, 128 × 240 Zellen zu je 3 cm, im großen Feld 160 × 320. Widerstand aus dem Impulsübertrag der Luft an den Körperrändern.</p>
   </section>
@@ -481,12 +475,14 @@ function createSim(NX,NY,P){
 // ---- Aufbau ---------------------------------------------------------------
 const DX=0.03, A=0.225/DX, B=0.125/DX, S=6;      // 3 cm je Zelle, 6 Bildpunkte je Zelle
 let NX=128, NY=240, MX=64, MY=90;
-const PAR={U:0.1,nu:0.008,cs:0.16,lam:0.0004,mu:0.2};
-const CAL={nu:0.008,lam:0.0004,mu:0.2};   // Messmodus: geeicht, Strömung beruhigt sich
+const PAR={U:0.1,nu:0.0125,cs:0.16,lam:0.00052,mu:0.24};
+// Eichung ab Testversion 56: nu, lam und mu gemeinsam an 17 Aufstellungen aus vier Arbeiten angepasst. Wo Schickhofer & Hanson und
+// Fernandes et al. dieselbe Aufstellung rechnen, gilt das Mittel (1 Pacer 1,2 m: 70,1 und 52,6 -> 61,3 %).
+const CAL={nu:0.0125,lam:0.00052,mu:0.24};   // Messmodus: geeicht, Strömung beruhigt sich
 const VOR={nu:0.004,lam:0,mu:0};          // Wirbelmodus: reine 2D-Strömung ohne Korrekturen, Wirbel lösen sich ab
 let grid=2, showAir=true, cssScale=0.47, topPx=130;   // Raster: 0 aus, 1 Meter, 2 zusätzlich 10 cm
 let vortex=false, kept=null, road=false;   // road = Sicht von der Straße aus: die Luft steht, die Läufer reißen sie mit               // kept = letzter Messwert für die aktuelle Aufstellung
-let F0=0.09034818107883136;                       // Widerstand allein, im selben Modell vorab berechnet
+let F0=0.09838074913626746;                       // Widerstand allein, im selben Modell vorab berechnet
 let SETTLE=3000;                     // Schritte, bis sich die Strömung beruhigt hat
 // Spiegel der Draufsicht-Rechnung: Die Rechnung selbst läuft in einem Web Worker, hier liegen nur die zuletzt gemeldeten Felder.
 let sim={ux:new Float32Array(NX*NY),uy:new Float32Array(NX*NY).fill(PAR.U),body:new Uint8Array(NX*NY)};
@@ -496,19 +492,19 @@ let pacers=[], sel=-1, paused=false, preset="f1";
 // ---- Messung im Web Worker: erst grob, dann fein --------------------------
 // Grob: halbe Auflösung (6 cm). Ein Viertel der Zellen und halb so viele Schritte: nach etwa einer Sekunde steht
 // eine erste Schätzung, und das grobe Feld dient als Startfeld der feinen Rechnung.
-// Fein: Mittelwerte über Blöcke von je 100 Schritten. Fertig, wenn die letzten vier Blöcke höchstens 0,4 Punkte
+// Fein: Mittelwerte über Blöcke von je 100 Schritten. Fertig, wenn die letzten acht Blöcke höchstens 0,4 Punkte
 // auseinanderliegen. Danach mit wenig Last weiter, bis zehn Blöcke höchstens 0,1 Punkte auseinanderliegen.
 // Der Worker rechnet neben der Anzeige her. Gibt es keinen Worker, läuft derselbe Code verlangsamt im Hauptprogramm.
 function topWorker(self,createSim,REAL){
-  const PARC={U:0.1,nu:0.004,cs:0.16,lam:0.0008,mu:0.4,porous:true}, CAL={nu:0.008,lam:0.0004,mu:0.2}, VOR={nu:0.004,lam:0,mu:0};
-  const PAR={U:0.1,cs:0.16,nu:0.008,lam:0.0004,mu:0.2,porous:true};
+  const PARC={U:0.1,nu:0.00625,cs:0.16,lam:0.00104,mu:0.48,porous:true}, CAL={nu:0.0125,lam:0.00052,mu:0.24}, VOR={nu:0.004,lam:0,mu:0};
+  const PAR={U:0.1,cs:0.16,nu:0.0125,lam:0.00052,mu:0.24,porous:true};
   let NX=0,NY=0,F0=1,F0c=1,sim=null,simC=null,list=[],vortex=false,paused=false,steps=0,dirty=true,lastSend=0,id=0;
   // Läufer, die mindestens 30 cm hinter dir laufen, sind durchlässig: Die Luft wird in ihrer Fläche gebremst statt abgeprallt.
   // Grund: In der Rechenebene wären zwei Läufer nebeneinander eine fast geschlossene Wand, in echt strömt die Luft zwischen
   // Beinen und über Schultern durch. Ohne das schieben Läufer hinter dir dich im Modell bis über 100 % an.
-  // PDF und PDC (fein und grob) sind so gewählt, dass Formation 2 von Schickhofer & Hanson 73,9 statt 75,6 % ergibt:
-  // 1,7 Punkte daneben, so viel wie die übliche Abweichung des Modells, dafür bleiben Wände aus Läufern hinter dir unter 85 %.
-  const PDF=0.012, PDC=0.025, BEHIND=-0.3;
+  // PDF und PDC (fein und grob) sind so gewählt, dass ein Läufer 1,2 m hinter dir gut 4 Punkte bringt. Die Studien nennen
+  // 5,5 (Schickhofer & Hanson) und 9,1 (Fernandes et al.). Bewusst die vorsichtige Seite, weil es für dichtere Läufer keinen Studienwert gibt.
+  const PDF=0.03, PDC=0.0625, BEHIND=-0.3;
   const M={phase:"coarse",n:0,blk:0,sum:new Float64Array(16),rel:new Float64Array(16).fill(1),hist:[],spread:null,shown:false,done:false,rn:0,idle:false};
   const hist4=[];
   const behind=(q,i)=>i>0&&(list[0].y-q.y)*0.03<=BEHIND+1e-9;
@@ -540,8 +536,8 @@ function topWorker(self,createSim,REAL){
         sim.step(); steps++; M.n++; for(let i=1;i<=nb;i++) M.sum[i]+=sim.fy[i];
         if(++M.blk===100){blockDone(nb,F0,100); const h=M.hist, L=h.length;
           if(!M.done){
-            if(L>=4){const w=h.slice(-4); M.spread=Math.max(...w)-Math.min(...w);}
-            if((L>=5&&M.spread<=0.4)||M.n>=4000){M.done=true; meanB(nb,4);}
+            if(L>=8){const w=h.slice(-8); M.spread=Math.max(...w)-Math.min(...w);}
+            if((L>=8&&M.spread<=0.4)||M.n>=4000){M.done=true; meanB(nb,4);}
           } else {                       // Nachlauf mit wenig Last: Mittel über bis zu zehn Blöcke
             M.rn+=100; meanB(nb,10); const w=h.slice(-10);
             if((w.length===10&&Math.max(...w)-Math.min(...w)<=0.1)||M.rn>=6000) M.idle=true;
@@ -647,7 +643,7 @@ let rev=false;
 const relKmh=()=>3600/(+$("pace").value)+(+$("wind").value);
 function bodyList(){return [me].concat(pacers).map(q=>({x:q.x,y:rev?NY-1-q.y:q.y,a:q.a,b:q.b}));}
 // Die Bezugskraft allein bleibt dieselbe: an deinem gespiegelten Platz im Rechenfeld weicht sie nur um 0,05 % ab (nachgerechnet).
-function sendSetup(){lastSetup={cmd:"setup",id:++cfgId,NX,NY,F0,F0c:sizeIx?0.0467630607932806:0.04675140631198883,list:bodyList()}; resetMirror(); post(lastSetup);}
+function sendSetup(){lastSetup={cmd:"setup",id:++cfgId,NX,NY,F0,F0c:sizeIx?0.0503024328989932:0.05029469033331829,list:bodyList()}; resetMirror(); post(lastSetup);}
 function syncWindDir(){const r=relKmh()<0; if(r===rev) return; rev=r;
   for(let i=0;i<NP;i++) py[i]=NY-1-py[i];                       // Teilchen bleiben im Bild, wo sie sind
   if(lastSetup) lastSetup.list=bodyList();
@@ -658,46 +654,44 @@ document.addEventListener("visibilitychange",()=>post({cmd:"pause",on:paused||do
 const mk=(vor,seit)=>({x:MX+seit/DX,y:MY-vor/DX,a:A,b:B});
 const PRESETS=[
   {k:"solo",t:"Allein",p:[]},
-  {k:"f1",t:"1 vorn",p:[[1.2,0]],ref:70.1,src:"Schickhofer & Hanson"},
-  {k:"f2",t:"vorn + hinten",p:[[1.2,0],[-1.2,0]],ref:75.6,src:"Schickhofer & Hanson"},
-  {k:"f3",t:"2 vorn, Lücke",p:[[1.2,-0.35],[1.2,0.35]],ref:41.3,src:"Schickhofer & Hanson"},
-  {k:"f4",t:"vorn + seitlich",p:[[1.2,0],[0,-0.7],[0,0.7]],ref:33.4,src:"Schickhofer & Hanson"},
+  {k:"f1",t:"1 vorn",p:[[1.2,0]],note:"Studien: 70 und 53 % · Mitte 61 %"},
+  {k:"f2",t:"vorn + hinten",p:[[1.2,0],[-1.2,0]],note:"Studien: 76 und 62 % · Mitte 69 %"},
+  {k:"f3",t:"2 vorn, Lücke",p:[[1.2,-0.35],[1.2,0.35]],note:"Studien: 41 und 42 %"},
+  {k:"f4",t:"vorn + seitlich",p:[[1.2,0],[0,-0.7],[0,0.7]],note:"Studie: 33 % weniger"},
   {k:"side",t:"nur seitlich",p:[[0,-0.7],[0,0.7]]},
-  {k:"row3",t:"Dreierreihe",p:[[1.3,-0.75],[1.3,0],[1.3,0.75]],ref:57.3,src:"Polidori et al."},
-  {k:"chain5",t:"Fünferkette",p:[[1.2,0],[-1.2,0],[-2.4,0],[-3.6,0]],ref:63.3,src:"Beaumont et al."},
+  {k:"row3",t:"Dreierreihe",p:[[1.3,-0.75],[1.3,0],[1.3,0.75]],note:"Studie: 57 % weniger"},
+  {k:"chain5",t:"Fünferkette",p:[[1.2,0],[-1.2,0],[-2.4,0],[-3.6,0]],note:"Studie: 63 % weniger"},
   // Rumpfmitten im Drohnenvideo der INEOS 1:59 Challenge gemessen (Wien 2019, Mittel aus zwei Einzelbildern).
   // Braucht das große Feld, weil die vordersten Pacer 2,7 m vor dir laufen.
-  // Ergebnisse der Suche mit 1 bis 10 Pacern (korrigiertes Modell, Abstandsregel 1,4 m), v = nur vor dir, a = auch hinter dir.
+  // Ergebnisse der Suche mit 1 bis 10 Pacern (Eichung ab Testversion 56, Abstandsregel 1,4 m), v = nur vor dir, a = auch hinter dir.
   // Sie erscheinen nicht als Knöpfe in der Reihe, sondern über die Zahlen 1 bis 10 darunter.
-  {k:"v1",hide:true,p:[[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 1 Pacer vor dir (66,3 % in der Suche)."},
-  {k:"v2",hide:true,p:[[1.7,-0.5],[1.4,0.1]],note:"Suchergebnis: beste Aufstellung mit 2 Pacern vor dir (76,8 % in der Suche)."},
-  {k:"v3",hide:true,p:[[1.8,0.6],[1.7,-0.5],[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 3 Pacern vor dir (81,1 % in der Suche)."},
-  {k:"v4",hide:true,big:true,p:[[2.4,-1.2],[1.8,0.6],[1.7,-0.5],[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 4 Pacern vor dir (82,3 % in der Suche)."},
-  {k:"v5",hide:true,big:true,p:[[3.6,0.6],[2,-1],[1.8,0.6],[1.7,-0.5],[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 5 Pacern vor dir (82,2 % in der Suche)."},
-  {k:"v6",hide:true,big:true,p:[[3.6,0.6],[3.6,-1],[2,-1],[1.8,0.6],[1.7,-0.5],[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 6 Pacern vor dir (82,4 % in der Suche)."},
-  {k:"v7",hide:true,big:true,p:[[3.6,0.5],[3.6,-1.1],[2,-1],[1.8,1.2],[1.7,-0.5],[1.6,0.6],[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 7 Pacern vor dir (83,4 % in der Suche)."},
-  {k:"v8",hide:true,big:true,p:[[3.6,0.5],[3.6,-1.1],[3.4,1.4],[2.2,-1],[1.7,-0.5],[1.7,1.2],[1.6,0.6],[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 8 Pacern vor dir (83,5 % in der Suche)."},
-  {k:"v9",hide:true,big:true,p:[[3.6,0.5],[3.6,-1.1],[3.4,1.4],[2.8,-1.4],[2.2,-1],[1.7,-0.5],[1.7,1.2],[1.6,0.6],[1.4,0]],note:"Suchergebnis: beste Aufstellung mit 9 Pacern vor dir (83,7 % in der Suche)."},
-  {k:"v10",hide:true,big:true,p:[[3.6,0.5],[3.6,-1.1],[3.4,1.4],[2.8,-1.4],[2.2,-1],[1.7,-0.5],[1.7,1.2],[1.6,0.6],[1.4,0],[1.4,-1.4]],note:"Suchergebnis: beste Aufstellung mit 10 Pacern vor dir (83,7 % in der Suche)."},
-  {k:"a1",hide:true,p:[[1.4,0]],note:"Suchergebnis mit Läufern auch hinter dir (66,3 % in der Suche)."},
-  {k:"a2",hide:true,p:[[1.7,-0.5],[1.4,0.1]],note:"Suchergebnis mit Läufern auch hinter dir (76,8 % in der Suche)."},
-  {k:"a3",hide:true,p:[[1.7,-0.5],[1.4,0.1],[-0.6,0.3]],note:"Suchergebnis mit Läufern auch hinter dir (81,8 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
-  {k:"a4",hide:true,p:[[1.7,-0.5],[1.4,0.1],[-0.6,0.3],[-0.6,-0.3]],note:"Suchergebnis mit Läufern auch hinter dir (86,8 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
-  {k:"a5",hide:true,big:true,p:[[2.5,0.6],[1.7,-0.5],[1.4,0.1],[-0.6,0.3],[-0.6,-0.3]],note:"Suchergebnis mit Läufern auch hinter dir (88,4 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
-  {k:"a6",hide:true,big:true,p:[[2.3,0.6],[1.7,-0.5],[1.4,0.1],[-0.4,1],[-0.6,0.3],[-0.6,-0.3]],note:"Suchergebnis mit Läufern auch hinter dir (89,7 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
-  {k:"a7",hide:true,big:true,p:[[2.5,0.8],[1.7,-0.5],[1.4,0.1],[-0.4,1],[-0.6,0.3],[-0.6,-0.3],[-1.2,-0.6]],note:"Suchergebnis mit Läufern auch hinter dir (90,9 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
-  {k:"a8",hide:true,big:true,p:[[3.4,-0.6],[2.5,0.8],[1.7,-0.5],[1.4,0.1],[-0.4,1],[-0.6,0.3],[-0.6,-0.3],[-1.2,-0.6]],note:"Suchergebnis mit Läufern auch hinter dir (90,6 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
-  {k:"a9",hide:true,big:true,p:[[3.4,-0.6],[2.4,-1.4],[2.3,0.6],[1.7,-0.5],[1.4,0.1],[-0.4,1],[-0.6,0.3],[-0.6,-0.3],[-1.2,-0.6]],note:"Suchergebnis mit Läufern auch hinter dir (90,8 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
-  {k:"a10",hide:true,big:true,p:[[3.4,-0.6],[2.5,0.8],[2.4,-1.4],[1.7,-0.5],[1.4,0.1],[-0.4,1],[-0.6,0.3],[-0.6,-0.3],[-1.2,-0.6],[-1.2,0.6]],note:"Suchergebnis mit Läufern auch hinter dir (91,7 % in der Suche). Läufer hinter dir sind durchlässig gerechnet."},
+  {k:"v1",hide:true,p:[[1.4,0]],note:"Beste mit 1 vor dir: 57 % in der Suche"},
+  {k:"v2",hide:true,p:[[1.6,0.5],[1.4,-0.1]],note:"Beste mit 2 vor dir: 68 % in der Suche"},
+  {k:"v3",hide:true,p:[[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 3 vor dir: 72 % in der Suche"},
+  {k:"v4",hide:true,p:[[2,1.1],[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 4 vor dir: 74 % in der Suche"},
+  {k:"v5",hide:true,p:[[2,-1.2],[2,1.1],[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 5 vor dir: 75 % in der Suche"},
+  {k:"v6",hide:true,big:true,p:[[3.6,-0.6],[2,-1.2],[2,1.1],[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 6 vor dir: 76 % in der Suche"},
+  {k:"v7",hide:true,big:true,p:[[3.6,-0.6],[3.2,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 7 vor dir: 76 % in der Suche"},
+  {k:"v8",hide:true,big:true,p:[[3.6,-0.6],[3.4,-1.4],[3.2,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 8 vor dir: 75 % in der Suche"},
+  {k:"v9",hide:true,big:true,p:[[3.6,-0.5],[3.6,1.1],[3.4,-1.4],[3.1,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 9 vor dir: 76 % in der Suche"},
+  {k:"v10",hide:true,big:true,p:[[3.6,-0.5],[3.6,1.1],[3.4,-1.4],[2.9,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.5,1.4],[1.4,0]],note:"Beste mit 10 vor dir: 76 % in der Suche"},
+  {k:"a1",hide:true,p:[[1.4,0]],note:"Beste mit 1 Pacer: 57 % in der Suche"},
+  {k:"a2",hide:true,p:[[1.6,0.5],[1.4,-0.1]],note:"Beste mit 2 Pacern: 68 % in der Suche"},
+  {k:"a3",hide:true,p:[[1.4,0],[-0.5,-0.3],[-0.5,0.3]],note:"Beste mit 3 Pacern: 77 % in der Suche"},
+  {k:"a4",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.5,-0.3],[-0.5,0.3]],note:"Beste mit 4 Pacern: 84 % in der Suche"},
+  {k:"a5",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.5,-0.3],[-0.5,0.3],[-0.5,0.9]],note:"Beste mit 5 Pacern: 86 % in der Suche"},
+  {k:"a6",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.4,-0.9],[-0.4,0.9],[-0.5,-0.3],[-0.5,0.3]],note:"Beste mit 6 Pacern: 88 % in der Suche"},
+  {k:"a7",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.4,-0.9],[-0.4,0.9],[-0.5,-0.3],[-0.5,0.3],[-1,-0.6]],note:"Beste mit 7 Pacern: 89 % in der Suche"},
+  {k:"a8",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.4,-0.9],[-0.4,0.9],[-0.5,-0.3],[-0.5,0.3],[-1,-0.6],[-1,0.6]],note:"Beste mit 8 Pacern: 90 % in der Suche"},
+  {k:"a9",hide:true,big:true,p:[[2.2,-0.9],[1.7,0.5],[1.4,-0.1],[-0.3,-0.9],[-0.5,-0.3],[-0.5,0.3],[-0.5,0.9],[-1,-0.6],[-1,0.6]],note:"Beste mit 9 Pacern: 91 % in der Suche"},
+  {k:"a10",hide:true,big:true,p:[[2.2,-0.9],[1.7,0.5],[1.4,-0.1],[-0.3,-0.9],[-0.5,-0.3],[-0.5,0.3],[-0.5,0.9],[-1,-0.6],[-1,0.6],[-1.4,0]],note:"Beste mit 10 Pacern: 92 % in der Suche"},
   // Dieselbe Aufstellung mit gleichmäßigen Abständen nach Fernandes et al. 2025 (Formation 11), zum fairen Vergleich mit eigenen Aufstellungen.
-  {k:"ineosI",t:"INEOS ideal",big:true,p:[[1.2,0],[1.7,-0.5],[1.7,0.5],[2.2,-1],[2.2,1],[-1.2,-0.4],[-1.2,0.4]],ref:76.1,src:"Fernandes et al."},
+  {k:"ineosI",t:"INEOS ideal",big:true,p:[[1.2,0],[1.7,-0.5],[1.7,0.5],[2.2,-1],[2.2,1],[-1.2,-0.4],[-1.2,0.4]],note:"Studie 76 %, Entwickler 78 bis 85 %"},
   {k:"ineos",t:"INEOS Rennen",big:true,p:[[1.42,-0.05],[2.14,0.30],[2.67,0.61],[2.09,-0.47],[2.63,-0.75],[-2.20,0.23],[-2.16,-0.47]],
    note:"So gelaufen, gemessen im Drohnenvideo, Wien 2019."}
 ];
-const VALID=[["1 Pacer vorn, 1,2 m", 70.1, 70.2, "geeicht"], ["Pacer vorn + zwei seitlich", 33.4, 34.1, "geeicht"], ["Pacer vorn + hinten", 75.6, 73.9, "geeicht"], ["2 Pacer vorn mit Lücke", 41.3, 37.8, "Test"], ["1 Pacer vorn, 1,0 m", 76.0, 74.4, "Test"], ["1 Pacer vorn, 1,5 m", 63.2, 64.6, "Test"], ["Dreierreihe vorn, 1,3 m (andere Arbeitsgruppe)", 57.3, 66.2, "Test"], ["Fünferkette, Position 2 (andere Arbeitsgruppe)", 63.3, 74.4, "Test"]];
-
-// Zwölf Aufstellungen aus Fernandes, Gandur und Santos 2025 (3D-Simulation, 5,95 m/s, Tabelle 7), Modellwerte mit Testversion 54 gerechnet.
-const VALID2=[["1 vorn, 30 cm versetzt",18.2,35.6],["1 vorn",52.6,70.3],["2 vorn mit Lücke",41.8,38.7],["3 vorn, du hinter einer Lücke",41.4,38.8],["Dreierreihe vorn",60.3,69.4],["2 vorn, 1 neben dir",58.7,57.8],["2 vorn versetzt, 1 neben dir",41.4,38.8],["Breaking2, Raute",74.0,68.8],["Breaking2, mit 8 Läufern",65.9,64.3],["Breaking2, Dreierreihe + 3",74.1,78.6],["INEOS ideal",76.1,88.1],["vorn + hinten",61.7,73.9]];
+// [Aufstellung, Schickhofer & Hanson 2021 (mit * andere Arbeit), Fernandes et al. 2025, Modell]
+const VALID=[["1 vorn, 1,0 m","76",null,66],["1 vorn, 1,2 m","70","53",61],["1 vorn, 1,5 m","63",null,55],["1 vorn, 30 cm versetzt",null,"18",33],["vorn + hinten","76","62",66],["2 vorn mit Lücke","41","42",41],["vorn + zwei seitlich","33",null,33],["Dreierreihe vorn, 1,2 m",null,"60",62],["Dreierreihe vorn, 1,3 m","57*",null,59],["3 vorn, du hinter einer Lücke",null,"41",40],["2 vorn, 1 neben dir",null,"59",52],["2 vorn versetzt, 1 neben dir",null,"41",39],["Fünferkette, Platz 2","63*",null,66],["Breaking2, Raute",null,"74",63],["Breaking2, mit 8 Läufern",null,"66",61],["Breaking2, Dreierreihe + 3",null,"74",69],["INEOS ideal",null,"76",83]];
 
 // ---- Umrechnung in Kraft, Energie und Zeit (da Silva et al., 52-kg-Referenzläufer) ----
 const KD=0.2065;       // Widerstand allein in N je (m/s)²: 1,39 % von 52 kg bei 2-h-Tempo
@@ -830,8 +824,8 @@ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grid=+b.dataset.
 $("air").onclick=()=>{showAir=!showAir;$("air").setAttribute("aria-pressed",String(showAir));};
 addEventListener("resize",measure);
 // Drei Stufen: Standardfeld, größeres Feld, größeres Feld ganz auf dem Bildschirm
-const SIZES=[{NX:128,NY:240,MY:90,F0:0.09034818107883136,settle:3000,np:2600,txt:"3,8 × 7,2 m"},
-             {NX:160,NY:320,MY:140,F0:0.09035746588309605,settle:4200,np:4300,txt:"4,8 × 9,6 m"}];
+const SIZES=[{NX:128,NY:240,MY:90,F0:0.09838074913626746,settle:3000,np:2600,txt:"3,8 × 7,2 m"},
+             {NX:160,NY:320,MY:140,F0:0.09839786912511486,settle:4200,np:4300,txt:"4,8 × 9,6 m"}];
 const ZOOMS=[[0,false],[1,false],[1,true]];
 let zoom=0, sizeIx=0, fieldMsg=0, lost=0;
 function setZoom(z){
@@ -919,8 +913,7 @@ const setCm=makeWheel("wCm",range(145,205,1),v=>v+" cm",v=>{BODY.h=v;ui();readou
 // Bildrate begrenzen: "max" zeichnet im Takt des Bildschirms, sonst höchstens so viele Bilder je Sekunde. Die Rechnung läuft unabhängig davon.
 let fpsCap=0, nextDraw=0, lastLoop=0;
 const setFps=makeWheel("wFps",[0,60,50,40,30,24,20,15],v=>v?String(v):"max",v=>{fpsCap=v; nextDraw=0;},null,true);
-$("valid").innerHTML=VALID.map(v=>'<tr><td>'+v[0]+'</td><td class="num">'+de(v[1],1)+' %</td><td class="num">'+de(v[2],1)+' %</td><td><span class="pill '+(v[3]==="geeicht"?"warn":"ok")+'">'+v[3]+'</span></td></tr>').join("");
-$("valid2").innerHTML=VALID2.map(v=>{const d=v[2]-v[1];return '<tr><td>'+v[0]+'</td><td class="num">'+de(v[1],1)+' %</td><td class="num">'+de(v[2],1)+' %</td><td class="num">'+(d<0?"−":"+")+de(Math.abs(d),0)+'</td></tr>';}).join("");
+$("valid").innerHTML=VALID.map(v=>'<tr><td>'+v[0]+'</td><td class="num">'+(v[1]||"–")+'</td><td class="num">'+(v[2]||"–")+'</td><td class="num"><strong>'+v[3]+'</strong></td></tr>').join("");
 
 // ---- Luftteilchen ---------------------------------------------------------
 // Die Teilchen sind überall gleich dicht, auch im Windschatten: Luft ist auch dort, sie ist nur langsamer. Jedes lebt eine Weile,
@@ -1025,15 +1018,15 @@ function drawGrid(){
 // Senkrechte Schnittebene längs der Laufrichtung. x = Höhe (Boden bei x=1), y = Strecke (Einlass vorn bei y=0).
 // Gerechnet mit bewegten Armen und Beinen. Druckausgleich (mu) lässt Luft seitlich aus der Ebene entweichen, lam füllt den
 // Windschatten von der Seite wieder auf. lam, mu und die Bremsstärke PDT sind so gewählt, dass der über den Körper gemittelte Wind
-// hinter einem Pacer √(1−p) der Studie trifft: 1,0/1,2/1,5/2,0 m Soll 0,49/0,55/0,61/0,68, Rechnung 0,52/0,54/0,60/0,67.
+// hinter einem Pacer √(1−p) der Draufsicht trifft: 1,0/1,2/1,5/2,0 m Soll 0,58/0,63/0,66/0,73, Rechnung 0,58/0,61/0,67/0,75.
 // Die angezeigten Zahlen stammen weiter aus der Draufsicht.
 // Zellgröße 4,5 cm statt 3 cm: gut dreimal schneller, damit die Figuren fast in Echtzeit laufen. Für das Bild reicht das.
 const DXS=0.045, NX2=74, NY2=150, YME=82, S2=7.5;   // 3,3 m hoch, 6,75 m lang, du 3,7 m hinter dem Einlass
-const PAR2={U:0.1,nu:0.003,cs:0.16,lam:0.0014,mu:0.25,walls:true,Ug:0.1,porous:true,moving:true}, LAM2=0.0014;
+const PAR2={U:0.1,nu:0.003,cs:0.16,lam:0.0021,mu:0.25,walls:true,Ug:0.1,porous:true,moving:true}, LAM2=0.0021;
 const SLICE=0.2;                                // bis 20 cm seitlich kräftig gezeichnet, weiter außen blasser
 // Wie viel Windschatten ein seitlich versetzter Läufer in deiner Ebene noch gibt: [Versatz in m, Anteil, dazu nötige Bremsstärke].
-// Der Anteil ist aus der geeichten Draufsicht gemessen (45 cm Körperbreite, 1 bis 3 m dahinter fast gleich), ab gut 50 cm bleibt nichts.
-const LAT=[[0,1,1],[0.05,0.97,0.7],[0.1,0.93,0.43],[0.15,0.82,0.21],[0.2,0.68,0.116],[0.25,0.6,0.09],[0.3,0.45,0.054],[0.4,0.23,0.022],[0.5,0.03,0.003],[0.53,0,0]];
+// Der Anteil ist aus der geeichten Draufsicht gemessen (45 cm Körperbreite, 1 bis 3 m dahinter fast gleich), ab 80 cm bleibt nichts.
+const LAT=[[0,1,1],[0.05,0.97,0.6],[0.1,0.94,0.43],[0.15,0.85,0.23],[0.2,0.72,0.12],[0.25,0.67,0.097],[0.3,0.535,0.06],[0.4,0.35,0.032],[0.5,0.17,0.013],[0.6,0.09,0.007],[0.7,0.045,0.003],[0.8,0,0]];
 function latAt(lat,j){lat=Math.abs(lat); for(let i=1;i<LAT.length;i++) if(lat<=LAT[i][0]){const p=LAT[i-1],q=LAT[i]; return p[j]+(q[j]-p[j])*(lat-p[0])/(q[0]-p[0]);} return 0;}
 const sideW=lat=>latAt(lat,1);
 let sim2=null, sideT=0;
@@ -1547,14 +1540,14 @@ function powerChart(){
 function bodyUi(){const rel=3600/(+$("pace").value)+(+$("wind").value), F=kd()*Math.pow(rel/3.6,2);
   $("duOut").textContent=(rel<0?"Allein schiebt dich die Luft mit ":"Allein bremst dich die Luft mit ")+de(F,1)+" N.";
   try{localStorage.setItem("wk-body",JSON.stringify(BODY));}catch(e){}}
-$("sbars").innerHTML=[["Normale Pacer im Rennen","Stryd-Artikel, Schätzung",17],["V-Formation bei INEOS","Stryd-Artikel, aus der Endzeit zurückgerechnet",33],["1 Pacer, 1,2 m direkt vor dir","Schickhofer und Hanson, Simulation, danach ist diese App geeicht",70],["10 cm hinter dem Vordermann","Pugh, Messung, laut Stryd-Artikel im Rennen nicht machbar",80]]
+$("sbars").innerHTML=[["Normale Pacer im Rennen","Stryd-Artikel, Schätzung",17],["V-Formation bei INEOS","Stryd-Artikel, aus der Endzeit zurückgerechnet",33],["1 Pacer, 1,2 m direkt vor dir","Mitte aus zwei Simulationen (53 und 70 %), danach ist diese App geeicht",61],["10 cm hinter dem Vordermann","Pugh, Messung, laut Stryd-Artikel im Rennen nicht machbar",80]]
   .map((q,i)=>'<div class="sb'+(i===2?" app":"")+'"><div>'+q[0]+'</div><em>'+q[2]+' %</em><i style="width:'+q[2]+'%"></i><span>'+q[1]+'</span></div>').join("");
 
 function readout(){
   luft();
   const pace=+$("pace").value, wind=+$("wind").value, v=3600/pace, rel=v+wind;   // rel = Fahrtwind allein, km/h
   const p=1-M.rel[1], settling=!M.done, coarse=M.phase==="coarse", P=PRESETS.find(q=>q.k===preset);
-  const prog=coarse?Math.min(15,15*M.n/1000):15+85*Math.min(0.97,M.n/(sizeIx?3000:1300));
+  const prog=coarse?Math.min(15,15*M.n/1000):15+85*Math.min(0.97,M.n/(sizeIx?2600:2200));
   const st=$("status"); st.className="status";
   if(noteN>0){noteN--; st.textContent=note; st.className="status warn"; var keepMsg=true;}
   else if(fieldMsg>0){fieldMsg--; st.textContent=lost?(lost===1?"1 Pacer lag außerhalb des kleinen Felds und ist entfernt.":lost+" Pacer lagen außerhalb des kleinen Felds und sind entfernt."):"Feld "+SIZES[sizeIx].txt+(ZOOMS[zoom][1]?", ganz sichtbar":"")+" · bis zu "+MAXP+" Pacer";
@@ -1590,9 +1583,8 @@ function readout(){
   $("result").textContent=!M.shown?"Berechnung läuft …"
     :(settling?"Vorläufig: ":"")+(dt>=0?"≈ "+de(dt,1)+" s/km schneller":"≈ "+de(-dt,1)+" s/km langsamer")+" · Energie "+(en>=0?"−":"+")+de(Math.abs(en),1)+" %"+(inc>10?" · grob":"");
   if(back){if(!keepMsg){st.textContent="Wind von hinten: gleiche Rechnung gespiegelt, nicht an Studien geeicht."; st.className="status warn";} return;}
-  if(!keepMsg) st.textContent=!P?"Eigene Aufstellung · etwa ± 9 Punkte"
+  if(!keepMsg) st.textContent=!P?"Eigene Aufstellung · etwa ± 7 Punkte"
     :P.note?P.note
-    :P.ref?"Studienwert: "+de(P.ref,1)+" % weniger ("+P.src+")"
     :P.k==="solo"?"Ohne Pacer. Das ist der Bezugswert.":"Für diese Aufstellung gibt es keinen Studienwert.";
 }
 let frame=0;
