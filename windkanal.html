@@ -143,7 +143,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="view">
 <div class="inner">
   <header>
-    <div class="kicker">Testversion 52</div>
+    <div class="kicker">Testversion 53</div>
     <h1>Windkanal für Läufer</h1>
   </header>
 
@@ -227,7 +227,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>Schrittfrequenz</dt>
       <dd>Das dritte Rad unter „Tempo + Wind“. Voreingestellt sind 180 Schritte pro Minute, also 3 Schritte pro Sekunde. Bei höherem Tempo wird dann nur der Schritt länger. Bei „auto“ folgt sie dem Tempo nach den Messwerten von Fukuchi et al.: 162 Schritte pro Minute bei 9 km/h, 172 bei 12,6 km/h, 184 bei 16,2 km/h, höchstens 186. So viele hat Eliud Kipchoge in einer Seitenaufnahme bei 2:52 min/km. Sie steigt also nur wenig, das meiste Tempo kommt aus der Schrittlänge. Du kannst sie auch fest einstellen, dann wird bei höherem Tempo nur der Schritt länger. Sie wirkt nur auf die Figuren der Seitenansicht, nicht auf die Prozentzahlen.</dd>
       <dt>Zeitlupe</dt>
-      <dd>In der Seitenansicht wird die Luft um die bewegten Arme und Beine laufend neu gerechnet. Das braucht viele Rechenschritte pro Sekunde, mehr als ein Handy in Echtzeit schafft. Deshalb laufen die Figuren auf „Auto“ so langsam, dass die Luft genau mitkommt. Unter „Bild“ bei „Zeitlupe“ stellst du das Tempo fest ein: Echtzeit, ×1,5 oder ×2 (halb so schnell). Schafft das Gerät die Luft dann nicht, läuft sie verzögert hinter den Figuren her, das Bild bleibt aber gleichmäßig. Unten rechts im Bild steht, was gerade gilt.</dd>
+      <dd>In der Seitenansicht wird die Luft um die bewegten Arme und Beine laufend neu gerechnet. Das braucht viele Rechenschritte pro Sekunde, mehr als manches Handy in Echtzeit schafft. Deshalb laufen die Figuren auf „Auto“ so langsam, dass die Luft genau mitkommt. Ist das Gerät schnell genug, laufen sie in Echtzeit. Unter „Bild“ bei „Zeitlupe“ stellst du das Tempo fest ein: Echtzeit, ×1,5 oder ×2 (halb so schnell). Schafft das Gerät die Luft dann nicht, läuft sie verzögert hinter den Figuren her, das Bild bleibt aber gleichmäßig. Unten rechts im Bild steht, was gerade gilt.</dd>
       <dt>Wirbel</dt>
       <dd>Der Schalter unter „Bild“ zeigt, wie sich hinter den Läufern Wirbel ablösen. Die Wirbel sind berechnet, nicht aufgemalt. Gemessen wird trotzdem im ruhigen Modus, weil nur der an der Studie geeicht ist.</dd>
       <dt>Tempo und Wind</dt>
@@ -799,7 +799,7 @@ function setView(r){road=r; $("vTunnel").setAttribute("aria-pressed",String(!r))
                              :"Du stehst, die Luft strömt an dir vorbei, wie im Windkanal. Dunkle Zonen sind Luft, die fast so schnell ist wie du.";
   for(let i=0;i<NP;i++) born(i,true); readout();}
 $("vTunnel").onclick=()=>setView(false); $("vRoad").onclick=()=>setView(true);
-document.querySelectorAll("#slowRow [data-s]").forEach(b=>b.onclick=()=>{slowMode=+b.dataset.s; if(slowMode) slowFix=slowMode;
+document.querySelectorAll("#slowRow [data-s]").forEach(b=>b.onclick=()=>{slowMode=+b.dataset.s; slowHold=1.2; slowOk=0; if(slowMode) slowFix=slowMode;
   document.querySelectorAll("#slowRow [data-s]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));});
 document.querySelectorAll("#figRow [data-f]").forEach(b=>b.onclick=()=>{oldFig=b.dataset.f==="1";
   document.querySelectorAll("#figRow [data-f]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));});
@@ -1326,6 +1326,17 @@ function flipAlong(a,sg){for(let y=0,z=NY2-1;y<z;y++,z--) for(let x=0;x<NX2;x++)
 const sideGrow=[];                                                         // neue Läufer bremsen die Luft erst nach und nach, sonst läuft eine Druckwelle durchs Bild
 let fpsShow=60, fpsTick=0, lastSide=0, fpsSm=60, slowFix=2, rawSm=2, simDebt=0, slowMode=0, nSm=8;   // slowMode 0 = automatisch, sonst feste Zeitlupe
 const SLOWS=[1,1.25,1.5,2,2.5,3,4,5,6,8,10,12];
+// Zeitlupe wählen. raw = Bedarf / Leistung des Geräts, unter 1 heißt: schneller als Echtzeit nötig wäre.
+// Langsamer wird es sofort, wenn das Gerät nicht mitkommt. Schneller erst, wenn die Reserve eine Weile hält, und nach jedem Rückfall doppelt so lange, damit das Tempo nicht pendelt.
+let slowHold=1.2, slowOk=0;
+function pickSlow(raw,dt){
+  rawSm+=0.015*(Math.min(raw,15)-rawSm);
+  if(slowMode){slowFix=slowMode; slowOk=0; return;}
+  const t=SLOWS.find(x=>x>=rawSm*1.05)||12;
+  if(rawSm>slowFix*1.12){slowFix=t; slowOk=0; slowHold=Math.min(40,slowHold*2);}
+  else if(t<slowFix){slowOk+=dt; if(slowOk>slowHold){slowFix=t; slowOk=0;}}
+  else slowOk=0;
+}
 function sideStep(){
   const sp=sideParams();
   PAR2.U=sp.uin; PAR2.Ug=sp.rev?sp.uin:sp.ug; PAR2.lam=LAM2*sp.uin/0.1;                   // Luft strömt mit dem Fahrtwind ein, die Straße läuft mit dem Lauftempo unter euch durch
@@ -1346,8 +1357,7 @@ function sideStep(){
     sideWk.postMessage({cmd:"frame",por:po,bx,by,U:PAR2.U,Ug:PAR2.Ug,lam:PAR2.lam,add},[po.buffer,bx.buffer,by.buffer]);
     const got=sideRecv; sideRecv=0; nSm+=0.25*(got-nSm);
     // Zeitlupe wählen: Bedarf an Schritten je Sekunde gegen das, was der Worker schafft (mit 10 % Reserve)
-    if(sideRate>0){const raw=Math.max(1,1/sp.dtp/(0.9*sideRate)); rawSm+=0.015*(raw-rawSm);
-      if(slowMode) slowFix=slowMode; else if(rawSm>slowFix*1.12||rawSm<slowFix*0.6) slowFix=SLOWS.find(x=>x>=rawSm*1.05)||12;}
+    if(sideRate>0) pickSlow(1/sp.dtp/(0.9*sideRate),dtR);
     slowAvg=slowFix;
     return Math.max(0.5,nSm);
   }
@@ -1355,10 +1365,7 @@ function sideStep(){
   while(simDebt>=1&&n<24&&performance.now()-t1<8){sim2.step(); n++; simDebt--;}
   if(sim2.ux[NX2*5+5]!==sim2.ux[NX2*5+5]){sim2.reset(); sideT=0;}          // Rechnung entgleist: neu starten
   // Zeitlupe wählen: so wenig wie das Gerät schafft, aber in festen Stufen und träge, damit das Tempo nicht schwankt
-  if(n>0){const cap=Math.min(24,n*8/Math.max(0.3,performance.now()-t1)), raw=Math.max(1,dtR/sp.dtp/cap); rawSm+=0.015*(raw-rawSm);
-    // breites Band: die Stufe wechselt nur, wenn das Gerät sie dauerhaft nicht schafft oder deutlich mehr könnte
-    if(slowMode) slowFix=slowMode;                 // fest eingestellt: Figuren laufen so, die Luft kommt nach, so gut das Gerät kann
-    else if(rawSm>slowFix*1.12||rawSm<slowFix*0.6) slowFix=SLOWS.find(x=>x>=rawSm*1.05)||12;}
+  if(n>0) pickSlow(dtR/sp.dtp/Math.min(24,n*8/Math.max(0.3,performance.now()-t1)),dtR);
   slowAvg=slowFix;
   return Math.max(1,n);
 }
