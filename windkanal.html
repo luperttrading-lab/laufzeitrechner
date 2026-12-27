@@ -94,12 +94,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   grid-template-areas:". u ." "l d r"}
 .dpad button{padding:0;font-size:1rem}
 .pinfo{flex:1;min-width:0}
+.main{flex:1;min-width:0;background:var(--gold);border-color:var(--gold);color:#100c02;font-weight:800;overflow:hidden;text-overflow:ellipsis}
 .pwarn{font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.2}
 .toast{position:fixed;z-index:50;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));max-width:520px;margin:0 auto;
   background:#e8742c;color:#fff;font-weight:800;font-size:.98rem;line-height:1.3;text-align:center;
   padding:11px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none;
   opacity:0;transform:translateY(-130%);transition:opacity .18s,transform .18s}
 .toast.show{opacity:1;transform:none}
+.toast.info{background:#1f6b52}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 .pwarn.on{color:var(--warn);font-weight:800;font-size:.86rem}
 .nope{animation:nope .35s}
@@ -143,7 +145,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="view">
 <div class="inner">
   <header>
-    <div class="kicker">Testversion 57</div>
+    <div class="kicker">Testversion 58</div>
     <h1>Windkanal für Läufer</h1>
   </header>
 
@@ -167,7 +169,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <span><i id="lg1c"></i><span id="lg1"></span></span>
       <span><i id="lg2c"></i><span id="lg2"></span></span>
     </div>
-    <p class="small" style="margin:8px 0 0">Jeder Strich ist ein Luftteilchen, seine Länge zeigt das Tempo. Dunkle Flächen sind ruhige Luft. Tippe auf eine freie Stelle, um einen Pacer zu setzen, und ziehe ihn mit dem Finger. Er rastet in 10-cm-Schritten ein. Das Raster zeigt Meter ab dir, die goldenen Linien laufen durch dich. Unter „Bild“ schaltest du ein feines 10-cm-Raster zu und die Luft aus, wenn du nur aufstellen willst. Bis zu zehn Pacer sind möglich. Du bist der goldene Läufer. Mit − rechts über den Reitern wird das Feld größer und die Darstellung kleiner: erst 4,8 × 9,6 m, dann das ganze Feld auf einen Blick. Mit + geht es zurück.</p>
+    <p class="small" style="margin:8px 0 0">Jeder Strich ist ein Luftteilchen, seine Länge zeigt das Tempo. Dunkle Flächen sind ruhige Luft. Tippe auf eine freie Stelle, um einen Pacer zu setzen, und ziehe ihn mit dem Finger. Er rastet in 10-cm-Schritten ein. Stehen sie grob richtig, rückt „Optimieren“ unter „Pacer“ sie auf die besten Plätze für dein Tempo. Das Raster zeigt Meter ab dir, die goldenen Linien laufen durch dich. Unter „Bild“ schaltest du ein feines 10-cm-Raster zu und die Luft aus, wenn du nur aufstellen willst. Bis zu zehn Pacer sind möglich. Du bist der goldene Läufer. Mit − rechts über den Reitern wird das Feld größer und die Darstellung kleiner: erst 4,8 × 9,6 m, dann das ganze Feld auf einen Blick. Mit + geht es zurück.</p>
   </section>
 
   <section class="panel" id="luft">
@@ -205,13 +207,19 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>Berechnung läuft</dt>
       <dd>Nach jeder Änderung rechnet die App zuerst grob, mit halber Auflösung. Nach etwa einer Sekunde steht eine erste Schätzung mit „≈“ da, sie liegt meist bis zu 3 Punkte daneben. Danach verfeinert sie, ausgehend vom groben Ergebnis. Solange gemessen wird, steht „≈“ vor dem Wert, und er kann noch um einige Punkte wandern. Fertig ist die Messung, wenn acht Blöcke von je 100 Rechenschritten höchstens 0,4 Punkte auseinanderliegen. Mit vier Blöcken wie früher hielt die App manchmal zu früh an und lag bis zu 3 Punkte daneben. Dann verschwindet das „≈“, darunter steht „✓ fertig“, und angezeigt wird der Mittelwert der letzten vier Blöcke. Der goldene Balken am oberen Bildrand zeigt den Fortschritt. Danach rechnet die App mit wenig Last weiter und mittelt über einen längeren Zeitraum. Das zeigt ein blasser Balken an derselben Stelle. Der Wert ändert sich dabei meist nur noch um Zehntelpunkte. Tempo und Wind ändern nur die Umrechnung und brauchen keine neue Berechnung.</dd>
       <dt>Mindestabstand</dt>
-      <dd>Wie dicht ein Pacer an dich oder einen anderen Läufer heran darf, hängt vom seitlichen Versatz ab (Mitte zu Mitte):
-        <span style="display:block;margin-top:4px">unter 25 cm seitlich: mindestens 1,4 m längs<br>25 bis 45 cm: mindestens 0,5 m<br>45 bis 60 cm: mindestens 0,3 m<br>ab 60 cm: nebeneinander möglich</span>
-        Die 1,4 m passen auch zum Beinschwung der Figuren: Bei 3:00 min/km bleiben zwischen deinen Beinen und denen des Vordermanns 9 bis 19 cm Platz, je nach Takt. Bei 1,2 m ist es selbst im besten Takt nur etwa 1 cm, das geht in echt nur leicht seitlich versetzt. Die Pacer in deiner Spur laufen deshalb im günstigsten Takt. Die 1,4 m direkt hintereinander stammen aus dem Drohnenvideo der INEOS 1:59 Challenge: So weit liefen Kipchoge und der Pacer vor ihm auseinander, weil die Füße bei diesem Tempo weit nach vorn und hinten schwingen. Die Aufstellungen aus den Studien (1,2 und 1,3 m) bleiben als Knöpfe erhalten, auch wenn sie die Regel unterschreiten. Verschiebst du dort einen Pacer, springt er auf den nächsten erlaubten Platz. Ist ein Zug gesperrt, steht oben der Grund, und wer im Weg ist, bekommt einen orangen Ring. Seitlich um 28 bis 31 cm versetzt liefen die Pacer dort nur 0,53 m hintereinander. Die Stufe 45 bis 60 cm ist eine eigene Annahme.</dd>
+      <dd>Wie dicht ein Pacer an dich oder einen anderen Läufer heran darf, hängt vom seitlichen Versatz und vom Tempo ab (Mitte zu Mitte):
+        <span style="display:block;margin-top:4px">unter 25 cm seitlich: mindestens 1,2 m längs bis 3:05 min/km, 1,1 m bei 3:10 bis 3:25, 1,0 m ab 3:30<br>25 bis 45 cm: mindestens 0,5 m<br>45 bis 60 cm: mindestens 0,3 m<br>ab 60 cm: nebeneinander möglich</span>
+        Je schneller ihr lauft, desto weiter schwingen die Füße nach vorn und hinten, und desto mehr Platz braucht ihr. Die Abstände sind in Rennvideos gemessen, auf etwa 10 cm genau: Im 5000-m-Finale von Paris 2024 liefen die engsten Paare bei 2:40 bis 2:45 min/km 1,2 bis 1,3 m hintereinander, beim Marathon in Frankfurt ein Paar bei 3:31 min/km 1,0 m. Dazwischen rechnet die App mit einer geraden Linie und rundet auf 10 cm auf. Langsamer als 3:30 bleibt es bei 1,0 m, dafür gibt es keine Messung.
+        <span style="display:block;margin-top:4px">Das ist die Untergrenze, nicht das Übliche: Im Finale von Paris waren 1,3 bis 2,1 m normal, Kipchoge ließ bei der INEOS 1:59 Challenge 1,4 m. So dicht geht es nur leicht versetzt. Genau in einer Linie berühren sich die Beine der Figuren in der Seitenansicht, bei 3:00 min/km und 1,2 m gerade so, bei 3:30 min/km und 1,0 m um rund 10 cm. Die Pacer in deiner Spur laufen deshalb im günstigsten Takt. Seitlich versetzt geht es enger: Bei INEOS liefen die Pacer mit 28 bis 31 cm Versatz 0,53 m hintereinander, in Paris mit gut 25 cm Versatz 0,4 bis 0,6 m. Die Stufe 45 bis 60 cm ist eine eigene Annahme.</span>
+        <span style="display:block;margin-top:4px">Stellst du ein schnelleres Tempo ein, rückt die App zu enge Pacer auseinander. Gehst du zurück, stehen sie wieder wie vorher. Ist ein Zug gesperrt, steht oben der Grund, und wer im Weg ist, bekommt einen orangen Ring.</span></dd>
+      <dt>Optimieren</dt>
+      <dd>Stelle deine Pacer grob auf und tippe unter „Pacer“ auf „Optimieren“. Die App verschiebt jeden Pacer, erst um 20, dann um 10 cm, solange dein Luftwiderstand sinkt. Dabei gilt der Mindestabstand für dein Tempo. Wer vor dir läuft, bleibt vor dir, wer hinter dir läuft, bleibt hinter dir. Die besten Aufstellungen misst sie am Ende genauso fein wie die Anzeige. „Zurück“ holt deine eigene Aufstellung wieder. Änderst du danach das Tempo, optimierst du am besten noch einmal.
+        <span style="display:block;margin-top:4px">Gefunden wird die beste Aufstellung in der Nähe von deiner. Kennt die App mit gleich vielen Pacern vor und hinter dir eine klar bessere, wird aus dem Knopf danach „Umstellen auf … %“. Unterschiede von ein, zwei Punkten sind kleiner als der Fehler des Modells. Steht am Ende ein Pacer näher als 1 m schräg vor dir, ist der Wert eher zu hoch, dann steht das unter dem Ergebnis.</span></dd>
       <dt>Beste Aufstellungen</dt>
-      <dd>Unter „Aufstellung“ wählst du mit den Zahlen 1 bis 10 die beste gefundene Aufstellung mit so vielen Pacern, wahlweise nur vor dir oder auch hinter dir. Gefunden hat sie eine Suche mit der Abstandsregel: Für jeden weiteren Pacer wurde jeder erlaubte Platz im 20-cm-Raster probiert, danach wurden alle Pacer noch einmal verschoben. Es ist deshalb die beste Aufstellung, die schrittweise entsteht, nicht sicher die beste überhaupt.
-        <span style="display:block;margin-top:4px">Nur vor dir: 57, 68, 72, 74, 75, 76, 76, 75, 76, 76 % für 1 bis 10 Pacer.<br>Auch hinter dir: 57, 68, 77, 84, 86, 88, 89, 90, 91, 92 %.</span>
-        Nur vor dir ist ab fünf Pacern bei 75 bis 76 % Schluss, da Silva et al. nennen etwa 85 % als Grenze. Mit Läufern hinter dir steigen die Werte bis 92 %. Diesen Werten solltest du wenig trauen: Es gibt nur zwei Studienwerte für einen Läufer hinter dir, beide mit 1,2 m Abstand. Er bringt dort 5,5 und 9 Punkte, im Modell gut 4. Für die 0,5 m aus der Suche gibt es keinen.</dd>
+      <dd>Unter „Aufstellung“ wählst du mit den Zahlen 1 bis 10 die beste gefundene Aufstellung mit so vielen Pacern, wahlweise nur vor dir oder auch hinter dir. Gefunden hat sie eine Suche mit der Abstandsregel, einmal für jeden der drei Mindestabstände. Die App nimmt die passende für dein Tempo. Gestartet wurde jeweils von den besten Aufstellungen mit einem Pacer weniger und von zufälligen Aufstellungen, danach wurden alle Pacer verschoben, solange es half. Es ist deshalb die beste gefundene Aufstellung, nicht sicher die beste überhaupt.
+        <span style="display:block;margin-top:4px"><strong>Nur vor dir</strong>, 1 bis 10 Pacer<br>bis 3:05 min/km: 61, 72, 80, 86, 88, 88, 88, 88, 88, 88 %<br>3:10 bis 3:25: 63, 74, 82, 86, 88, 88, 89, 89, 89, 89 %<br>ab 3:30: 66, 76, 83, 86, 88, 88, 89, 89, 89, 89 %</span>
+        <span style="display:block;margin-top:4px"><strong>Auch hinter dir</strong><br>bis 3:05 min/km: 61, 72, 81, 87, 89, 91, 94, 96, 97, 98 %<br>3:10 bis 3:25: 63, 74, 83, 89, 91, 93, 95, 96, 98, 99 %<br>ab 3:30: 66, 76, 85, 91, 93, 95, 96, 97, 98, 100 %</span>
+        Nur vor dir bringt ab fünf Pacern kaum noch etwas, je nach Tempo ist bei 88 bis 89 % Schluss. Das ist mehr als die etwa 85 %, die da Silva et al. als Grenze nennen, also vermutlich zu hoch. Der Grund sind Pacer 50 cm vor dir und 30 cm versetzt. So dicht wird gelaufen, aber für ihren Windschatten gibt es keine Messung, und bei 1,2 m und 30 cm Versatz liegt das Modell mit 33 % schon über der einzigen Studie (18 %). Mit Läufern hinter dir steigen die Werte im Modell sogar bis 100 %, das gibt es in echt nicht. Diesen Werten solltest du wenig trauen: Es gibt nur zwei Studienwerte für einen Läufer hinter dir, beide mit 1,2 m Abstand. Er bringt dort 5,5 und 9 Punkte, im Modell gut 4. Für die 0,5 m aus der Suche gibt es keinen.</dd>
       <dt>INEOS ideal und INEOS Rennen</dt>
       <dd>Beide Knöpfe zeigen dieselbe Aufstellung. „INEOS ideal“ hat gleichmäßige Abstände, 1,2 m bis zum Pacer vor dir, und kommt im Modell auf 83 %, mit 1,4 m auf 79 %. „INEOS Rennen“ steht so, wie die Läufer im Drohnenvideo liefen: 1,42 m, leicht schief, die hinteren zwei 2,2 m zurück. Das ergibt 68 %. Eigene Aufstellungen vergleichst du am besten mit „INEOS ideal“, denn auch deine Pacer stehen perfekt.
         <span style="display:block;margin-top:4px">Die Entwickler nennen 78 bis 85 % aus Simulation und Windkanal (<a href="https://doi.org/10.1098/rspa.2024.0027">Blocken 2024</a>). Ein anderer Windkanalversuch mit Figuren im Maßstab 1:10 kam nur auf 53 % (Marro et al. 2023, Zahl nach Blocken, der die Figuren für unrealistisch hält).</span></dd>
@@ -300,12 +308,16 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       </div>
       <div class="pinfo">
         <div id="selInfo" style="font-weight:700;font-size:.86rem">Kein Pacer gewählt</div>
-        <div id="pwarn" class="pwarn" role="status" aria-live="polite">Pfeile verschieben um 10 cm.</div>
+        <div id="pwarn" class="pwarn">–</div>
         <div class="row" style="margin-top:6px">
           <button type="button" id="del">Entfernen</button>
           <button type="button" id="clr">Alle weg</button>
         </div>
       </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" id="opt" class="main">Optimieren</button>
+      <button type="button" id="undo" hidden>Zurück</button>
     </div>
   </div>
   <div class="pane" id="pane-wind" hidden>
@@ -489,6 +501,7 @@ let sim={ux:new Float32Array(NX*NY),uy:new Float32Array(NX*NY).fill(PAR.U),body:
 const me={x:MX,y:MY,a:A,b:B};
 const MAXP=10;                         // höchstens zehn Pacemaker
 let pacers=[], sel=-1, paused=false, preset="p14";
+var opt;                                // läuft gerade eine Optimierung? (var: schon beim Aufbau gelesen)
 // ---- Messung im Web Worker: erst grob, dann fein --------------------------
 // Grob: halbe Auflösung (6 cm). Ein Viertel der Zellen und halb so viele Schritte: nach etwa einer Sekunde steht
 // eine erste Schätzung, und das grobe Feld dient als Startfeld der feinen Rechnung.
@@ -518,10 +531,13 @@ function topWorker(self,createSim,REAL){
     if(M.phase==="fine"||(L>=3&&Math.abs(h[L-1]-h[L-2])<2&&Math.abs(h[L-2]-h[L-3])<2)) M.shown=true;   // vorher nur Anlaufschwankung
   }
   function meanB(nb,k){for(let i=1;i<=nb;i++){const a=(hist4[i]||[]).slice(-k); if(a.length) M.rel[i]=a.reduce((x,y)=>x+y,0)/a.length;}}
-  function toFine(){                     // feines Startfeld aus dem groben hochrechnen
+  function upscale(){                    // feines Startfeld aus dem groben hochrechnen
     const U2=new Float32Array(NX*NY), V2=new Float32Array(NX*NY), cx=NX/2;
     for(let y=0;y<NY;y++) for(let x=0;x<NX;x++){const k=(y>>1)*cx+(x>>1); U2[y*NX+x]=simC.ux[k]; V2[y*NX+x]=simC.uy[k];}
-    sim.init(U2,V2); Object.assign(M,{phase:"fine",n:0,blk:0,hist:[],spread:null}); M.sum.fill(0); hist4.length=0;
+    sim.init(U2,V2);
+  }
+  function toFine(){
+    upscale(); Object.assign(M,{phase:"fine",n:0,blk:0,hist:[],spread:null}); M.sum.fill(0); hist4.length=0;
   }
   function work(budget){
     const t0=performance.now(), nb=list.length;
@@ -551,7 +567,28 @@ function topWorker(self,createSim,REAL){
     sim.setBodies(list.map((q,i)=>({x:vortex?q.x+0.37:q.x,y:q.y,a:q.a,b:q.b,pd:behind(q,i)?PDF:0}))); if(!vortex) startMeasure(); dirty=true;
     self.postMessage({type:"body",id,body:sim.body.slice()});
   }
-  self.onmessage=e=>{const d=e.data; if(d.id!==undefined) id=d.id;
+  // Für "Optimieren": eine einzelne Aufstellung ausrechnen, nur grob (fine = false) oder mit demselben Messablauf wie die Anzeige.
+  function* probe(d){
+    if(NX!==d.NX||!sim){NX=d.NX; NY=d.NY; F0=d.F0; F0c=d.F0c; sim=createSim(NX,NY,PAR); simC=createSim(NX/2,NY/2,PARC);}
+    list=d.list; simC.setBodies([]); simC.reset(); simC.setBodies(list.map((q,i)=>({x:q.x/2,y:q.y/2,a:q.a/2,b:q.b/2,pd:behind(q,i)?PDC:0})));
+    let h=[], s=0;
+    for(let n=1;;n++){simC.step(); s+=simC.fy[1];
+      if(n%50===0){h.push(100*(1-s/50/F0c)); s=0; const L=h.length, w=h.slice(-5); if(n>=1600||(n>=500&&w.every((x,i)=>!i||Math.abs(x-w[i-1])<0.4))) break; yield;}}
+    if(!d.fine) return h[h.length-1];
+    sim.setBodies([]); sim.reset(); sim.setBodies(list.map((q,i)=>({x:q.x,y:q.y,a:q.a,b:q.b,pd:behind(q,i)?PDF:0}))); upscale(); h=[]; s=0;
+    for(let n=1;;n++){sim.step(); s+=sim.fy[1];
+      if(n%100===0){h.push(100*(1-s/100/F0)); s=0; const w=h.slice(-8); if(n>=4000||(w.length===8&&Math.max(...w)-Math.min(...w)<=0.4)) break;} if(n%20===0) yield;}
+    return h.slice(-4).reduce((a,b)=>a+b,0)/4;
+  }
+  let halt=0;
+  function runProbe(d){
+    const it=probe(d), run=halt, go=()=>{const t0=performance.now(); let r;
+      do{ if(run!==halt) return; r=it.next(); }while(!r.done&&(REAL||performance.now()-t0<12));
+      if(r.done) self.postMessage({type:"val",job:d.job,v:r.value}); else setTimeout(go,4);};
+    go();
+  }
+  self.onmessage=e=>{const d=e.data; if(d.cmd==="eval"){paused=true; runProbe(d); return;} if(d.cmd==="halt"){halt++; return;}
+    if(d.id!==undefined) id=d.id;
     if(d.cmd==="setup"){NX=d.NX; NY=d.NY; F0=d.F0; F0c=d.F0c; sim=createSim(NX,NY,PAR); simC=createSim(NX/2,NY/2,PARC); list=d.list; place();}
     else if(d.cmd==="bodies"){list=d.list; place();}
     else if(d.cmd==="vortex"){vortex=d.on; Object.assign(PAR,vortex?VOR:CAL); if(!vortex) sim.reset(); place();}
@@ -586,16 +623,16 @@ function onWorker(e){const d=e.data; if(d.id!==cfgId) return;      // veraltete 
   if(d.type==="state"){if(d.st.NX!==NX) return; Object.assign(M,d.st); sim.ux=d.ux; sim.uy=d.uy; wSteps=d.st.steps;}
   else if(d.type==="body"){if(d.body.length===NX*NY) sim.body=d.body;}
 }
-function localWorker(){                    // Ersatz ohne Worker: derselbe Code, zeitversetzt im Hauptprogramm
-  const inner={postMessage:d=>setTimeout(()=>onWorker({data:d}),0),onmessage:null};
+function localWorker(on=onWorker){         // Ersatz ohne Worker: derselbe Code, zeitversetzt im Hauptprogramm
+  const inner={postMessage:d=>setTimeout(()=>on({data:d}),0),onmessage:null};
   topWorker(inner,createSim,false);
   return {postMessage:d=>setTimeout(()=>inner.onmessage({data:d}),0)};
 }
 let lastSetup=null;
 function post(d){worker.postMessage(d);}
+const newWorker=()=>new Worker(URL.createObjectURL(new Blob([createSim.toString()+"\n("+topWorker.toString()+")(self,createSim,true);"],{type:"text/javascript"})));
 try{
-  const src=createSim.toString()+"\n("+topWorker.toString()+")(self,createSim,true);";
-  worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+  worker=newWorker();
   worker.onmessage=onWorker; workerReal=true;
   worker.onerror=()=>{ if(!workerReal) return; workerReal=false; worker=localWorker(); if(lastSetup) post(lastSetup); post({cmd:"bodies",id:cfgId,list:bodyList()}); };
 }catch(err){worker=localWorker(); workerReal=false;}
@@ -648,10 +685,74 @@ function syncWindDir(){const r=relKmh()<0; if(r===rev) return; rev=r;
   for(let i=0;i<NP;i++) py[i]=NY-1-py[i];                       // Teilchen bleiben im Bild, wo sie sind
   if(lastSetup) lastSetup.list=bodyList();
   place();}
-document.addEventListener("visibilitychange",()=>post({cmd:"pause",on:paused||document.hidden}));
+const syncPause=()=>post({cmd:"pause",on:paused||document.hidden||!!opt});   // beim Optimieren gehört die Rechenzeit der Suche
+document.addEventListener("visibilitychange",()=>syncPause());
 
 // vor = Meter vor dir, seit = Meter nach rechts
 const mk=(vor,seit)=>({x:MX+seit/DX,y:MY-vor/DX,a:A,b:B});
+// Beste gefundene Aufstellungen für 1 bis 10 Pacer, je Mindestabstand in einer Spur (12, 11 oder 10 Dezimeter): [Prozent in der Suche, Plätze in dm].
+// v = nur vor dir, a = auch hinter dir. Eichung ab Testversion 56. Sie stehen nicht als Knöpfe in der Reihe, sondern hinter den Zahlen 1 bis 10 darunter.
+const BEST={
+  12:{v:[[61.2,[[12,0]]],
+      [71.8,[[12,-1],[5,3]]],
+      [80,[[15,-7],[12,-1],[5,3]]],
+      [85.9,[[15,-6],[12,0],[5,-3],[5,3]]],
+      [87.7,[[17,-6],[16,7],[12,0],[5,-3],[5,3]]],
+      [87.7,[[36,-8],[16,7],[15,-6],[12,0],[5,-3],[5,3]]],
+      [87.7,[[34,-8],[34,8],[16,-6],[16,7],[12,0],[5,-3],[5,3]]],
+      [88,[[36,-10],[34,8],[17,-12],[16,7],[14,-6],[12,0],[5,-3],[5,3]]],
+      [88.4,[[36,-12],[34,6],[19,14],[18,-12],[14,-6],[14,7],[12,0],[5,-3],[5,3]]],
+      [88.4,[[36,-11],[36,14],[34,6],[20,14],[17,-12],[14,-6],[14,7],[12,0],[5,-3],[5,3]]]],
+    a:[[61.2,[[12,0]]],
+      [71.8,[[12,-1],[5,3]]],
+      [81.2,[[12,0],[-5,-3],[-5,3]]],
+      [87.1,[[16,-5],[12,1],[-5,-3],[-5,3]]],
+      [89.1,[[16,-5],[12,1],[-5,-9],[-5,-3],[-5,3]]],
+      [91.1,[[16,-5],[12,1],[-3,-9],[-3,9],[-5,-3],[-5,3]]],
+      [93.7,[[21,-7],[15,-10],[12,-1],[6,3],[-3,9],[-5,-3],[-6,3]]],
+      [96.2,[[19,-12],[15,-6],[12,-1],[6,3],[-3,9],[-5,-3],[-6,3],[-8,-8]]],
+      [97,[[20,-12],[16,-6],[12,-1],[6,3],[-3,9],[-5,-3],[-6,-9],[-6,3],[-12,0]]],
+      [97.6,[[19,-12],[16,-6],[12,-1],[6,3],[-3,9],[-5,-9],[-5,-3],[-6,3],[-10,-6],[-12,0]]]]},
+  11:{v:[[63.2,[[11,0]]],
+      [74,[[13,-5],[11,1]]],
+      [81.5,[[14,-6],[11,-1],[5,3]]],
+      [86.1,[[14,-6],[11,0],[5,-3],[5,3]]],
+      [87.9,[[16,-7],[15,6],[11,0],[5,-3],[5,3]]],
+      [88.4,[[18,-12],[16,7],[14,-6],[11,0],[5,-3],[5,3]]],
+      [88.7,[[19,-12],[19,12],[15,-6],[14,6],[11,0],[5,-3],[5,3]]],
+      [89,[[36,-13],[19,11],[18,-12],[15,-6],[14,6],[11,0],[5,-3],[5,3]]],
+      [88.8,[[36,-6],[36,13],[19,-11],[18,12],[15,6],[14,-6],[11,0],[5,-3],[5,3]]],
+      [88.8,[[36,-7],[36,12],[34,-14],[19,-11],[17,11],[14,-6],[14,6],[11,0],[5,-3],[5,3]]]],
+    a:[[63.2,[[11,0]]],
+      [74,[[13,-5],[11,1]]],
+      [83.1,[[11,0],[-5,-3],[-5,3]]],
+      [88.9,[[14,-5],[11,1],[-5,-3],[-5,3]]],
+      [91,[[14,-5],[11,1],[-5,-9],[-5,-3],[-5,3]]],
+      [92.8,[[14,-5],[11,1],[-3,-9],[-3,9],[-5,-3],[-5,3]]],
+      [95.3,[[20,-5],[14,-8],[11,-1],[6,3],[-3,9],[-5,-3],[-5,3]]],
+      [95.7,[[20,-11],[20,-5],[13,-8],[11,-1],[6,3],[-3,9],[-5,-3],[-5,3]]],
+      [97.6,[[21,-11],[17,-6],[11,-1],[6,3],[-3,9],[-5,-9],[-5,-3],[-6,3],[-11,0]]],
+      [99,[[21,-11],[17,-6],[11,-1],[6,3],[0,14],[-3,9],[-5,-9],[-5,-3],[-5,3],[-11,0]]]]},
+  10:{v:[[65.8,[[10,0]]],
+      [76,[[13,-5],[10,1]]],
+      [83,[[13,-6],[10,-1],[5,3]]],
+      [86.1,[[14,-6],[11,0],[5,-3],[5,3]]],
+      [88.1,[[16,-6],[15,6],[10,0],[5,-3],[5,3]]],
+      [88.5,[[18,-12],[15,6],[14,-6],[10,0],[5,-3],[5,3]]],
+      [89,[[18,-12],[17,11],[15,-6],[13,6],[10,0],[5,-3],[5,3]]],
+      [89,[[36,-6],[18,12],[17,-11],[15,6],[13,-6],[10,0],[5,-3],[5,3]]],
+      [89.1,[[36,-6],[36,11],[18,12],[17,-11],[13,-6],[13,6],[10,0],[5,-3],[5,3]]],
+      [89.1,[[36,-6],[35,5],[34,-14],[18,-12],[17,11],[13,-6],[13,6],[10,0],[5,-3],[5,3]]]],
+    a:[[65.8,[[10,0]]],
+      [76,[[13,-5],[10,1]]],
+      [85.4,[[10,0],[-5,-3],[-5,3]]],
+      [90.6,[[13,-5],[10,1],[-5,-3],[-5,3]]],
+      [92.6,[[14,-5],[10,1],[-5,-9],[-5,-3],[-5,3]]],
+      [94.6,[[14,-5],[10,1],[-3,-9],[-3,9],[-5,-3],[-5,3]]],
+      [96.1,[[21,-5],[13,-8],[10,-1],[5,3],[-3,10],[-5,-3],[-6,3]]],
+      [97.4,[[20,-12],[19,-5],[13,-8],[10,-1],[5,3],[-3,9],[-5,-3],[-5,3]]],
+      [97.6,[[21,-11],[17,-6],[11,-1],[6,3],[-3,9],[-5,-9],[-5,-3],[-6,3],[-11,0]]],
+      [100.5,[[21,-11],[17,-6],[10,-1],[5,3],[0,14],[-3,9],[-5,-9],[-5,-3],[-5,3],[-10,0]]]]}};
 const PRESETS=[
   {k:"solo",t:"Allein",p:[]},
   {k:"p14",t:"1 vorn, 1,4 m",p:[[1.4,0]],note:"Direkt hinter dem Pacer · etwa ± 7 Punkte"},
@@ -664,28 +765,6 @@ const PRESETS=[
   {k:"chain5",t:"Fünferkette",p:[[1.2,0],[-1.2,0],[-2.4,0],[-3.6,0]],note:"Studie: 63 % weniger"},
   // Rumpfmitten im Drohnenvideo der INEOS 1:59 Challenge gemessen (Wien 2019, Mittel aus zwei Einzelbildern).
   // Braucht das große Feld, weil die vordersten Pacer 2,7 m vor dir laufen.
-  // Ergebnisse der Suche mit 1 bis 10 Pacern (Eichung ab Testversion 56, Abstandsregel 1,4 m), v = nur vor dir, a = auch hinter dir.
-  // Sie erscheinen nicht als Knöpfe in der Reihe, sondern über die Zahlen 1 bis 10 darunter.
-  {k:"v1",hide:true,p:[[1.4,0]],note:"Beste mit 1 vor dir: 57 % in der Suche"},
-  {k:"v2",hide:true,p:[[1.6,0.5],[1.4,-0.1]],note:"Beste mit 2 vor dir: 68 % in der Suche"},
-  {k:"v3",hide:true,p:[[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 3 vor dir: 72 % in der Suche"},
-  {k:"v4",hide:true,p:[[2,1.1],[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 4 vor dir: 74 % in der Suche"},
-  {k:"v5",hide:true,p:[[2,-1.2],[2,1.1],[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 5 vor dir: 75 % in der Suche"},
-  {k:"v6",hide:true,big:true,p:[[3.6,-0.6],[2,-1.2],[2,1.1],[1.7,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 6 vor dir: 76 % in der Suche"},
-  {k:"v7",hide:true,big:true,p:[[3.6,-0.6],[3.2,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 7 vor dir: 76 % in der Suche"},
-  {k:"v8",hide:true,big:true,p:[[3.6,-0.6],[3.4,-1.4],[3.2,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 8 vor dir: 75 % in der Suche"},
-  {k:"v9",hide:true,big:true,p:[[3.6,-0.5],[3.6,1.1],[3.4,-1.4],[3.1,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.4,0]],note:"Beste mit 9 vor dir: 76 % in der Suche"},
-  {k:"v10",hide:true,big:true,p:[[3.6,-0.5],[3.6,1.1],[3.4,-1.4],[2.9,1.4],[2,-1.2],[2,1.1],[1.8,-0.6],[1.7,0.5],[1.5,1.4],[1.4,0]],note:"Beste mit 10 vor dir: 76 % in der Suche"},
-  {k:"a1",hide:true,p:[[1.4,0]],note:"Beste mit 1 Pacer: 57 % in der Suche"},
-  {k:"a2",hide:true,p:[[1.6,0.5],[1.4,-0.1]],note:"Beste mit 2 Pacern: 68 % in der Suche"},
-  {k:"a3",hide:true,p:[[1.4,0],[-0.5,-0.3],[-0.5,0.3]],note:"Beste mit 3 Pacern: 77 % in der Suche"},
-  {k:"a4",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.5,-0.3],[-0.5,0.3]],note:"Beste mit 4 Pacern: 84 % in der Suche"},
-  {k:"a5",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.5,-0.3],[-0.5,0.3],[-0.5,0.9]],note:"Beste mit 5 Pacern: 86 % in der Suche"},
-  {k:"a6",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.4,-0.9],[-0.4,0.9],[-0.5,-0.3],[-0.5,0.3]],note:"Beste mit 6 Pacern: 88 % in der Suche"},
-  {k:"a7",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.4,-0.9],[-0.4,0.9],[-0.5,-0.3],[-0.5,0.3],[-1,-0.6]],note:"Beste mit 7 Pacern: 89 % in der Suche"},
-  {k:"a8",hide:true,p:[[1.7,0.5],[1.4,-0.1],[-0.4,-0.9],[-0.4,0.9],[-0.5,-0.3],[-0.5,0.3],[-1,-0.6],[-1,0.6]],note:"Beste mit 8 Pacern: 90 % in der Suche"},
-  {k:"a9",hide:true,big:true,p:[[2.2,-0.9],[1.7,0.5],[1.4,-0.1],[-0.3,-0.9],[-0.5,-0.3],[-0.5,0.3],[-0.5,0.9],[-1,-0.6],[-1,0.6]],note:"Beste mit 9 Pacern: 91 % in der Suche"},
-  {k:"a10",hide:true,big:true,p:[[2.2,-0.9],[1.7,0.5],[1.4,-0.1],[-0.3,-0.9],[-0.5,-0.3],[-0.5,0.3],[-0.5,0.9],[-1,-0.6],[-1,0.6],[-1.4,0]],note:"Beste mit 10 Pacern: 92 % in der Suche"},
   // Dieselbe Aufstellung mit gleichmäßigen Abständen nach Fernandes et al. 2025 (Formation 11), zum fairen Vergleich mit eigenen Aufstellungen.
   {k:"ineosI",t:"INEOS ideal",big:true,p:[[1.2,0],[1.7,-0.5],[1.7,0.5],[2.2,-1],[2.2,1],[-1.2,-0.4],[-1.2,0.4]],note:"Studie 76 %, Entwickler 78 bis 85 %"},
   {k:"ineos",t:"INEOS Rennen",big:true,p:[[1.42,-0.05],[2.14,0.30],[2.67,0.61],[2.09,-0.47],[2.63,-0.75],[-2.20,0.23],[-2.16,-0.47]],
@@ -715,22 +794,27 @@ const $=id=>document.getElementById(id);
 const de=(x,n)=>x.toFixed(n).replace(".",",");
 const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 function place(){resetMirror(); post({cmd:"bodies",id:++cfgId,list:bodyList()});}
-function apply(){kept=null; place();}
-function loadPreset(k){const P=PRESETS.find(p=>p.k===k);
+function apply(){kept=null; if(opt) stopOpt(); place();}
+// Knopf oder "Beste mit n" (v3, a5 ...), passend zum Mindestabstand deines Tempos
+function formOf(k){const m=/^([va])(\d+)$/.exec(k); if(!m) return PRESETS.find(p=>p.k===k);
+  const [val,L]=BEST[Math.round(gapNow*10)][m[1]][m[2]-1], n=+m[2];
+  return {k,p:L.map(q=>[q[0]/10,q[1]/10]),big:L.some(q=>q[0]>21||q[0]<-38),note:"Beste mit "+n+(m[1]==="v"?" vor dir: ":n>1?" Pacern: ":" Pacer: ")+de(val,0)+" % in der Suche"};}
+function loadPreset(k){const P=formOf(k); wish=null;
   if(P.big&&sizeIx===0){pacers=[]; setZoom(1); fieldMsg=0;}   // Formation passt nur ins große Feld
   preset=k; pacers=P.p.map(q=>mk(q[0],q[1])); sel=-1; apply(); ui();}
 // Mindestabstand längs (Mitte zu Mitte) je nach seitlichem Versatz.
-// Unter 25 cm laufen die Füße in einer Spur: 1,4 m nach dem Drohnenvideo der INEOS 1:59 Challenge. Die Stufe 25–45 cm stützt sich auf die INEOS-Formation
-// (dort 0,53 m längs bei 0,28 bis 0,31 m seitlich), die Stufe 45–60 cm ist eine eigene Annahme.
-const GAPS=[[0.25,1.4],[0.45,0.5],[0.6,0.3]];
-const minGap=w=>{for(const [lim,g] of GAPS) if(w<lim) return g; return 0;};
+// Unter 25 cm laufen die Füße in einer Spur. Dort hängt der Abstand am Tempo, gemessen in Rennvideos: engste Paare 1,2 bis 1,3 m bei 2:40 bis 2:45 min/km
+// (5000-m-Finale Paris 2024), ein Paar mit 1,0 m bei 3:31 (Marathon Frankfurt). Dazwischen gerade Linie, auf 10 cm aufgerundet, langsamer bleibt es bei 1,0 m.
+// Die Stufe 25–45 cm stützt sich auf die INEOS-Formation (0,53 m längs bei 0,28 bis 0,31 m seitlich) und Paris (0,4 bis 0,6 m), die Stufe 45–60 cm ist eine eigene Annahme.
+const lineGap=pace=>Math.ceil(12-2*(Math.max(165,Math.min(210,pace))-165)/45-1e-6)/10;      // in m
+let gapNow=lineGap(180);
+const minGap=w=>w<0.25?gapNow:w<0.45?0.5:w<0.6?0.3:0;
 const cm=v=>Math.round(v*100);
 // Liefert null, wenn q frei ist, sonst den Grund. skip = Index des Pacers, der gerade bewegt wird (−1 für einen neuen).
 let near=[], foul=[];   // near: wer der zuletzt geprüften Stelle zu nah ist (0 = du), foul: davon gerade orange markiert
-function check(q,skip){
+function check(q,skip,all=[me].concat(pacers)){
   near=[]; let why=null;
   if(q.x<A+1||q.x>NX-A-2||q.y<B+14||q.y>NY-B-16) return "ist der Rand des Felds.";
-  const all=[me].concat(pacers);
   for(let i=0;i<all.length;i++){
     if(skip>=0&&i===skip+1) continue;
     const o=all[i], w=cm(Math.abs(o.x-q.x)*DX)/100, d=cm(Math.abs(o.y-q.y)*DX)/100, g=minGap(w);
@@ -742,12 +826,48 @@ function check(q,skip){
   }
   return why;
 }
+// ---- Aufstellungen in Dezimetern: [vor dir, rechts von dir] ----
+const toDm=q=>[Math.round((MY-q.y)*DX*10),Math.round((q.x-MX)*DX*10)], fromDm=p=>mk(p[0]/10,p[1]/10);
+const relM=q=>[(MY-q.y)*DX,(q.x-MX)*DX], posKey=L=>L.map(q=>relM(q).map(v=>Math.round(v*1000)).join(",")).join(";");      // in m, gilt in jedem Feld
+// Zu enge Läufer auseinanderrücken: von dir aus nach außen bekommt jeder den nächsten erlaubten Platz auf seiner Seite, seitlich auszuweichen zählt dreifach.
+// first = Index, der seinen Platz behält. Liefert null, wenn es im Feld keinen Platz gibt.
+function tidy(L,first=-1){
+  const ord=L.map((_,i)=>i).sort((a,b)=>(b===first)-(a===first)||Math.abs(L[a].y-MY)-Math.abs(L[b].y-MY)), out=L.slice(), done=[me];
+  for(const i of ord){const q=L[i], sg=q.y<=MY?1:-1;
+    if(check(q,-1,done)){
+      if(i===first) return null;
+      let best=null, bc=1e9; const p=toDm(q);
+      for(let a=-10;a<=24;a++) for(let w=-6;w<=6;w++){const d=p[0]+sg*a, c=Math.abs(a)+3*Math.abs(w)+(a<0?0.5:0);
+        if(c>=bc||(p[0]&&d*sg<=0)) continue; const n=fromDm([d,p[1]+w]); if(!check(n,-1,done)){best=n; bc=c;}}
+      if(!best) return null; out[i]=best;}
+    done.push(out[i]);}
+  return out;
+}
+// Dasselbe für Plätze in Metern. Müsste im kleinen Feld jemand zur Seite ausweichen, weil vorn oder hinten kein Platz ist, geht es im großen Feld weiter.
+function settle(R){
+  const go=()=>tidy(R.map(p=>mk(p[0],p[1]))); let L=go();
+  if(sizeIx===0&&(!L||L.some((q,i)=>Math.abs(relM(q)[1]-R[i][1])>0.05))){setZoom(1); fieldMsg=0; L=go();}
+  return L;
+}
+// Neues Tempo: Wird der Mindestabstand größer, rücken zu enge Pacer auseinander. Wird er wieder kleiner, stehen sie wie vorher (wish).
+let wish=null, gapT=0;
+function paceRule(){
+  const g=lineGap(+$("pace").value); if(g===gapNow) return; gapNow=g; if(opt) stopOpt();
+  clearTimeout(gapT); gapT=setTimeout(()=>{                                 // erst wenn das Rad zur Ruhe kommt
+    if(/^[va]\d+$/.test(preset)){const k=posKey(pacers); loadPreset(preset); if(posKey(pacers)!==k) tell("Beste Aufstellung für "+mmss(+$("pace").value)+" min/km geladen"); return;}
+    const src=wish&&wish.to===posKey(pacers)?wish:{from:pacers.map(relM),preset}, L=settle(src.from);
+    if(!L){warn("Für "+de(gapNow,1)+" m Abstand ist das Feld zu klein."); return;}
+    const k=posKey(L); if(k===posKey(pacers)) return;
+    const same=k===posKey(src.from.map(p=>mk(p[0],p[1]))); pacers=L.map(q=>({...q})); preset=same?src.preset:""; wish=same?null:{from:src.from,preset:src.preset,to:k}; apply(); ui();
+    tell(same?"Pacer stehen wieder wie vorher":"Bei "+mmss(+$("pace").value)+" min/km mindestens "+de(gapNow,1)+" m: Pacer auseinandergerückt");
+  },450);
+}
 let note="", noteN=0;
 let warnT=0;
-const HINT="Pfeile verschieben um 10 cm.";
 function warn(t){const w=$("toast"); clearTimeout(warnT);   // Warnung als Banner oben am Bildschirm
-  if(t){w.textContent="⚠ "+t; w.classList.add("show"); warnT=setTimeout(()=>warn(null),3500);}
+  if(t){w.textContent="⚠ "+t; w.classList.remove("info"); w.classList.add("show"); warnT=setTimeout(()=>warn(null),3500);}
   else {w.classList.remove("show"); foul=[];}}
+function tell(t){warn(t); const w=$("toast"); w.textContent=t; w.classList.add("info");}   // Mitteilung, keine Warnung
 function block(q,skip,btn){const r=pacers.length>=MAXP&&skip<0?"Höchstens "+MAXP+" Pacer.":check(q,skip);
   if(r){const wo={nU:"Nach vorn ",nD:"Nach hinten ",nL:"Nach links ",nR:"Nach rechts "}[btn&&btn.id]||""; foul=near;
     warn(wo?wo+r:/^ist/.test(r)?"Rand des Felds erreicht.":r[0].toUpperCase()+r.slice(1));
@@ -762,6 +882,7 @@ function ui(){
   else $("selInfo").textContent=pacers.length?"Tippe einen Pacer an, um ihn zu wählen":"Kein Pacer im Feld";
   ["nU","nD","nL","nR","del"].forEach(id=>$(id).disabled=!s);
   $("clr").disabled=!pacers.length;
+  $("pwarn").textContent="Hintereinander ab "+de(gapNow,1)+" m"; optUi();
   const pace=+$("pace").value, wind=+$("wind").value, v=3600/pace;
   const ms=Math.round(KM*pace);
   $("paceState").textContent=de(v,1)+" km/h";
@@ -805,10 +926,91 @@ function nudge(dx,dy,btn){const q=pacers[sel];if(!q)return;
   if(check(q,sel)) for(let k=2;k<=6&&check(n,sel);k++) if(!check(at(k),sel)) n=at(k);
   if(block(n,sel,btn)){q.x=n.x;q.y=n.y;preset="";apply();ui();}}
 $("nU").onclick=()=>nudge(0,-1,$("nU")); $("nD").onclick=()=>nudge(0,1,$("nD")); $("nL").onclick=()=>nudge(-1,0,$("nL")); $("nR").onclick=()=>nudge(1,0,$("nR"));
+// ---- Optimieren -----------------------------------------------------------
+// Musterschritt-Suche: Jeder Pacer (und jede Gruppe vor und hinter dir gemeinsam) wird erst um 20, dann um 10 cm in acht Richtungen verschoben, solange
+// dein Widerstand sinkt. Gerechnet wird grob und in mehreren Workern gleichzeitig, immer aus gleichmäßiger Strömung: Mit dem Feld der vorigen Aufstellung als Start
+// bräuchte es zwar weniger Schritte, die Werte lagen im Versuch aber bis zu 27 Punkte daneben. Bis zu drei der besten Aufstellungen werden am Ende fein gemessen, eine je Worker.
+var undo=null, better=null; opt=null;       // better: bekannte bessere Aufstellung mit gleich vielen Pacern vor und hinter dir
+const canSwap=()=>!!better&&better.g===gapNow&&better.to===posKey(pacers);
+// Beste bekannte Aufstellung mit f Pacern vor und h hinter dir, aus den Bestenlisten zusammengesetzt. v = Wert aus der Suche, wenn genau diese Aufstellung dort steht.
+function bestKnown(f,h){
+  const T=BEST[Math.round(gapNow*10)], hint=L=>L.filter(q=>q[0]<0);
+  if(!h) return f&&f<=10?{L:T.v[f-1][1].map(q=>[q[0]/10,q[1]/10]),v:T.v[f-1][0]}:null;
+  const e=T.a.find(a=>a[1].length===f+h&&hint(a[1]).length===h&&a[1].every(q=>q[0])); if(e) return {L:e[1].map(q=>[q[0]/10,q[1]/10]),v:e[0]};
+  const b=h===1?[[-5,-3]]:(T.a.map(a=>hint(a[1])).find(L=>L.length===h)); if(!b||f+h>10) return null;
+  return {L:(f?T.v[f-1][1]:[]).concat(b).map(q=>[q[0]/10,q[1]/10]),v:null};
+}
+// Aufstellung aus Metern setzen, wenn nötig im großen Feld
+function putRel(R){if(sizeIx===0&&R.some(p=>check(mk(p[0],p[1]),-1,[])==="ist der Rand des Felds.")) setZoom(1); pacers=R.map(p=>mk(p[0],p[1])); wish=null; apply();}
+function swapBest(){const b=better, R=pacers.map(relM), old=preset, prev=undo; putRel(b.L); preset=""; sel=-1; undo={from:R,preset:old,to:posKey(pacers),prev}; ui(); readout();
+  tell("Umgestellt: "+de(b.v,0)+" % weniger Luftwiderstand im Modell");}
+function stopOpt(){if(!opt) return; const o=opt; opt=null; o.pool.forEach(w=>{if(w.terminate) w.terminate(); else w.postMessage({cmd:"halt"});}); syncPause(); ui(); readout();}
+function optUi(){const b=$("opt"); b.disabled=!pacers.length; b.textContent=opt?"Stopp":canSwap()?"Umstellen auf "+de(better.v,0)+" %":"Optimieren für "+mmss(+$("pace").value)+" min/km"; b.classList.toggle("main",!opt); b.style.flex="1";
+  $("undo").hidden=!!opt||!(undo&&undo.to===posKey(pacers));}
+function optStart(){
+  const o={pool:[],free:[],jobs:[],wait:{},memo:new Map(),n:0,id:0,best:null,shown:null}, Z=SIZES[sizeIx], F0c=sizeIx?0.0503024328989932:0.05029469033331829;
+  const pump=()=>{while(o.free.length&&o.jobs.length){const w=o.free.pop(), j=o.jobs.shift(); w.job=j; w.postMessage({cmd:"eval",job:j.id,NX,NY,F0:Z.F0,F0c,fine:j.fine,list:j.list});}};
+  const on=w=>e=>{if(opt!==o||e.data.type!=="val"||!w.job||w.job.id!==e.data.job) return; const j=w.job; w.job=null; o.free.push(w); o.n++; j.res(e.data.v); pump();};
+  const add=()=>{const w=localWorker(e=>on(w)(e)); o.pool.push(w); o.free.push(w); return w;};
+  const k=workerReal?Math.max(2,Math.min(6,(navigator.hardwareConcurrency||5)-1)):0;
+  for(let i=0;i<k;i++){const w=newWorker(); w.onmessage=on(w); o.pool.push(w); o.free.push(w);
+    w.onerror=()=>{if(opt!==o) return; o.pool=o.pool.filter(x=>x!==w); o.free=o.free.filter(x=>x!==w); if(w.job){o.jobs.unshift(w.job); w.job=null;} if(!o.pool.length) add(); pump();};}
+  if(!k) add();
+  // Wert einer Aufstellung (Prozent weniger Widerstand), jede nur einmal gerechnet
+  o.ask=(L,fine)=>{const key=(fine?"f":"g")+posKey(L); if(!o.memo.has(key)) o.memo.set(key,new Promise(res=>{o.jobs.push({id:++o.id,fine:!!fine,res,list:[me].concat(L).map(q=>({x:q.x,y:q.y,a:q.a,b:q.b}))}); pump();}));
+    return o.memo.get(key);};
+  return o;
+}
+async function optimize(){
+  if(opt){stopOpt(); return;}
+  if(canSwap()&&!vortex&&relKmh()>=3){swapBest(); return;}
+  const why=!pacers.length?"Setze zuerst Pacer ins Feld.":vortex?"Schalte zuerst die Wirbel aus.":relKmh()<3?"Optimieren geht nur mit Fahrtwind von vorn.":"";
+  if(why){warn(why); return;}
+  const known=M.done?100*(1-M.rel[1]):null, fromPreset=preset, R=pacers.map(relM), start=settle(pacers.map(q=>toDm(q).map(v=>v/10))), from=R.map(p=>mk(p[0],p[1])), okStart=from.every((q,i)=>!check(q,-1,[me].concat(from.filter((_,j)=>j!==i))));
+  if(!start){warn("Für "+de(gapNow,1)+" m Abstand ist das Feld zu klein."); return;}
+  // Wer vor dir läuft, bleibt mindestens 30 cm vor dir, wer hinter dir läuft, 30 cm dahinter. Wer neben dir steht, darf beides werden.
+  const side=start.map(q=>{const d=toDm(q)[0]; return d>=3?1:d<=-3?-1:0;}), sideOk=L=>L.every((q,i)=>{const d=toDm(q)[0]; return side[i]>0?d>=3:side[i]<0?d<=-3:true;});
+  warn(null); const o=opt=optStart(); o.est=22*from.length+12; syncPause(); ui(); readout();
+  const all=[]; let cur=start, v=await o.ask(cur); if(opt!==o) return; all.push([v,cur]); o.best=v;
+  const shift=(L,ix,a,w,keep)=>{const N=L.map((q,i)=>{if(!ix.includes(i)) return q; const p=toDm(q); return fromDm([p[0]+a,p[1]+w]);});
+    if(N.some((q,i)=>ix.includes(i)&&check(q,-1,[me]))) return null;
+    const M=N.every((q,i)=>!check(q,-1,[me].concat(N.filter((_,j)=>j!==i))))?N:keep<0?null:tidy(N,keep); return M&&sideOk(M)?M:null;};
+  // Beste Verschiebung aus einer Liste nehmen und in dieselbe Richtung weitergehen, solange es hilft
+  const tryAll=async(ix,dirs,keep)=>{
+    const C=dirs.map(d=>({d,L:shift(cur,ix,d[0],d[1],keep)})).filter(c=>c.L); if(!C.length) return 0;
+    const V=await Promise.all(C.map(c=>o.ask(c.L))); if(opt!==o) return 0; V.forEach((x,i)=>all.push([x,C[i].L]));
+    let b=0; V.forEach((x,i)=>{if(x>V[b]) b=i;}); if(V[b]<=v+0.05) return 0;
+    const v0=v; v=V[b]; cur=C[b].L; o.best=v;
+    for(;;){const L=shift(cur,ix,C[b].d[0],C[b].d[1],keep); if(!L) break; const x=await o.ask(L); if(opt!==o) return 0; all.push([x,L]); if(x<=v+0.05) break; v=x; cur=L; o.best=v;}
+    return v-v0;};
+  const D8=s=>[[s,0],[-s,0],[0,s],[0,-s],[s,s],[s,-s],[-s,s],[-s,-s]], D4=s=>D8(s).slice(0,4), idx=start.map((_,i)=>i);
+  for(const s of [2,1]) for(let round=0;round<4;round++){
+    let gain=0;
+    for(const g of [idx.filter(i=>side[i]>0),idx.filter(i=>side[i]<0)]) if(g.length>1){gain+=await tryAll(g,D4(s),-1); if(opt!==o) return;}
+    // von innen nach außen: Wer dir am nächsten ist, zählt am meisten
+    for(const i of idx.slice().sort((a,b)=>Math.abs(cur[a].y-MY)-Math.abs(cur[b].y-MY))){gain+=await tryAll([i],D8(s),i); if(opt!==o) return;}
+    if(gain<0.15) break;
+  }
+  const kn=bestKnown(side.filter((x,i)=>x>0||(!x&&start[i].y<=MY)).length,side.filter((x,i)=>x<0||(!x&&start[i].y>MY)).length), LB=kn&&kn.L.map(p=>mk(p[0],p[1]));
+  const ask2=!!kn&&kn.v===null&&LB.every((q,i)=>!check(q,-1,[me].concat(LB.filter((_,j)=>j!==i))));
+  o.fine=true; const seen=new Set(), top=all.sort((a,b)=>b[0]-a[0]).filter(a=>{const k=posKey(a[1]); if(seen.has(k)) return false; seen.add(k); return true;})
+    .filter((a,i,T)=>a[0]>T[0][0]-0.8).slice(0,Math.max(1,Math.min(3,o.pool.length-(known===null?1:0)-(ask2?1:0)))).map(a=>a[1]);
+  const V=await Promise.all(top.map(L=>o.ask(L,true)).concat([known===null?o.ask(from,true):known,ask2?o.ask(LB,true):kn&&kn.v!==null?kn.v:-99])); if(opt!==o) return;
+  const vk=V.pop(), v1=V.pop(); let b=0; V.forEach((x,i)=>{if(x>V[b]) b=i;});
+  o.done={n:o.n,from:v1,to:V[b]}; optLast=o.done; stopOpt();
+  const swap=v=>{better=vk>=v+1?{g:gapNow,L:kn.L,v:vk,to:posKey(pacers)}:null; ui(); return better?". Ganz anders aufgestellt gehen "+de(vk,0)+" %.":"";};
+  if(okStart&&V[b]<v1+0.3){const z=swap(v1); tell((z?"In deiner Nähe geht nichts besser: ":"Steht schon so gut wie optimal: ")+de(v1,0)+" % weniger Luftwiderstand"+z); return;}
+  pacers=top[b].map(q=>({...q})); preset=""; wish=null; apply(); undo={from:R,preset:fromPreset,to:posKey(pacers),prev:undo&&undo.to===posKey(from)?undo:null}; const z=swap(V[b]); readout();
+  tell("Optimiert für "+mmss(+$("pace").value)+" min/km: "+de(v1,0)+" → "+de(V[b],0)+" % weniger Luftwiderstand"+z);
+}
+let optLast=null;
+$("opt").onclick=optimize;
+$("undo").onclick=()=>{if(!undo) return; const u=undo; warn(null); putRel(u.from); preset=u.preset; undo=u.prev; ui(); readout();};
 $("del").onclick=()=>{if(sel<0)return;pacers.splice(sel,1);sel=-1;preset=pacers.length?"":"solo";apply();ui();};
 $("clr").onclick=()=>loadPreset("solo");
-$("pause").onclick=()=>{paused=!paused; post({cmd:"pause",on:paused||document.hidden});$("pause").setAttribute("aria-pressed",String(paused));$("pause").textContent=paused?"▶":"❚❚";$("pause").setAttribute("aria-label",paused?"Weiter":"Pause");};
+$("pause").onclick=()=>{paused=!paused; syncPause();$("pause").setAttribute("aria-pressed",String(paused));$("pause").textContent=paused?"▶":"❚❚";$("pause").setAttribute("aria-label",paused?"Weiter":"Pause");};
 $("vor").onclick=()=>{
+  if(opt) stopOpt();
   if(!vortex&&M.done) kept=1-M.rel[1];
   vortex=!vortex; $("vor").setAttribute("aria-pressed",String(vortex));
   resetMirror(); post({cmd:"vortex",id:++cfgId,on:vortex}); readout();};   // der Worker schwingt beim Zurückschalten sauber neu ein
@@ -913,7 +1115,7 @@ const range=(a,b,st)=>{const o=[];for(let v=a;v<=b;v+=st)o.push(v);return o;};
 const windCol=v=>v>0?"var(--head)":v<0?"var(--tail)":"var(--ink)";
 const setWind=makeWheel("wWind",range(-30,30,1),v=>(v>0?"+":v<0?"−":"")+Math.abs(v),v=>{$("wind").value=v;syncWindDir();ui();readout();},windCol);
 $("wWind").firstChild.insertAdjacentHTML("beforeend",'<div class="wtag t">Rück.</div><div class="wtag b">Gegen</div>');
-const setPace=makeWheel("wPace",range(170,450,5),v=>mmss(v),v=>{$("pace").value=v;syncWindDir();ui();readout();});
+const setPace=makeWheel("wPace",range(170,450,5),v=>mmss(v),v=>{$("pace").value=v;syncWindDir();paceRule();ui();readout();});
 // Schrittfrequenz: "auto" folgt dem Tempo, sonst fester Wert. Wirkt nur auf die Figuren der Seitenansicht.
 const setCad=makeWheel("wCad",[0].concat(range(150,210,2)),v=>v?String(v):"auto",v=>{CAD=v;ui();});
 const setKg=makeWheel("wKg",range(40,130,1),v=>v+" kg",v=>{BODY.m=v;ui();readout();},null,true);
@@ -1562,7 +1764,7 @@ $("sbars").innerHTML=[["Normale Pacer im Rennen","Stryd-Artikel, Schätzung",17]
 function readout(){
   luft();
   const pace=+$("pace").value, wind=+$("wind").value, v=3600/pace, rel=v+wind;   // rel = Fahrtwind allein, km/h
-  const p=1-M.rel[1], settling=!M.done, coarse=M.phase==="coarse", P=PRESETS.find(q=>q.k===preset);
+  const p=1-M.rel[1], settling=!M.done, coarse=M.phase==="coarse", P=formOf(preset);
   const prog=coarse?Math.min(15,15*M.n/1000):15+85*Math.min(0.97,M.n/(sizeIx?2600:2200));
   const st=$("status"); st.className="status";
   if(noteN>0){noteN--; st.textContent=note; st.className="status warn"; var keepMsg=true;}
@@ -1583,6 +1785,10 @@ function readout(){
     $("result").textContent="Kaum Fahrtwind: Der Rückenwind ist so schnell wie du.";
     st.textContent="Die Luft steht fast um dich. Hier gibt es nichts zu sparen."; st.className="status warn"; return;
   }
+  if(opt){const o=opt, pr=o.fine?96:Math.min(95,Math.round(95*o.n/o.est)), bz=$("busy"); o.pr=Math.max(o.pr||0,pr); bz.style.opacity=1; bz.style.width=o.pr+"%";
+    $("drag").textContent=o.best===null?"…":"≈ "+de(o.best,0)+" % weniger"; $("dragSub").textContent=(o.fine?"beste werden fein gemessen":"beste bisher")+" · "+o.pr+" %";
+    $("inflow").textContent=o.best===null?"…":de(rel*Math.sqrt(Math.max(0,1-o.best/100)),1)+" km/h"; $("inflowSub").textContent="gefühlter Wind · allein "+de(rel,1);
+    $("result").textContent="Optimiert für "+mmss(pace)+" min/km …"; st.textContent=o.n+(o.n===1?" Aufstellung":" Aufstellungen")+" geprüft"; return;}
   // Wind von hinten (rel < 0): Die Luft schiebt. Wer hinter dir läuft, nimmt dir Schub weg. Gleiche Rechnung, gespiegelt, aber nicht an Studien geeicht.
   const back=rel<0, ar=Math.abs(rel), Fs=kd()*Math.pow(ar/3.6,2), Fn=Fs*(1-p);
   // Solange gemessen wird, steht ein ≈ davor. Der Endwert steht ohne ≈ und mit Haken darunter.
@@ -1599,7 +1805,9 @@ function readout(){
   $("result").textContent=!M.shown?"Berechnung läuft …"
     :(settling?"Vorläufig: ":"")+(dt>=0?"≈ "+de(dt,1)+" s/km schneller":"≈ "+de(-dt,1)+" s/km langsamer")+" · Energie "+(en>=0?"−":"+")+de(Math.abs(en),1)+" %"+(inc>10?" · grob":"");
   if(back){if(!keepMsg){st.textContent="Wind von hinten: gleiche Rechnung gespiegelt, nicht an Studien geeicht."; st.className="status warn";} return;}
-  if(!keepMsg) st.textContent=!P?"Eigene Aufstellung · etwa ± 7 Punkte"
+  // 85 %: Grenze nach da Silva et al. Für Pacer dicht schräg vor dir gibt es keinen Studienwert. Bei 1,2 m und 30 cm Versatz liegt das Modell mit 33 % über der einzigen Studie (18 %).
+  const eng=pacers.some(q=>{const [d,w]=relM(q); return d>0.05&&d<0.95&&Math.abs(w)<0.6;});
+  if(!keepMsg) st.textContent=M.shown&&p>0.855?"Mehr als 85 % sind in echt kaum möglich":eng?"Pacer näher als 1 m: Wert eher zu hoch":!P?"Eigene Aufstellung · etwa ± 7 Punkte"
     :P.note?P.note
     :P.k==="solo"?"Ohne Pacer. Das ist der Bezugswert.":"Für diese Aufstellung gibt es keinen Studienwert.";
 }
