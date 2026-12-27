@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windkanal für Läufer</title>
+<meta name="claude:search" content="Interaktiver Windkanal für Läufer. Zeigt von oben und von der Seite, wie Pacer die Luft um dich verändern, und rechnet aus Tempo, Wind, Gewicht und Größe Luftwiderstand, Watt und Zeitgewinn aus. Windschatten-Simulator mit Luftteilchen und laufenden Figuren.">
 <style>
 /* Layout: oben scrollt der Windkanal mit Erklärungen, unten steht die Bedienleiste fest. */
 :root{
@@ -116,6 +117,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .whint{font-size:.7rem;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wtag{position:absolute;right:3px;font-size:.54rem;font-weight:800;pointer-events:none}
 .wtag.t{top:9px;color:var(--tail)} .wtag.b{bottom:9px;color:var(--head)}
+.du{display:grid;grid-template-columns:auto 76px 84px minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}
+.du .wcell{padding:0} .du b{font-size:.83rem;color:var(--muted)} .du .small{white-space:normal;line-height:1.25;font-size:.76rem}
+.cost td:first-child span{display:block;font-size:.76rem;color:var(--muted)} .cost td.num{font-weight:700} .cost th{letter-spacing:0;text-transform:none;font-size:.76rem}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 8px;align-items:center;margin:9px 0 0;font-size:.86rem} .sb span{grid-column:1/-1;font-size:.76rem;color:var(--muted)}
+.sb i{display:block;height:12px;border-radius:2px;background:var(--link)} .sb.app i{background:var(--gold)} .sb em{font-style:normal;font-weight:700;text-align:right}
+#pw{display:block;width:100%;height:auto;margin:6px 0 2px} #pw text{font:11px var(--body);fill:var(--muted)}
+.cap{font-size:.76rem;color:var(--muted);margin:0 0 10px} .panel h3{font:700 1rem var(--body);margin:18px 0 4px} .panel a{color:var(--link)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--text2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 .scroll{overflow-x:auto}
@@ -135,7 +143,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="view">
 <div class="inner">
   <header>
-    <div class="kicker">Testversion 51</div>
+    <div class="kicker">Testversion 52</div>
     <h1>Windkanal für Läufer</h1>
   </header>
 
@@ -162,6 +170,33 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
     <p class="small" style="margin:8px 0 0">Jeder Strich ist ein Luftteilchen, seine Länge zeigt das Tempo. Dunkle Flächen sind ruhige Luft. Tippe auf eine freie Stelle, um einen Pacer zu setzen, und ziehe ihn mit dem Finger. Er rastet in 10-cm-Schritten ein. Das Raster zeigt Meter ab dir, die goldenen Linien laufen durch dich. Unter „Bild“ schaltest du ein feines 10-cm-Raster zu und die Luft aus, wenn du nur aufstellen willst. Bis zu zehn Pacer sind möglich. Du bist der goldene Läufer. Mit − rechts über den Reitern wird das Feld größer und die Darstellung kleiner: erst 4,8 × 9,6 m, dann das ganze Feld auf einen Blick. Mit + geht es zurück.</p>
   </section>
 
+  <section class="panel" id="luft">
+    <h2>Was dich die Luft kostet</h2>
+    <p class="small" id="luftTxt" style="margin-bottom:4px"></p>
+    <table class="cost"><thead><tr><th></th><th class="num">Kraft</th><th class="num">Leistung</th><th class="num">Gewinn</th></tr></thead><tbody id="luftTab"></tbody></table>
+    <p class="cap" id="luftCap" style="margin-top:8px">Die Leistung ist kleiner als Kraft mal Tempo, weil deine Muskeln gegen den Wind besser arbeiten als beim Laufen selbst. Der Bestfall gilt nur, wenn du ständig genau an deinem Platz läufst. Im Rennen liegt der Gewinn wahrscheinlich zwischen den beiden Zeilen.</p>
+    <h3>Luftleistung nach Tempo</h3>
+    <svg id="pw" viewBox="0 0 340 178" role="img" aria-label="Luftleistung in Watt nach Lauftempo, ohne und mit deinem Wind"></svg>
+    <p class="cap" id="pwCap"></p>
+    <h3>Wie viel bringt Windschatten?</h3>
+    <div id="sbars"></div>
+    <p class="cap" style="margin-top:8px">Weniger Luftwiderstand als allein. Die Angaben liegen weit auseinander, weil Abstand und Methode verschieden sind.</p>
+    <h3>Der Artikel dahinter</h3>
+    <p>Hans van Dijk und Ron van Megen haben 2019 im Stryd-Blog vorgerechnet, was der Luftwiderstand beim Laufen höchstens ausmacht:</p>
+    <ul>
+      <li>Bei Eliud Kipchoges Tempo (21,1 km/h) gehen allein und ohne Wind 29 von 341 Watt in die Luft, also 8,5 %. Ganz ohne Luftwiderstand käme er laut ihrem Modell auf 1:54 im Marathon.</li>
+      <li>Ihre Formel: Luftleistung = ½ · Luftdichte · cdA · (Tempo + Gegenwind)² · Tempo. cdA ist die Luftwiderstandsfläche, im Schnitt 0,24 m². Für dich rechnet die App sie aus Gewicht und Größe um.</li>
+      <li>Gegen den Wind arbeiten die Muskeln mit besserem Wirkungsgrad, ähnlich wie bergauf. Deshalb zählen von den tatsächlichen 0,42 m² nur etwa 57 %. Rückenwind zählt nur etwa halb so stark.</li>
+    </ul>
+    <h3>Kritisch gelesen</h3>
+    <ul>
+      <li><strong>Rechenfehler im Artikel.</strong> Dort stehen 20, 25 und 50 % weniger Luftwiderstand. Aus den genannten Flächen folgen 17 % (Pacer gegen allein), 20 % (INEOS gegen Pacer) und 33 % (INEOS gegen allein). Hier stehen die korrigierten Werte.</li>
+      <li><strong>INEOS ist nicht gemessen.</strong> Der Wert ist aus der Endzeit zurückgerechnet. Schuhe, Strecke und Form stecken mit drin.</li>
+      <li><strong>Die 17 % sind eine Schätzung.</strong> Eine Messung dazu nennt der Artikel nicht. Er steht im Blog eines Herstellers von Leistungsmessern.</li>
+    </ul>
+    <p class="cap" style="margin:10px 0 0">Quellen: <a href="https://blog.stryd.com/2019/12/20/what-is-the-theoretical-impact-of-air-resistance/">Stryd-Blog 2019</a>, <a href="https://arxiv.org/abs/2104.11976">Schickhofer und Hanson 2021</a>. Die Arbeiten von Pugh und Davies, auf die sich der Artikel stützt, sind nicht im Original geprüft.</p>
+  </section>
+
   <section class="panel">
     <h2>Was die Zahlen bedeuten</h2>
     <dl>
@@ -180,7 +215,9 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <dt>Gefühlter Wind</dt>
       <dd>So stark müsste der Fahrtwind im Alleinlauf sein, damit dich dieselbe Kraft bremst wie jetzt. Die Kraft wächst mit dem Quadrat des Winds, deshalb gilt: gefühlter Wind = Fahrtwind × Wurzel aus dem Rest-Widerstand. Beispiel: 70 % weniger Widerstand lässt 30 % übrig, die Wurzel daraus ist 0,55, bei 15 km/h sind das 8,2 km/h. Läufst du allein, steht dort dein voller Fahrtwind.</dd>
       <dt>Sekunden pro Kilometer</dt>
-      <dd>So viel schneller könntest du bei gleicher Anstrengung laufen. Gerechnet nach da Silva et al. für einen 52 kg schweren Läufer. Für Marathonzeiten über 2 Stunden stützt sich die Umrechnung auf Werte, die ich nicht am Volltext prüfen konnte.</dd>
+      <dd>So viel schneller könntest du bei gleicher Anstrengung laufen. Gerechnet nach da Silva et al., umgerechnet auf dein Gewicht und deine Größe. Schwerere Läufer haben mehr Luftwiderstand, aber weniger pro Kilo, deshalb gewinnen sie etwas weniger Zeit. Für Marathonzeiten über 2 Stunden stützt sich die Umrechnung auf Werte, die ich nicht am Volltext prüfen konnte.</dd>
+      <dt>Gewicht und Größe</dt>
+      <dd>Unter „Tempo + Wind“ stellst du bei „Du“ beides ein. Die App merkt es sich auf diesem Gerät, wenn der Browser das erlaubt. Der Luftwiderstand wächst mit der Körperoberfläche (Formel von DuBois). Ausgangspunkt ist der Läufer aus der Studie von da Silva et al. mit 52 kg, für ihn sind 1,67 m angenommen. 70 kg und 1,78 m ergeben 19 % mehr Kraft, 90 kg und 1,85 m 36 % mehr. Der Prozentwert über dir und die Figuren im Bild ändern sich nicht.</dd>
       <dt>Fahrtwind und mitgerissene Luft</dt>
       <dd>Beides ist dieselbe Strömung, nur anders betrachtet. Unter „Bild“ wechselst du die Sicht. Bei „Fahrtwind“ stehst du still und die Luft strömt an dir vorbei. Bei „Mitgerissene Luft“ steht die Luft, und du siehst, was die Läufer mit ihr machen: Vorn schieben sie sie weg, hinter sich reißen sie sie mit. Die dunkle, ruhige Zone der einen Sicht ist der Sog der anderen.</dd>
       <dt>Seitenansicht</dt>
@@ -216,6 +253,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <li><strong>Ersatz für die dritte Dimension.</strong> In echt weicht Luft über die Köpfe aus und füllt den Windschatten von oben wieder auf. Das Modell bildet beides mit je einer Stellschraube nach.</li>
       <li><strong>Messmodus und Wirbelmodus.</strong> Im Messmodus zeigt das Modell den zeitlichen Mittelwert: eine ruhige, lange Zone langsamer Luft. Der Schalter „Wirbel“ rechnet die Strömung ohne die beiden Stellschrauben. Dann lösen sich echte Wirbel ab, aber die Prozentwerte stimmen nicht mehr, hinter einem Pacer käme fast 90 % heraus. Deshalb zeigt der Wirbelmodus nur das Bild und die Zahl aus dem Messmodus.</li>
       <li><strong>Prozentwert unabhängig vom Tempo.</strong> Tempo und Wind ändern im Modell die Kraft in Newton, nicht den Anteil.</li>
+      <li><strong>Pacer so breit wie du.</strong> Gewicht und Größe ändern die Kraft, nicht den Anteil. Bist du deutlich breiter als dein Pacer, sparst du in echt weniger als angezeigt.</li>
       <li><strong>Läufer hinter dir sind durchlässig.</strong> In der Rechenebene auf Brusthöhe wären zwei Läufer nebeneinander hinter dir eine fast geschlossene Wand. Davor staut sich die Luft und schiebt dich an, im Modell bis über 100 %. In echt strömt sie zwischen den Beinen und über die Schultern weg. Läufer, die mindestens 30 cm hinter dir laufen, bremsen die Luft deshalb nur in ihrer Fläche, statt sie abprallen zu lassen. Die Stärke ist so gewählt, dass „vorn + hinten“ 73,9 statt 75,6 % ergibt: 1,7 Punkte unter der Studie, so viel wie die übliche Abweichung des Modells, dafür bleiben Wände aus Läufern hinter dir unter 85 %. Über diesen Läufern steht keine Prozentzahl, weil ihr eigener Wert bei dieser Rechnung nicht aussagekräftig ist. Zwei frühere Versuche haben nicht gereicht: eine dritte Stellschraube im Rechenkern (63 Einstellungen ohne Kompromiss) und ein fester Abschlag auf den Schub von hinten (bei mehreren Läufern hinten zu schwach).</li>
       <li><strong>Geeicht, nicht unabhängig.</strong> Weil das Modell an der Studie von Schickhofer und Hanson ausgerichtet ist, kann es deren Zahlen nicht bestätigen.</li>
     </ul>
@@ -267,6 +305,10 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <div class="wcell"><div class="wlabel">Tempo · min/km</div><div id="wPace"></div><div class="wstate" id="paceState"></div><div class="whint" id="paceOut"></div></div>
       <div class="wcell"><div class="wlabel">Schritte · /min</div><div id="wCad"></div><div class="wstate" id="cadState"></div><div class="whint" id="cadOut"></div></div>
     </div>
+    <div class="du"><b>Du</b>
+      <div class="wcell"><div id="wKg" aria-label="Gewicht in Kilogramm"></div></div>
+      <div class="wcell"><div id="wCm" aria-label="Körpergröße in Zentimetern"></div></div>
+      <div class="small" id="duOut"></div></div>
     <input type="hidden" id="pace" value="180"><input type="hidden" id="wind" value="0">
   </div>
   <div class="pane" id="pane-view" hidden>
@@ -639,7 +681,17 @@ const VALID=[["1 Pacer vorn, 1,2 m", 70.1, 70.2, "geeicht"], ["Pacer vorn + zwei
 
 // ---- Umrechnung in Kraft, Energie und Zeit (da Silva et al., 52-kg-Referenzläufer) ----
 const KD=0.2065;       // Widerstand allein in N je (m/s)²: 1,39 % von 52 kg bei 2-h-Tempo
-const BW=52*9.81, K=6.13, KM=42.195;
+const K=6.13, KM=42.195;
+// Gewicht und Größe: Der Widerstand wächst mit der Körperoberfläche nach DuBois, bezogen auf 52 kg und angenommene 1,67 m.
+const BODY={m:70,h:178};
+try{const b=JSON.parse(localStorage.getItem("wk-body")); if(b&&b.m>=40&&b.m<=130&&b.h>=145&&b.h<=205){BODY.m=Math.round(b.m); BODY.h=Math.round(b.h);}}catch(e){}
+const skin=(m,h)=>0.007184*Math.pow(m,0.425)*Math.pow(h,0.725);
+const kd=()=>KD*skin(BODY.m,BODY.h)/skin(52,167);               // N je (m/s)²
+// Luftleistung nach van Dijk und van Megen (Stryd-Blog 2019): cdA 0,24 m² bei 65 kg und 1,80 m, enthält den Wirkungsgrad der Muskeln.
+// 0,98 J je kg und m für das Laufen selbst folgt aus ihrem Beispiel (341 W, 6,09 W/kg, Berlin mit 0,20 m²).
+const airW=(kmh,wind)=>{const r=Math.max(0,kmh+wind)/3.6; return 0.5*1.205*0.24*skin(BODY.m,BODY.h)/skin(65,180)*r*r*kmh/3.6;};
+const runW=kmh=>0.98*BODY.m*kmh/3.6;
+const gainS=(pace,rel,p)=>pace*ratio(KM*pace/60)*p*K*kd()*Math.pow(rel/3.6,2)/(BODY.m*9.81);   // s/km bei gleicher Anstrengung
 const incAt=T=>K*1.39*Math.pow(120/T,2);
 const RA=[[120,222],[180,188],[240,179],[300,180]].map(([T,s])=>[T,(s/(T*60))/(0.573*incAt(T)/100)]);
 function ratio(T){T=Math.min(300,Math.max(120,T));for(let i=0;i<3;i++){const [a,ra]=RA[i],[b,rb]=RA[i+1];if(T<=b)return ra+(T-a)/(b-a)*(rb-ra);}return RA[3][1];}
@@ -703,6 +755,7 @@ function ui(){
   $("cadOut").textContent="Schritt "+de(v/3.6/(spm/60),2)+" m";
   $("windState").textContent=wind===0?"Windstille":Math.abs(wind)+" "+(wind>0?"Gegenwind":"Rückenwind");
   $("windState").style.color=windCol(wind);
+  bodyUi(); powerChart();
   $("windOut").textContent=v+wind<=-3?"schiebt mit "+de(-(v+wind),1):v+wind<3?"kaum Fahrtwind":"Fahrtwind "+de(v+wind,1);
 }
 
@@ -841,6 +894,8 @@ $("wWind").firstChild.insertAdjacentHTML("beforeend",'<div class="wtag t">Rück.
 const setPace=makeWheel("wPace",range(170,450,5),v=>mmss(v),v=>{$("pace").value=v;syncWindDir();ui();readout();});
 // Schrittfrequenz: "auto" folgt dem Tempo, sonst fester Wert. Wirkt nur auf die Figuren der Seitenansicht.
 const setCad=makeWheel("wCad",[0].concat(range(150,210,2)),v=>v?String(v):"auto",v=>{CAD=v;ui();});
+const setKg=makeWheel("wKg",range(40,130,1),v=>v+" kg",v=>{BODY.m=v;ui();readout();},null,true);
+const setCm=makeWheel("wCm",range(145,205,1),v=>v+" cm",v=>{BODY.h=v;ui();readout();},null,true);
 // Bildrate begrenzen: "max" zeichnet im Takt des Bildschirms, sonst höchstens so viele Bilder je Sekunde. Die Rechnung läuft unabhängig davon.
 let fpsCap=0, nextDraw=0, lastLoop=0;
 const setFps=makeWheel("wFps",[0,60,50,40,30,24,20,15],v=>v?String(v):"max",v=>{fpsCap=v; nextDraw=0;},null,true);
@@ -1397,7 +1452,47 @@ function drawSide(n){
 cvS.addEventListener("click",()=>warn("Pacer setzt und verschiebst du in der Ansicht von oben."));
 
 // ---- Anzeige --------------------------------------------------------------
+// Abschnitt „Was dich die Luft kostet“
+let luftOld="";
+function luft(){
+  const pace=+$("pace").value, wind=+$("wind").value, v=3600/pace, rel=v+wind;
+  const wt=wind===0?"Windstille":Math.abs(wind)+" km/h "+(wind>0?"Gegenwind":"Rückenwind");
+  let txt="Bei "+mmss(pace)+" min/km, "+wt+", "+BODY.m+" kg und "+de(BODY.h/100,2)+" m.", tab="";
+  if(rel<3) txt+=rel<=-3?" Die Luft kommt von hinten und schiebt dich. Windschatten bringt hier nichts.":" Du spürst kaum Fahrtwind, es gibt nichts zu sparen.";
+  else{
+    const F=kd()*Math.pow(rel/3.6,2), W=airW(v,wind), sh=100*W/(W+runW(v)), p=vortex?(kept===null?null:kept):M.shown?1-M.rel[1]:null;
+    txt+=" Allein gehen "+de(sh,1)+" % deiner Laufleistung in die Luft.";
+    const row=(n,sub,p)=>'<tr><td>'+n+'<span>'+sub+'</span></td><td class="num">'+de(F*(1-p),1)+' N</td><td class="num">'+de(W*(1-p),0)+' W</td><td class="num">'+(p?de(gainS(pace,rel,p),1)+' s/km':'–')+'</td></tr>';
+    tab=row("Allein","ohne Windschatten",0);
+    if(pacers.length&&p!==null) tab+=row("Bestfall","deine Aufstellung (−"+de(100*p,0)+" %)",p);
+    tab+=row("Im Rennen","Stryd-Schätzung (−17 %)",1-0.20/0.24);
+  }
+  if(txt+tab===luftOld) return; luftOld=txt+tab;
+  $("luftTxt").textContent=txt; $("luftTab").innerHTML=tab; $("luftTab").parentNode.hidden=!tab; $("luftCap").hidden=!tab.includes("Bestfall");
+}
+// Kurven Luftleistung über Tempo, einmal ohne Wind, einmal mit deinem Wind, mit Punkt bei deinem Tempo
+function powerChart(){
+  const pace=+$("pace").value, wind=+$("wind").value, v=3600/pace, x0=34, x1=330, y0=140, y1=16, a=8, b=22;
+  const top=Math.max(airW(b,0),airW(b,wind)), st=[5,10,20,25,50,100].find(q=>top/q<=6)||200, mx=Math.ceil(top/st)*st;
+  const X=k=>x0+(k-a)/(b-a)*(x1-x0), Y=w=>y0-w/mx*(y0-y1);
+  const path=w=>{let d=""; for(let k=a;k<=b;k+=0.5) d+=(d?"L":"M")+X(k).toFixed(1)+" "+Y(airW(k,w)).toFixed(1); return d;};
+  let o=""; for(let t=0;t<=mx;t+=st) o+='<line x1="'+x0+'" x2="'+x1+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(x0-5)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'</text>';
+  o+='<text x="'+(x0-5)+'" y="'+(y0+18)+'" text-anchor="end">W</text>';
+  for(const [k,t] of [[10,"6:00"],[12,"5:00"],[15,"4:00"],[20,"3:00"]]) o+='<text x="'+X(k)+'" y="'+(y0+18)+'" text-anchor="middle">'+t+'</text>';
+  const ln=(w,c)=>'<path d="'+path(w)+'" fill="none" stroke="'+c+'" stroke-width="2.4"/>', dot=(w,c)=>'<circle cx="'+X(v)+'" cy="'+Y(airW(v,w))+'" r="4.5" fill="'+c+'"/>';
+  const cw=wind>0?"var(--head)":"var(--tail)", up=wind>0;
+  o+=ln(0,"var(--link)")+(wind?ln(wind,cw):"")+dot(0,"var(--link)")+(wind?dot(wind,cw):"");
+  $("pw").innerHTML=o;
+  $("pwCap").innerHTML='Blau ohne Wind'+(wind?', <span style="color:'+cw+';font-weight:700">'+(up?"orange":"türkis")+'</span> mit '+Math.abs(wind)+' km/h '+(up?"Gegenwind":"Rückenwind"):"")+". Bei deinem Tempo: "+de(airW(v,0),0)+" W ohne Wind"+(wind?", "+de(airW(v,wind),0)+" W mit Wind":"")+". Ohne Wind wächst die Luftleistung mit der dritten Potenz des Tempos.";
+}
+function bodyUi(){const rel=3600/(+$("pace").value)+(+$("wind").value), F=kd()*Math.pow(rel/3.6,2);
+  $("duOut").textContent=(rel<0?"Allein schiebt dich die Luft mit ":"Allein bremst dich die Luft mit ")+de(F,1)+" N.";
+  try{localStorage.setItem("wk-body",JSON.stringify(BODY));}catch(e){}}
+$("sbars").innerHTML=[["Normale Pacer im Rennen","Stryd-Artikel, Schätzung",17],["V-Formation bei INEOS","Stryd-Artikel, aus der Endzeit zurückgerechnet",33],["1 Pacer, 1,2 m direkt vor dir","Schickhofer und Hanson, Simulation, danach ist diese App geeicht",70],["10 cm hinter dem Vordermann","Pugh, Messung, laut Stryd-Artikel im Rennen nicht machbar",80]]
+  .map((q,i)=>'<div class="sb'+(i===2?" app":"")+'"><div>'+q[0]+'</div><em>'+q[2]+' %</em><i style="width:'+q[2]+'%"></i><span>'+q[1]+'</span></div>').join("");
+
 function readout(){
+  luft();
   const pace=+$("pace").value, wind=+$("wind").value, v=3600/pace, rel=v+wind;   // rel = Fahrtwind allein, km/h
   const p=1-M.rel[1], settling=!M.done, coarse=M.phase==="coarse", P=PRESETS.find(q=>q.k===preset);
   const prog=coarse?Math.min(15,15*M.n/1000):15+85*Math.min(0.97,M.n/(sizeIx?3000:1300));
@@ -1407,7 +1502,7 @@ function readout(){
     if(lost) st.className="status warn"; keepMsg=true;}
   if(vortex){
     $("busy").style.width="0";
-    const k=kept!==null, Fs=KD*Math.pow(Math.max(0,rel)/3.6,2);
+    const k=kept!==null, Fs=kd()*Math.pow(Math.max(0,rel)/3.6,2);
     $("drag").textContent=k?(kept>=0?de(100*kept,0)+" % weniger":de(-100*kept,0)+" % mehr"):"–";
     $("dragSub").textContent=k?"Widerstand · Wert aus dem Messmodus":"Widerstand · nicht gemessen";
     $("inflow").textContent="Wirbelbild"; $("inflowSub").textContent="reine 2D-Strömung";
@@ -1421,7 +1516,7 @@ function readout(){
     st.textContent="Die Luft steht fast um dich. Hier gibt es nichts zu sparen."; st.className="status warn"; return;
   }
   // Wind von hinten (rel < 0): Die Luft schiebt. Wer hinter dir läuft, nimmt dir Schub weg. Gleiche Rechnung, gespiegelt, aber nicht an Studien geeicht.
-  const back=rel<0, ar=Math.abs(rel), Fs=KD*Math.pow(ar/3.6,2), Fn=Fs*(1-p);
+  const back=rel<0, ar=Math.abs(rel), Fs=kd()*Math.pow(ar/3.6,2), Fn=Fs*(1-p);
   // Solange gemessen wird, steht ein ≈ davor. Der Endwert steht ohne ≈ und mit Haken darunter.
   $("drag").textContent=!M.shown?"…":(settling?"≈ ":"")+(Math.abs(p)<0.005?"wie allein":(p>=0?de(100*p,0)+" % weniger":de(-100*p,0)+" % mehr")+(back?" Schub":""));
   $("dragSub").textContent=!settling?"✓ fertig · "+de(Fn,1)+" statt "+de(Fs,1)+" N"
@@ -1432,7 +1527,7 @@ function readout(){
   $("inflow").textContent=!M.shown?"…":de(ar*Math.sqrt(Math.max(0,1-p)),1)+" km/h";
   $("inflowSub").textContent=back?"Schiebewind · allein "+de(ar,1):"gefühlter Wind · allein "+de(rel,1);
   // Zeitgewinn bei gleicher Anstrengung; bei Wind von hinten kostet verlorener Schub Zeit
-  const pe=back?-p:p, inc=K*Fs/BW*100, T=KM*pace/60, dt=pace*ratio(T)*pe*inc/100, en=100*pe*inc/(100+inc);
+  const pe=back?-p:p, inc=K*Fs/(BODY.m*9.81)*100, dt=gainS(pace,ar,pe), en=100*pe*inc/(100+inc);
   $("result").textContent=!M.shown?"Berechnung läuft …"
     :(settling?"Vorläufig: ":"")+(dt>=0?"≈ "+de(dt,1)+" s/km schneller":"≈ "+de(-dt,1)+" s/km langsamer")+" · Energie "+(en>=0?"−":"+")+de(Math.abs(en),1)+" %"+(inc>10?" · grob":"");
   if(back){if(!keepMsg){st.textContent="Wind von hinten: gleiche Rechnung gespiegelt, nicht an Studien geeicht."; st.className="status warn";} return;}
@@ -1461,7 +1556,7 @@ function loop(now){
     if(frame++%6===0) readout();
   }
 }
-sendSetup(); loadPreset("f1"); setWind(0); setPace(180); setCad(180); setFps(0); setView(false); loop();
+sendSetup(); loadPreset("f1"); setWind(0); setPace(180); setCad(180); setKg(BODY.m); setCm(BODY.h); setFps(0); setView(false); loop();
 </script>
 </body>
 </html>
