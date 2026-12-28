@@ -81,7 +81,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .vrow .vp,.vrow .vn{flex:none;width:46px;height:44px;padding:0 0 3px;font-size:1.5rem;line-height:1;background:var(--gold);border-color:var(--gold);color:#100c02}
 .vrow .vu,#bestA{flex:none;padding:0 10px;height:44px}
 .vt{flex:1;min-width:0;text-align:center;line-height:1.25;white-space:nowrap}
-.vt b{display:block;font-size:.86rem}.vt span{font-size:.76rem;color:var(--muted)}
+.vt b{display:block;font-size:.86rem}.vt span{display:block;font-size:.76rem;color:var(--muted)}
 .vt b,.vt span{overflow:hidden;text-overflow:ellipsis}
 .vt.leer{text-align:left;white-space:normal}
 #opt{height:44px}
@@ -980,7 +980,7 @@ $("nU").onclick=()=>nudge(0,-1,$("nU")); $("nD").onclick=()=>nudge(0,1,$("nD"));
 // Welche Aufstellung die beste ist, hängt nur von der Zahl der Pacer und vom Mindestabstand ab. Deshalb ist die Rangliste vorab gerechnet (BEST), die App sucht nicht mehr selbst.
 // Name einer Variante: a4 = Platz 1 mit vier Pacern (auch hinter dir), a4.2 = Platz 3. v = nur vor dir.
 var undo=null;
-function splitTxt(R){const c=f=>R.filter(p=>f(Math.round(p[0]*10))).length, t=[[c(d=>d>0),"vorn"],[c(d=>d===0),"neben dir"],[c(d=>d<0),"hinten"]].filter(x=>x[0]); return t.map(x=>x.join(" ")).join(" + ").replace(t.length>2?" dir":"\n","");}
+function splitTxt(R){const c=f=>R.filter(p=>f(Math.round(p[0]*10))).length, t=[[c(d=>d>0),"vorn"],[c(d=>d===0),"neben dir"],[c(d=>d<0),"hinten"]].filter(x=>x[0]); return t.length>2?t.map(x=>x.join(" ").replace(" dir","")).join(", "):t.map(x=>x.join(" ")).join(" + ");}
 // Wie weit müssten die Pacer laufen? Damit wird von zwei Spiegelbildern das genommen, das näher an deiner eigenen Aufstellung liegt.
 function walk(A0,B0){const rest=B0.slice(); let d=0; for(const q of A0){let b=0; rest.forEach((r,i)=>{if(Math.hypot(r.x-q.x,r.y-q.y)<Math.hypot(rest[b].x-q.x,rest[b].y-q.y)) b=i;}); d+=Math.hypot(rest[b].x-q.x,rest[b].y-q.y); rest.splice(b,1);} return d;}
 const mirror=L=>L.map(q=>{const p=toDm(q); return fromDm([p[0],-p[1]]);}), nearer=L=>{const R=undo&&undo.to===posKey(pacers)?undo.from.map(p=>mk(p[0],p[1])):null; return R&&R.length===L.length&&walk(R,mirror(L))<walk(R,L)-0.5?mirror(L):L;};
