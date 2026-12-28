@@ -151,7 +151,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="inner">
   <header>
     <h1>Windkanal für Läufer</h1>
-    <div class="kicker">Testversion 65</div>
+    <div class="kicker">Testversion 66</div>
   </header>
 
   <div class="viewbar">
@@ -227,9 +227,6 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
         <span style="display:block;margin-top:4px"><strong>Nur vor dir</strong>, Platz 1 mit 1 bis 10 Pacern<br>bis 3:05 min/km: 61, 72, 84, 86, 88, 88, 89, 89, 89, 88 %<br>3:10 bis 3:25: 63, 75, 84, 86, 88, 89, 89, 89, 89, 89 %<br>ab 3:30: 66, 76, 84, 86, 88, 89, 89, 89, 89, 89 %</span>
         <span style="display:block;margin-top:4px"><strong>Auch hinter dir</strong><br>bis 3:05 min/km: 61, 72, 84, 87, 91, 93, 95, 96, 97, 98 %<br>3:10 bis 3:25: 63, 75, 84, 89, 91, 95, 96, 97, 99, 99 %<br>ab 3:30: 66, 76, 85, 91, 93, 96, 97, 99, 100, 100 %</span>
         Nur vor dir bringt ab fünf Pacern kaum noch etwas, bei 89 % ist Schluss. Zwei weitere an der Spitze können deinen Wert sogar um einen Punkt senken: Bei dir kommt ohnehin kaum noch Wind an, dafür zieht dich der Sog der Pacer vor dir etwas schwächer, weil sie selbst schon im Windschatten laufen. Den Pacern hinter der Spitze helfen die zwei dagegen deutlich. Auch diese 89 % sind mehr als die etwa 85 %, die da Silva et al. als Grenze nennen, und damit vermutlich zu hoch. Der Grund sind Pacer 50 cm vor dir und 30 cm versetzt. So dicht wird gelaufen, aber für ihren Windschatten gibt es keine Messung, und bei 1,2 m und 30 cm Versatz liegt das Modell mit 33 % schon über der einzigen Studie (18 %). <strong>Vorn oder hinten?</strong> Bis drei Pacer laufen bei 3:00 min/km am besten alle vor dir. Ab vier lohnt sich im Modell auch jemand direkt hinter dir: 4 vorn bringen 86 %, 3 vorn und 1 hinten 87 %. Ab 3:30 min/km gilt das schon bei drei Pacern, mit 85 statt 84 %. Mit vielen Läufern hinter dir steigen die Werte im Modell sogar bis 100 %, das gibt es in echt nicht. Diesen Werten solltest du wenig trauen: Es gibt nur zwei Studienwerte für einen Läufer hinter dir, beide mit 1,2 m Abstand. Er bringt dort 5,5 und 9 Punkte, im Modell gut 4. Für die 0,5 m aus der Rangliste gibt es keinen.</dd>
-      <dt>Pacer schwanken</dt>
-      <dd>Kein Pacer hält seinen Platz auf den Zentimeter. Unter „Bild“ stellst du mit „Schwanken“ ein, wie stark sie pendeln. Jedes Tippen schaltet weiter: 5, 10, 20 cm, aus. 10 cm heißt: In gut zwei von drei Momenten weicht jeder Pacer höchstens 10 cm von seinem Platz ab, längs und seitlich, jeder für sich. Oben steht dann links der Wert für feste Plätze und rechts das Mittel mit Schwankung. Die Spanne darunter, etwa „74 bis 90 %“, umfasst acht von zehn Stellungen.
-        <span style="display:block;margin-top:4px">Die App rechnet dafür bis zu 32 zufällige Stellungen durch, immer in Gegenpaaren: Weicht ein Pacer in der einen nach links aus, dann in der nächsten genauso weit nach rechts. So reichen wenige Stellungen, um das Mittel auf ein, zwei Punkte zu treffen, bei 20 cm auf etwa drei. Stellungen, in denen sich zwei Läufer fast berühren, zählen nicht. Danach pendeln die Pacer im Bild, und die goldene Zahl zeigt deinen Wert in diesem Moment. Wie stark Pacer im Rennen wirklich schwanken, ist nicht gemessen. 10 cm sind eine Annahme.</span></dd>
       <dt>Die Zahlen an den anderen Läufern</dt>
       <dd>Jeder Läufer zeigt den Wert, den du an seiner Stelle hättest. Dafür rechnet die App nach deinem Wert für jede Reihe einmal neu, deshalb erscheinen die Zahlen hinter dir etwas später.</dd>
       <dt>Werte um 100 %</dt>
@@ -366,7 +363,6 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       </div>
       <span class="small fpsl" style="font-weight:700">Bilder/s</span>
       <div class="wcell" style="flex:0 0 62px;padding:0"><div id="wFps"></div></div>
-      <button type="button" id="sway" aria-pressed="false" style="margin-left:auto">Schwanken: aus</button>
     </div>
     <div class="row" style="margin-top:8px">
       <button type="button" id="vTunnel" aria-pressed="true">Fahrtwind</button>
@@ -547,7 +543,6 @@ const PAR={U:0.1,nu:0.0125,cs:0.16,lam:0.00052,mu:0.24};
 const CAL={nu:0.0125,lam:0.00052,mu:0.24};   // Messmodus: geeicht, Strömung beruhigt sich
 const VOR={nu:0.004,lam:0,mu:0};          // Wirbelmodus: reine 2D-Strömung ohne Korrekturen, Wirbel lösen sich ab
 let grid=2, showAir=true, cssScale=0.47, topPx=9;   // Raster: 0 aus, 1 Meter, 2 zusätzlich 10 cm
-let swaySd=0;                        // Pacer schwanken: Streuung in m, 0 = aus
 let vortex=false, kept=null, road=false;   // road = Sicht von der Straße aus: die Luft steht, die Läufer reißen sie mit               // kept = letzter Messwert für die aktuelle Aufstellung
 let F0=0.09838074913626746;                       // Widerstand allein, im selben Modell vorab berechnet
 let SETTLE=3000;                     // Schritte, bis sich die Strömung beruhigt hat
@@ -575,16 +570,12 @@ function topWorker(self,mkSim,REAL){
   const M={phase:"coarse",n:0,blk:0,sum:new Float64Array(16),rel:new Float64Array(16).fill(1),hist:[],spread:null,shown:false,done:false,rn:0,idle:false};
   const hist4=[];
   const behind=(q,i)=>i>0&&(list[0].y-q.y)*0.03<=BEHIND+1e-9;
-  // ---- Nach der Messung: Werte der anderen Läufer (E.lab) und schwankende Pacer (W), in einem eigenen Rechenfeld simX ----
+  // ---- Nach der Messung: Werte der anderen Läufer (E.lab) in einem eigenen Rechenfeld simX ----
   // E: Jeder Läufer bekommt den Wert, den du an seiner Stelle hättest: durchlässig ist, wer mindestens 30 cm hinter IHM läuft.
   // Läufer mit denselben durchlässigen Nachbarn teilen sich einen Rechengang. Start ist das fertige Feld, 800 Schritte treffen den Endwert auf 1 Punkt.
-  // W: Zufallsstellungen, jeder Pacer weicht längs und seitlich normalverteilt ab (Streuung sd). Immer in Gegenpaaren (+z und −z), das hebt
-  // den geraden Anteil der Schwankung auf und spart Stellungen. Zu enge Stellungen werden neu gezogen. Der feste Wert wird mit denselben
-  // 700 Schritten mitgemessen und abgezogen, damit sich der Fehler der kurzen Messung herauskürzt.
-  const E={jobs:null,lab:[]}, W={sd:0,off:[],v:[]}; let simX=null, q2=1, hid=false;
+  const E={jobs:null,lab:[]}; let simX=null, q2=1, hid=false;
   const FX=()=>q2===1?F0:F0c, xb=(L,pd)=>L.map((q,i)=>({x:q.x/q2,y:q.y/q2,a:q.a/q2,b:q.b/q2,pd:pd(i)?(q2===1?PDF:PDC):0}));
-  function extraReset(){E.jobs=null; E.lab=[]; swayReset();}
-  function swayReset(){Object.assign(W,{plan:null,at:0,v:[],b0:0,n:0,mean:null,lo:0,hi:0,done:false,t:0,now:null,off:[]});}
+  function extraReset(){E.jobs=null; E.lab=[];}
   function extraStart(){
     if(simX) return; q2=sim.fast?1:2;                     // ohne WebAssembly im halben Raster, sonst dauert es zu lange
     simX=mkSim(NX/q2,NY/q2,q2===1?PAR:PARC);
@@ -607,42 +598,7 @@ function topWorker(self,mkSim,REAL){
       if(q2===1) simX.init(sim.ux.slice(),sim.uy.slice());}
     if(pump(600,200)){const [,who]=E.jobs.shift(); who.forEach(i=>E.lab[i+1]=relX(i+1)); dirty=true;}
   }
-  // Mindestens rund 6 cm Luft zwischen zwei Läufern. Enger schließen die Körper im Raster einzelne Luftzellen ein, und die Kraft wird unsinnig.
-  const frei=(P,q)=>P.every(p=>((p.x-q.x)/(p.a+q.a+2))**2+((p.y-q.y)/(p.b+q.b+2))**2>=1);
-  function swayPlan(){
-    let z=20011; const rnd=()=>(z=(z*48271)%2147483647)/2147483647, g=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()), s=W.sd/0.03, out=[list];
-    for(let n=0;n<16;n++){const P=[list[0]], Q=[list[0]];
-      for(const p of list.slice(1)){let ok=false; for(let t=0;t<40&&!ok;t++){const a=s*g(), b=s*g(), u={...p,x:p.x+a,y:p.y+b}, w={...p,x:p.x-a,y:p.y-b}; if(frei(P,u)&&frei(Q,w)){P.push(u); Q.push(w); ok=true;}}
-        if(!ok){P.push(p); Q.push(p);}}
-      out.push(P,Q);}
-    return out;
-  }
-  function swayStep(){
-    if(!W.plan){extraStart(); W.plan=swayPlan(); W.at=0; X.cur=null; X.left=0;}
-    if(!X.cur){X.cur=W.plan[W.at]; X.left=0; simX.setBodies(xb(X.cur,i=>behind(list[i],i))); if(W.at===0&&q2===1) simX.init(sim.ux.slice(),sim.uy.slice());}
-    if(!pump(500,200)) return;
-    const r=1-relX(1); if(W.at===0) W.b0=r; else W.v.push(1-M.rel[1]+r-W.b0); W.at++;
-    if(W.at>1&&!(r>-1&&r<1.3)){W.v[W.v.length-1]=NaN; if(q2===1) simX.init(sim.ux.slice(),sim.uy.slice()); else simX.reset();}      // entgleist: dieses Paar zählt nicht
-    if(W.v.length<8||W.v.length%2) return;
-    const V=[]; for(let i=0;i<W.v.length;i+=2) if(W.v[i]+W.v[i+1]===W.v[i]+W.v[i+1]) V.push(W.v[i],W.v[i+1]);
-    const n=V.length; if(n<4) return;
-    const mw=a=>a.reduce((x,y)=>x+y,0)/a.length, pm=[]; for(let i=0;i<n;i+=2) pm.push((V[i]+V[i+1])/2);
-    W.mean=mw(pm); W.se=Math.sqrt(pm.reduce((x,y)=>x+(y-W.mean)**2,0)/(pm.length-1)/pm.length); W.n=n;
-    const o=[...V].sort((x,y)=>x-y); W.lo=o[Math.round(0.1*(n-1))]; W.hi=o[Math.round(0.9*(n-1))];
-    if(W.v.length>=W.plan.length-1||(n>=16&&W.se<0.008)){W.done=true; W.t=0;} dirty=true;
-  }
-  // Danach pendeln die Pacer sichtbar: zwei überlagerte Schwingungen je Richtung mit Perioden um 2 bis 4 s Laufzeit, Streuung wieder sd
-  function live(){
-    const s=W.sd/0.03; W.t+=sim.k; sim.run(sim.k); steps+=sim.k; dirty=true;
-    W.acc=(W.acc||0)+sim.fs[1]; W.an=(W.an||0)+sim.k;
-    if(W.an>=50){const r=W.acc/W.an/F0; W.now=W.now===null?M.rel[1]:W.now+0.1*(r-W.now); W.acc=W.an=0;
-      const L=[list[0]]; const T=[5200,7100,6100,4300], ein=Math.min(1,W.t/4000);
-      list.forEach((q,i)=>{if(!i){W.off[0]=[0,0]; return;} const f=(k,c)=>Math.sin(2*Math.PI*(W.t/T[k]*(1+0.07*((i*5+k)%7))+c*i)), n={...q,x:q.x+ein*s*(f(0,0.37)+f(1,0.61)),y:q.y+ein*s*(f(2,0.23)+f(3,0.79))}, a=W.off[i]||[0,0];
-        const alt={...q,x:q.x+a[0],y:q.y+a[1]}, rest=L.slice(1).concat(list.slice(i+1).map((p,j)=>{const o=W.off[i+1+j]||[0,0]; return {...p,x:p.x+o[0],y:p.y+o[1]};}),[list[0]]);
-        const m=frei(rest,n)?n:alt; W.off[i]=[m.x-q.x,m.y-q.y]; L.push(m);});
-      sim.setBodies(L.map((q,i)=>({x:q.x,y:q.y,a:q.a,b:q.b,pd:behind(list[i],i)?PDF:0}))); W.body=true;}
-  }
-  const extra=()=>M.done&&list.length>1&&((W.sd&&!W.done)||!E.jobs||E.jobs.length>0), pendelt=()=>M.done&&W.sd&&W.done&&list.length>1;
+  const extra=()=>M.done&&list.length>1&&(!E.jobs||E.jobs.length>0);
   function startMeasure(){
     extraReset();
     simC.setBodies(list.map((q,i)=>({x:q.x/2,y:q.y/2,a:q.a/2,b:q.b/2,pd:behind(q,i)?PDC:0})));
@@ -666,8 +622,7 @@ function topWorker(self,mkSim,REAL){
     const t0=performance.now(), nb=list.length;
     while(performance.now()-t0<budget){
       if(vortex){sim.run(sim.k); steps+=sim.k; continue;}
-      if(extra()){if(W.sd&&!W.done) swayStep(); else labStep(); continue;}
-      if(pendelt()){live(); break;}
+      if(extra()){labStep(); continue;}
       if(M.idle) break;
       if(M.phase==="coarse"){
         const k=simC.k; simC.run(k); M.n+=k; for(let i=1;i<=nb;i++) M.sum[i]+=simC.fs[i];
@@ -697,22 +652,19 @@ function topWorker(self,mkSim,REAL){
     else if(d.cmd==="bodies"){list=d.list; place();}
     else if(d.cmd==="vortex"){vortex=d.on; Object.assign(PAR,vortex?VOR:CAL); const u=sim.ux.slice(), v=sim.uy.slice(); sim=mkSim(NX,NY,PAR,vortex); if(vortex) sim.init(u,v); place();}
     else if(d.cmd==="pause"){paused=d.on; hid=!!d.hid;}
-    else if(d.cmd==="sway"){const zurueck=W.off.length>0; W.sd=d.sd; swayReset(); if(E.jobs&&E.jobs.length) E.jobs=null; X.cur=null; X.left=0;
-      if(zurueck&&sim&&!vortex) place(); dirty=true;}      // nach dem Pendeln den festen Wert sauber neu messen
   };
   function send(){
-    const st={id,NX,phase:M.phase,shown:M.shown,done:M.done,idle:M.idle,rel:Array.from(M.rel),spread:M.spread,rough:M.rough||0,lab:E.lab.slice(),sway:W.sd?{n:W.n,mean:W.mean,lo:W.lo,hi:W.hi,done:W.done,now:W.now,off:W.off.map(o=>o||[0,0])}:null,n:M.n,rn:M.rn,steps};
-    if(W.body){W.body=false; self.postMessage({type:"body",id,body:sim.body.slice()});}
+    const st={id,NX,phase:M.phase,shown:M.shown,done:M.done,idle:M.idle,rel:Array.from(M.rel),spread:M.spread,rough:M.rough||0,lab:E.lab.slice(),n:M.n,rn:M.rn,steps};
     const ux=sim.ux.slice(), uy=sim.uy.slice();
     if(REAL) self.postMessage({type:"state",id,st,ux,uy},[ux.buffer,uy.buffer]); else self.postMessage({type:"state",id,st,ux,uy});
   }
   function tick(){
     let sleep=50;
-    if(sim&&!paused&&!(hid&&(vortex||pendelt()))){
+    if(sim&&!paused&&!(hid&&vortex)){
       let budget=0;
       if(vortex){budget=REAL?12:8; sleep=4;}
       else if(!M.done||extra()){budget=REAL?30:10; sleep=REAL?0:6;}   // messen: im Worker fast ohne Pause
-      else if(!M.idle||pendelt()){budget=3; sleep=13;}                  // Nachlauf mit wenig Last
+      else if(!M.idle){budget=3; sleep=13;}                  // Nachlauf mit wenig Last
       if(budget){work(budget); dirty=true;}
       const now=Date.now(); if(dirty&&now-lastSend>=33){send(); lastSend=now; dirty=false;}
       if(dirty&&sleep>40) sleep=40;
@@ -723,9 +675,9 @@ function topWorker(self,mkSim,REAL){
 }
 
 // Spiegel des Messzustands im Hauptprogramm
-const M={phase:"coarse",shown:false,done:false,idle:false,rel:new Array(16).fill(1),spread:null,n:0,rn:0,lab:[],sway:null};
+const M={phase:"coarse",shown:false,done:false,idle:false,rel:new Array(16).fill(1),spread:null,n:0,rn:0,lab:[]};
 let cfgId=0, wSteps=0, wSeen=0, kAvg=8, worker=null, workerReal=false;
-function resetMirror(){Object.assign(M,{phase:"coarse",shown:false,done:false,idle:false,spread:null,n:0,rn:0,lab:[],sway:null}); M.rel.fill(1);}
+function resetMirror(){Object.assign(M,{phase:"coarse",shown:false,done:false,idle:false,spread:null,n:0,rn:0,lab:[]}); M.rel.fill(1);}
 function onWorker(e){const d=e.data; if(d.id!==cfgId) return;      // veraltete Meldung zu einer früheren Aufstellung
   if(d.type==="state"){if(d.st.NX!==NX) return; Object.assign(M,d.st); sim.ux=d.ux; sim.uy=d.uy; wSteps=d.st.steps;}
   else if(d.type==="body"){if(d.body.length===NX*NY) sim.body=d.body;}
@@ -741,7 +693,7 @@ const newWorker=()=>new Worker(URL.createObjectURL(new Blob(["const KERN=\""+KER
 try{
   worker=newWorker();
   worker.onmessage=onWorker; workerReal=true;
-  worker.onerror=()=>{ if(!workerReal) return; workerReal=false; worker=localWorker(); post({cmd:"sway",sd:swaySd}); if(lastSetup) post(lastSetup); post({cmd:"bodies",id:cfgId,list:bodyList()}); };
+  worker.onerror=()=>{ if(!workerReal) return; workerReal=false; worker=localWorker(); if(lastSetup) post(lastSetup); post({cmd:"bodies",id:cfgId,list:bodyList()}); };
 }catch(err){worker=localWorker(); workerReal=false;}
 // Seitenansicht: die Luft rechnet in einem eigenen Worker, damit sie einen ganzen Prozessorkern bekommt.
 // Das Hauptprogramm schickt je Bild die Körperkarte und die geschuldeten Rechenschritte, der Worker rechnet sie ab, so schnell er kann.
@@ -792,7 +744,7 @@ function syncWindDir(){const r=relKmh()<0; if(r===rev) return; rev=r; kept=null;
   for(let i=0;i<NP;i++) py[i]=NY-1-py[i];                       // Teilchen bleiben im Bild, wo sie sind
   if(lastSetup) lastSetup.list=bodyList();
   place();}
-let seen=true;      // Bild im sichtbaren Bereich? Wenn nicht, wird nicht gezeichnet, und Wirbelmodus und pendelnde Pacer rechnen nicht weiter
+let seen=true;      // Bild im sichtbaren Bereich? Wenn nicht, wird nicht gezeichnet, und der Wirbelmodus rechnet nicht weiter
 const syncPause=()=>post({cmd:"pause",on:paused||document.hidden,hid:!seen});
 if(window.IntersectionObserver) new IntersectionObserver(L=>{seen=L[L.length-1].isIntersecting; syncPause();}).observe(document.querySelector(".stage"));
 document.addEventListener("visibilitychange",()=>syncPause());
@@ -1116,9 +1068,6 @@ document.querySelectorAll("#figRow [data-f]").forEach(b=>b.onclick=()=>{oldFig=b
 const switchView=on=>{enterSide(on); document.querySelector(".view").scrollTop=0;};
 $("vTop").onclick=()=>switchView(false); $("vSide").onclick=()=>switchView(true);
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grid=+b.dataset.g;document.querySelectorAll("[data-g]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));});
-// Ein Knopf, vier Stufen: aus, 5, 10, 20 cm
-$("sway").onclick=()=>{const T=[0,0.05,0.1,0.2]; swaySd=T[(T.indexOf(swaySd)+1)%4]; $("sway").textContent="Schwanken: "+(swaySd?"±"+Math.round(100*swaySd)+" cm":"aus"); $("sway").setAttribute("aria-pressed",String(swaySd>0));
-  M.sway=null; post({cmd:"sway",sd:swaySd}); if(swaySd&&!pacers.length) tell("Erst Pacer ins Feld setzen, dann schwanken sie."); readout();};
 $("air").onclick=()=>{showAir=!showAir;$("air").setAttribute("aria-pressed",String(showAir));};
 addEventListener("resize",measure);
 // Drei Stufen: Standardfeld, größeres Feld, größeres Feld ganz auf dem Bildschirm
@@ -1273,12 +1222,12 @@ function draw(k){
   drawScale();
   // Läufer
   [me].concat(pacers).forEach((q,i)=>{
-    const o=M.sway&&M.sway.off[i]||[0,0], X=(q.x+o[0])*S, Y=(q.y+(rev?-o[1]:o[1]))*S; if(ghost&&i-1===dragging){ctx.globalAlpha=0.3; ctx.fillStyle="#aab8c8"; ctx.beginPath(); ctx.ellipse(X,Y,q.a*S,q.b*S,0,0,7); ctx.fill(); ctx.globalAlpha=1; return;}
+    const X=q.x*S, Y=q.y*S; if(ghost&&i-1===dragging){ctx.globalAlpha=0.3; ctx.fillStyle="#aab8c8"; ctx.beginPath(); ctx.ellipse(X,Y,q.a*S,q.b*S,0,0,7); ctx.fill(); ctx.globalAlpha=1; return;}
     ctx.fillStyle=i===0?"#dba84a":"#aab8c8"; ctx.beginPath(); ctx.ellipse(X,Y,q.a*S,q.b*S,0,0,7); ctx.fill();
     ctx.fillStyle=i===0?"#8a6410":"#6c7c8e"; ctx.beginPath(); ctx.arc(X,Y,3.3*S,0,7); ctx.fill();
     if(foul.includes(i)){ctx.strokeStyle="#ff9a4d";ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(X,Y,q.a*S+8,q.b*S+8,0,0,7);ctx.stroke();}
     if(i>0&&i-1===sel){ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(X,Y,q.a*S+7,q.b*S+7,0,0,7);ctx.stroke();}
-    if(M.shown&&!vortex&&Math.abs(relKmh())>=3&&(i===0||M.lab[i+1]!=null||(rev?q.y-MY:MY-q.y)*DX>-0.3)){const p=100*((i===0?(M.sway&&M.sway.now!=null?M.sway.now:M.rel[1]):M.lab[i+1]!=null?M.lab[i+1]:M.rel[i+1])-1);   // Läufer im Windschatten hinter dir sind durchlässig gerechnet. Ihr Wert kommt kurz danach aus einem eigenen Rechengang (M.lab)
+    if(M.shown&&!vortex&&Math.abs(relKmh())>=3&&(i===0||M.lab[i+1]!=null||(rev?q.y-MY:MY-q.y)*DX>-0.3)){const p=100*((i>0&&M.lab[i+1]!=null?M.lab[i+1]:M.rel[i+1])-1);   // Läufer im Windschatten hinter dir sind durchlässig gerechnet. Ihr Wert kommt kurz danach aus einem eigenen Rechengang (M.lab)
       ctx.font="700 "+((i===0?13:11)/cssScale)+"px system-ui,sans-serif";ctx.textAlign="center";ctx.fillStyle=i===0?"#f3c86a":"#e8edf3";   // du in Gold und etwas größer
       ctx.fillText((Math.round(p)===0?"±":p>0?"+":"−")+Math.abs(p).toFixed(0)+" %",X,Y-q.b*S-12);}
   });
@@ -1822,7 +1771,6 @@ function luft(){
     const row=(n,sub,p)=>'<tr><td>'+n+'<span>'+sub+'</span></td><td class="num">'+de(F*(1-p),1)+' N</td><td class="num">'+de(W*(1-p),0)+' W</td><td class="num">'+(p?de(gainS(pace,wind,p),1)+' s/km':'–')+'</td></tr>';
     tab=row("Allein","ohne Windschatten",0);
     if(pacers.length&&p!==null) tab+=p>=0?row("Bestfall","deine Aufstellung (−"+pct(p,0)+" %)",p):row("Mit Pacern","deine Aufstellung (+"+de(-100*p,0)+" % Widerstand)",p);
-    if(pacers.length&&!vortex&&swaySd&&M.done&&M.sway&&M.sway.mean!==null){const w=M.sway.mean; tab+=row("Schwankend","Pacer pendeln ±"+Math.round(100*swaySd)+" cm ("+(w>=0?"−":"+")+de(100*Math.abs(w),0)+" %)",w);}
     tab+=row("Im Rennen","Stryd-Schätzung (−17 %)",1-0.20/0.24);
   }
   if(txt+tab===luftOld) return; luftOld=txt+tab;
@@ -1878,23 +1826,18 @@ function readout(){
   }
   // Wind von hinten (rel < 0): Die Luft schiebt. Wer hinter dir läuft, nimmt dir Schub weg. Gleiche Rechnung, gespiegelt, aber nicht an Studien geeicht.
   const back=rel<0, ar=Math.abs(rel), Fs=kd()*Math.pow(ar/3.6,2), Fn=Fs*(1-p);
-  const sw=swaySd>0&&pacers.length>0, ws=sw&&M.done&&M.sway&&M.sway.mean!==null?M.sway:null;      // schwankende Pacer: Mittel und Spanne
   // Solange gemessen wird, steht ein ≈ davor. Der Endwert steht ohne ≈ und mit Haken darunter.
   $("drag").textContent=!M.shown?"…":(settling?"≈ ":"")+(Math.abs(p)<0.005?"wie allein":(p>=0?pct(p,settling?0:1)+" % weniger":de(-100*p,settling?0:1)+" % mehr"));   // Nachkommastelle erst, wenn der Wert steht
-  $("dragSub").textContent=!settling?(M.rough?"schwankt ±"+de(M.rough,1)+" · ":sw?"✓ fest · ":back?"✓ Schub · ":"✓ fertig · ")+de(Fn,1)+" statt "+de(Fs,1)+" N"
+  $("dragSub").textContent=!settling?(M.rough?"schwankt ±"+de(M.rough,1)+" · ":back?"✓ Schub · ":"✓ fertig · ")+de(Fn,1)+" statt "+de(Fs,1)+" N"
     :coarse?"erste Schätzung · "+Math.round(prog)+" %":"Messung läuft · "+Math.round(prog)+" %";
   const bz=$("busy"); bz.style.opacity=settling?1:0.35;
   bz.style.width=settling?Math.round(prog)+"%":M.idle?"0":Math.round(100*M.rn/6000)+"%";
   // Gefühlter Wind: bei diesem Fahrtwind hättest du allein denselben Widerstand (Kraft wächst mit dem Quadrat des Winds)
   $("inflow").textContent=!M.shown?"…":de(ar*Math.sqrt(Math.max(0,1-p)),1)+" km/h";
-  if(sw){$("inflow").textContent=ws?(ws.done?"":"≈ ")+(ws.mean>=0?de(100*ws.mean,0)+" % weniger":de(-100*ws.mean,0)+" % mehr"):"…";
-    $("inflowSub").textContent=ws?"schwankend · "+de(100*ws.lo,0)+" bis "+de(100*ws.hi,0)+" %":"schwankend · wird gerechnet";}
-  else $("inflowSub").textContent=back?"Schiebewind · allein "+de(ar,1):"gefühlter Wind · allein "+de(rel,1);
+  $("inflowSub").textContent=back?"Schiebewind · allein "+de(ar,1):"gefühlter Wind · allein "+de(rel,1);
   // Zeitgewinn bei gleicher Anstrengung; bei Wind von hinten kostet verlorener Schub Zeit
   const pe=back?-p:p, inc=K*Fs/(BODY.m*9.81)*100, dt=gainS(pace,wind,p), en=100*pe*inc/(100+(back?-inc:inc));
-  const ds=ws?gainS(pace,wind,ws.mean):0;
   $("result").textContent=!M.shown?"Berechnung läuft …"
-    :ws?"≈ "+de(Math.abs(ds),1)+" s/km "+(ds>=0?"schneller":"langsamer")+" · fest "+de(Math.abs(dt),1)
     :(settling?"Vorläufig: ":"")+(Math.abs(dt)<0.05&&Math.abs(en)<0.05?(pacers.length?"Kein Zeitunterschied zu allein":"Ohne Pacer kein Zeitgewinn"):(dt>=0?"≈ "+de(dt,1)+" s/km schneller":"≈ "+de(-dt,1)+" s/km langsamer")+" · Energie "+(en>=0?"−":"+")+de(Math.abs(en),1)+" %"+(Fs>10?" · grob":""));
   if(back){if(!keepMsg){st.textContent="Wind von hinten: gleiche Rechnung gespiegelt, nicht an Studien geeicht."; st.className="status warn";} return;}
   // 85 %: Grenze nach da Silva et al. Für Pacer dicht schräg vor dir gibt es keinen Studienwert. Bei 1,2 m und 30 cm Versatz liegt das Modell mit 33 % über der einzigen Studie (18 %).
