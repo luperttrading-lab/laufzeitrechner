@@ -37,29 +37,25 @@ body{background:var(--paper);color:var(--ink);font:16px/1.45 var(--body);font-va
 .app{height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden}
 .view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .inner{max-width:560px;margin:auto;padding:12px 16px 24px;display:flex;flex-direction:column;gap:14px}
-.kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
-h1{font:700 1.5rem/1.1 var(--display);margin:2px 0 0;text-wrap:balance}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kicker{flex:none;font-size:.74rem;color:var(--gold);font-weight:800}
+h1{font:700 1.15rem/1.15 var(--display);margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h2{font:700 1.2rem var(--display);margin:0 0 10px;text-wrap:balance}
 p{margin:0 0 10px;max-width:70ch}
 .small{font-size:.83rem;color:var(--muted)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.viewbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:420px;margin:-6px auto;padding:6px 0;background:var(--paper)}
+.viewbar{position:sticky;top:0;z-index:5;width:100%;max-width:420px;margin:-8px auto -12px;padding:6px 0;background:var(--paper)}
+.vsel,.hud{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .viewbar button{min-height:40px}
 .stage{position:relative;border-radius:14px;overflow:hidden;background:#0a1320;line-height:0;max-width:420px;width:100%;margin:auto}
 canvas{width:100%;height:auto;display:block}
 #busy{position:absolute;left:0;top:0;height:4px;width:0;background:var(--gold);pointer-events:none}
 canvas[hidden]{display:none}
-.stage.side{display:flex;flex-direction:column}
-.stage.side .hud{order:-1;position:static;padding:6px 6px 4px;background:#0a1320}
-.hud{position:absolute;left:6px;top:6px;right:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px;pointer-events:none;line-height:1.2}
-.hud div{background:rgba(10,19,32,.82);border-radius:9px;padding:4px 9px 5px;color:#e8edf3;white-space:nowrap;min-width:0;overflow:hidden}
-.hud b,.hud span{overflow:hidden;text-overflow:ellipsis}
-.hud b{display:block;font:700 1.12rem var(--display)}
-.hud span{display:block;font-size:.66rem;color:#aab8c8}
-.stage.tiny .hud{grid-template-columns:1fr}
-.stage.tiny .hud span,.stage.tiny .hud div:last-child{display:none}
-.stage.tiny .hud b{font-size:.92rem}
-.stage.tiny .hud div{padding:3px 7px}
+.hud{margin-top:6px;line-height:1.2}
+.hud div{min-width:0;padding:0 3px}
+.hud b,.hud span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud b{font:700 1.15rem/1.2 var(--display)}
+.hud span{font-size:.7rem;color:var(--muted)}
 .dock{flex:none;background:var(--card);border-top:1px solid var(--line);padding:7px 12px 16px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dockin{max-width:560px;margin:auto}
@@ -80,6 +76,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .bestrow>span{flex:none;width:62px}
 .bestrow button{padding:6px 9px;font-size:.78rem}
 .bestn{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.vrow{display:flex;align-items:center;gap:6px;margin-top:8px}
+.vrow[hidden],#opt[hidden]{display:none}
+.vrow .vp,.vrow .vn{flex:none;width:46px;height:44px;padding:0 0 3px;font-size:1.5rem;line-height:1;background:var(--gold);border-color:var(--gold);color:#100c02}
+.vrow .vu,#bestA{flex:none;padding:0 10px;height:44px}
+.vt{flex:1;min-width:0;text-align:center;line-height:1.25;white-space:nowrap}
+.vt b{display:block;font-size:.86rem}.vt span{font-size:.76rem;color:var(--muted)}
+.vt b,.vt span{overflow:hidden;text-overflow:ellipsis}
+.vt.leer{text-align:left;white-space:normal}
+#opt{height:44px}
 .bestn button{padding:6px 0;font-size:.82rem;font-weight:800}
 .pane[hidden]{display:none}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;touch-action:pan-x;overscroll-behavior:contain}
@@ -145,22 +150,24 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="view">
 <div class="inner">
   <header>
-    <div class="kicker">Testversion 59</div>
     <h1>Windkanal für Läufer</h1>
+    <div class="kicker">Testversion 60</div>
   </header>
 
-  <div class="viewbar" role="group" aria-label="Ansicht">
-    <button type="button" id="vTop" aria-pressed="true">Von oben</button>
-    <button type="button" id="vSide" aria-pressed="false">Von der Seite</button>
+  <div class="viewbar">
+    <div class="vsel" role="group" aria-label="Ansicht">
+      <button type="button" id="vTop" aria-pressed="true">Von oben</button>
+      <button type="button" id="vSide" aria-pressed="false">Von der Seite</button>
+    </div>
+    <div class="hud">
+      <div><b id="drag">–</b><span id="dragSub">Widerstand</span></div>
+      <div><b id="inflow">–</b><span id="inflowSub">gefühlter Wind</span></div>
+    </div>
   </div>
   <div class="stage">
     <canvas id="cv" width="768" height="1440" aria-label="Draufsicht auf die Läufer im Luftstrom"></canvas>
     <canvas id="cvS" width="1125" height="582" hidden aria-label="Seitenansicht: Läufer im Längsschnitt mit Luftströmung"></canvas>
     <div id="busy"></div>
-    <div class="hud">
-      <div><b id="drag">–</b><span id="dragSub">Widerstand</span></div>
-      <div><b id="inflow">–</b><span id="inflowSub">gefühlter Wind</span></div>
-    </div>
   </div>
 
   <section class="panel">
@@ -169,7 +176,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <span><i id="lg1c"></i><span id="lg1"></span></span>
       <span><i id="lg2c"></i><span id="lg2"></span></span>
     </div>
-    <p class="small" style="margin:8px 0 0">Jeder Strich ist ein Luftteilchen, seine Länge zeigt das Tempo. Dunkle Flächen sind ruhige Luft. Tippe auf eine freie Stelle, um einen Pacer zu setzen, und ziehe ihn mit dem Finger. Er rastet in 10-cm-Schritten ein. „Optimieren“ unter „Pacer“ stellt sie auf die besten Plätze für dein Tempo. Das Raster zeigt Meter ab dir, die goldenen Linien laufen durch dich. Unter „Bild“ schaltest du ein feines 10-cm-Raster zu und die Luft aus, wenn du nur aufstellen willst. Bis zu zehn Pacer sind möglich. Du bist der goldene Läufer. Mit − rechts über den Reitern wird das Feld größer und die Darstellung kleiner: erst 4,8 × 9,6 m, dann das ganze Feld auf einen Blick. Mit + geht es zurück.</p>
+    <p class="small" style="margin:8px 0 0">Jeder Strich ist ein Luftteilchen, seine Länge zeigt das Tempo. Dunkle Flächen sind ruhige Luft. Tippe auf eine freie Stelle, um einen Pacer zu setzen, und ziehe ihn mit dem Finger. Er rastet in 10-cm-Schritten ein. „Beste Varianten“ unter „Pacer“ zeigt dir die besten Aufstellungen mit so vielen Pacern. Das Raster zeigt Meter ab dir, die goldenen Linien laufen durch dich. Unter „Bild“ schaltest du ein feines 10-cm-Raster zu und die Luft aus, wenn du nur aufstellen willst. Bis zu zehn Pacer sind möglich. Du bist der goldene Läufer. Mit − rechts über den Reitern wird das Feld größer und die Darstellung kleiner: erst 4,8 × 9,6 m, dann das ganze Feld auf einen Blick. Mit + geht es zurück.</p>
   </section>
 
   <section class="panel" id="luft">
@@ -212,14 +219,14 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
         Je schneller ihr lauft, desto weiter schwingen die Füße nach vorn und hinten, und desto mehr Platz braucht ihr. Die Abstände sind in Rennvideos gemessen, auf etwa 10 cm genau: Im 5000-m-Finale von Paris 2024 liefen die engsten Paare bei 2:40 bis 2:45 min/km 1,2 bis 1,3 m hintereinander, beim Marathon in Frankfurt ein Paar bei 3:31 min/km 1,0 m. Dazwischen rechnet die App mit einer geraden Linie und rundet auf 10 cm auf. Langsamer als 3:30 bleibt es bei 1,0 m, dafür gibt es keine Messung.
         <span style="display:block;margin-top:4px">Das ist die Untergrenze, nicht das Übliche: Im Finale von Paris waren 1,3 bis 2,1 m normal, Kipchoge ließ bei der INEOS 1:59 Challenge 1,4 m. So dicht geht es nur leicht versetzt. Genau in einer Linie berühren sich die Beine der Figuren in der Seitenansicht, bei 3:00 min/km und 1,2 m gerade so, bei 3:30 min/km und 1,0 m um rund 10 cm. Die Pacer in deiner Spur laufen deshalb im günstigsten Takt. Seitlich versetzt geht es enger: Bei INEOS liefen die Pacer mit 28 bis 31 cm Versatz 0,53 m hintereinander, in Paris mit gut 25 cm Versatz 0,4 bis 0,6 m. Die Stufe 45 bis 60 cm ist eine eigene Annahme.</span>
         <span style="display:block;margin-top:4px">Stellst du ein schnelleres Tempo ein, rückt die App zu enge Pacer auseinander. Gehst du zurück, stehen sie wieder wie vorher. Ist ein Zug gesperrt, steht oben der Grund, und wer im Weg ist, bekommt einen orangen Ring.</span></dd>
-      <dt>Optimieren</dt>
-      <dd>Setze so viele Pacer vor und hinter dich, wie du haben willst, und tippe unter „Pacer“ auf „Optimieren“. Wo genau sie stehen, ist egal. Die App sucht die Aufstellung mit dem kleinsten Luftwiderstand für dich. Dabei gilt der Mindestabstand für dein Tempo. Sie prüft auch, ob es mehr bringt, Pacer von vorn nach hinten zu stellen oder umgekehrt. Bringt das mindestens einen Punkt, stellt sie so auf. Der Knopf bietet dir dann deine eigene Aufteilung an, und du kannst zwischen beiden hin- und herschalten. „Zurück“ holt deine eigene Aufstellung wieder. Änderst du danach das Tempo, optimierst du am besten noch einmal.
-        <span style="display:block;margin-top:4px">So sucht sie: Sie startet bei deiner Aufstellung und bei der besten, die sie mit so vielen Pacern schon kennt. Von dort verschiebt sie jeden Pacer, solange es hilft. Dann nimmt sie jeden einzeln heraus und probiert ihn auf allen anderen freien Plätzen. Dafür rechnet sie erst mehrere Hundert Aufstellungen grob und danach die besten fein. Das ist gründlich, aber kein Beweis, dass es keine bessere gibt. Unterschiede von ein, zwei Punkten sind kleiner als der Fehler des Modells. Steht am Ende ein Pacer näher als 1 m schräg vor dir, ist der Wert eher zu hoch, dann steht das unter dem Ergebnis.</span></dd>
-      <dt>Beste Aufstellungen</dt>
-      <dd>Unter „Aufstellung“ wählst du mit den Zahlen 1 bis 10 die beste gefundene Aufstellung mit so vielen Pacern, wahlweise nur vor dir oder auch hinter dir. Gefunden hat sie eine Suche mit der Abstandsregel, einmal für jeden der drei Mindestabstände. Die App nimmt die passende für dein Tempo. Gestartet wurde jeweils von den besten Aufstellungen mit einem Pacer weniger und von zufälligen Aufstellungen. Danach wurden alle Pacer verschoben und einzeln umgesetzt, solange es half. Es ist deshalb die beste gefundene Aufstellung, nicht sicher die beste überhaupt.
-        <span style="display:block;margin-top:4px"><strong>Nur vor dir</strong>, 1 bis 10 Pacer<br>bis 3:05 min/km: 61, 72, 84, 86, 88, 88, 88, 88, 88, 88 %<br>3:10 bis 3:25: 63, 75, 84, 86, 88, 89, 89, 89, 89, 89 %<br>ab 3:30: 66, 76, 84, 86, 88, 89, 89, 89, 89, 89 %</span>
-        <span style="display:block;margin-top:4px"><strong>Auch hinter dir</strong><br>bis 3:05 min/km: 61, 72, 84, 87, 89, 91, 95, 96, 97, 98 %<br>3:10 bis 3:25: 63, 75, 84, 89, 91, 95, 96, 97, 98, 99 %<br>ab 3:30: 66, 76, 85, 91, 93, 95, 96, 98, 100, 100 %</span>
-        Nur vor dir bringt ab fünf Pacern kaum noch etwas, bei 89 % ist Schluss. Zwei weitere an der Spitze können deinen Wert sogar um einen Punkt senken: Bei dir kommt ohnehin kaum noch Wind an, dafür zieht dich der Sog der Pacer vor dir etwas schwächer, weil sie selbst schon im Windschatten laufen. Den Pacern hinter der Spitze helfen die zwei dagegen deutlich. Das ist mehr als die etwa 85 %, die da Silva et al. als Grenze nennen, also vermutlich zu hoch. Der Grund sind Pacer 50 cm vor dir und 30 cm versetzt. So dicht wird gelaufen, aber für ihren Windschatten gibt es keine Messung, und bei 1,2 m und 30 cm Versatz liegt das Modell mit 33 % schon über der einzigen Studie (18 %). <strong>Vorn oder hinten?</strong> Bis drei Pacer laufen am besten alle vor dir. Ab vier lohnen sich im Modell zwei direkt hinter dir: bei 3:00 min/km bringen vier vorn 86 %, zwei vorn und zwei hinten 87 %. Ab 3:30 min/km gilt das schon bei drei Pacern, mit 85 statt 84 %. Mit vielen Läufern hinter dir steigen die Werte im Modell sogar bis 100 %, das gibt es in echt nicht. Diesen Werten solltest du wenig trauen: Es gibt nur zwei Studienwerte für einen Läufer hinter dir, beide mit 1,2 m Abstand. Er bringt dort 5,5 und 9 Punkte, im Modell gut 4. Für die 0,5 m aus der Suche gibt es keinen.</dd>
+      <dt>Beste Varianten</dt>
+      <dd>Setze so viele Pacer ins Feld, wie du haben willst, und tippe unter „Pacer“ auf „Beste Varianten“. Oder wähle unter „Aufstellung“ eine Zahl. Mit ‹ und › blätterst du durch bis zu acht verschiedene Aufstellungen, die beste zuerst. Wer vorn und wer hinten läuft, ist dabei frei. Schaltest du dort „auch hinten“ aus, laufen alle vor dir. „Zurück“ unter „Pacer“ holt deine eigene Aufstellung wieder.
+        <span style="display:block;margin-top:4px">Die Liste ist vorab gerechnet, für jede Pacerzahl und jeden der drei Mindestabstände. Tempo und Wind ändern die Prozentwerte nicht, nur der Mindestabstand hängt am Tempo. Die App nimmt immer die passende Liste.</span>
+        <span style="display:block;margin-top:4px">Verschieden heißt: Die Pacer sind anders auf vorn und hinten verteilt, oder mehrere laufen deutlich woanders. Fast immer ist auch eine Variante dabei, in der alle mindestens 1 m Abstand zu dir halten. Das steht dann unter dem Ergebnis. Solche Werte sind durch Studien am ehesten belegt.</span>
+        <span style="display:block;margin-top:4px">Alle möglichen Aufstellungen lassen sich nicht durchrechnen, schon mit vier Pacern sind es im 10-cm-Raster rund 40 Milliarden. Ein Suchprogramm hat gut 153.000 davon gerechnet. Es merkt sich zu jeder Bauart die besten und wandelt sie immer weiter ab. Es sind also die besten gefundenen, nicht sicher die besten überhaupt. Unterschiede von ein, zwei Punkten sind kleiner als der Fehler des Modells.</span>
+        <span style="display:block;margin-top:4px"><strong>Nur vor dir</strong>, Platz 1 mit 1 bis 10 Pacern<br>bis 3:05 min/km: 61, 72, 84, 86, 88, 88, 89, 89, 89, 88 %<br>3:10 bis 3:25: 63, 75, 84, 86, 88, 89, 89, 89, 89, 89 %<br>ab 3:30: 66, 76, 84, 86, 88, 89, 89, 89, 89, 89 %</span>
+        <span style="display:block;margin-top:4px"><strong>Auch hinter dir</strong><br>bis 3:05 min/km: 61, 72, 84, 87, 91, 93, 95, 96, 97, 98 %<br>3:10 bis 3:25: 63, 75, 84, 89, 91, 95, 96, 97, 99, 99 %<br>ab 3:30: 66, 76, 85, 91, 93, 96, 96, 99, 100, 100 %</span>
+        Nur vor dir bringt ab fünf Pacern kaum noch etwas, bei 89 % ist Schluss. Zwei weitere an der Spitze können deinen Wert sogar um einen Punkt senken: Bei dir kommt ohnehin kaum noch Wind an, dafür zieht dich der Sog der Pacer vor dir etwas schwächer, weil sie selbst schon im Windschatten laufen. Den Pacern hinter der Spitze helfen die zwei dagegen deutlich. Auch diese 89 % sind mehr als die etwa 85 %, die da Silva et al. als Grenze nennen, und damit vermutlich zu hoch. Der Grund sind Pacer 50 cm vor dir und 30 cm versetzt. So dicht wird gelaufen, aber für ihren Windschatten gibt es keine Messung, und bei 1,2 m und 30 cm Versatz liegt das Modell mit 33 % schon über der einzigen Studie (18 %). <strong>Vorn oder hinten?</strong> Bis drei Pacer laufen bei 3:00 min/km am besten alle vor dir. Ab vier lohnt sich im Modell auch jemand direkt hinter dir: 4 vorn bringen 86 %, 3 vorn und 1 hinten 87 %. Ab 3:30 min/km gilt das schon bei drei Pacern, mit 85 statt 84 %. Mit vielen Läufern hinter dir steigen die Werte im Modell sogar bis 100 %, das gibt es in echt nicht. Diesen Werten solltest du wenig trauen: Es gibt nur zwei Studienwerte für einen Läufer hinter dir, beide mit 1,2 m Abstand. Er bringt dort 5,5 und 9 Punkte, im Modell gut 4. Für die 0,5 m aus der Rangliste gibt es keinen.</dd>
       <dt>INEOS ideal und INEOS Rennen</dt>
       <dd>Beide Knöpfe zeigen dieselbe Aufstellung. „INEOS ideal“ hat gleichmäßige Abstände, 1,2 m bis zum Pacer vor dir, und kommt im Modell auf 83 %, mit 1,4 m auf 79 %. „INEOS Rennen“ steht so, wie die Läufer im Drohnenvideo liefen: 1,42 m, leicht schief, die hinteren zwei 2,2 m zurück. Das ergibt 68 %. Eigene Aufstellungen vergleichst du am besten mit „INEOS ideal“, denn auch deine Pacer stehen perfekt.
         <span style="display:block;margin-top:4px">Die Entwickler nennen 78 bis 85 % aus Simulation und Windkanal (<a href="https://doi.org/10.1098/rspa.2024.0027">Blocken 2024</a>). Ein anderer Windkanalversuch mit Figuren im Maßstab 1:10 kam nur auf 53 % (Marro et al. 2023, Zahl nach Blocken, der die Figuren für unrealistisch hält).</span></dd>
@@ -292,10 +299,11 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <span>Beste mit</span>
       <div class="bestn" id="bestN"></div>
     </div>
-    <div class="bestrow" style="margin-top:4px">
-      <span>Pacern</span>
-      <button type="button" id="bestV" aria-pressed="true">nur vor dir</button>
-      <button type="button" id="bestA" aria-pressed="false">auch hinter dir</button>
+    <div class="vrow" id="vForm">
+      <button type="button" class="vp" aria-label="Vorige Variante">‹</button>
+      <div class="vt" aria-live="polite"></div>
+      <button type="button" class="vn" aria-label="Nächste Variante">›</button>
+      <button type="button" id="bestA" aria-pressed="true">auch hinten</button>
     </div>
   </div>
   <div class="pane" id="pane-pacer" hidden>
@@ -315,9 +323,12 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
         </div>
       </div>
     </div>
-    <div class="row" style="margin-top:8px">
-      <button type="button" id="opt" class="main">Optimieren</button>
-      <button type="button" id="undo" hidden>Zurück</button>
+    <div class="row" style="margin-top:8px"><button type="button" id="opt" class="main">Beste Varianten</button></div>
+    <div class="vrow" id="vPac" hidden>
+      <button type="button" class="vp" aria-label="Vorige Variante">‹</button>
+      <div class="vt" aria-live="polite"></div>
+      <button type="button" class="vn" aria-label="Nächste Variante">›</button>
+      <button type="button" class="vu">Zurück</button>
     </div>
   </div>
   <div class="pane" id="pane-wind" hidden>
@@ -527,7 +538,7 @@ const PAR={U:0.1,nu:0.0125,cs:0.16,lam:0.00052,mu:0.24};
 // Fernandes et al. dieselbe Aufstellung rechnen, gilt das Mittel (1 Pacer 1,2 m: 70,1 und 52,6 -> 61,3 %).
 const CAL={nu:0.0125,lam:0.00052,mu:0.24};   // Messmodus: geeicht, Strömung beruhigt sich
 const VOR={nu:0.004,lam:0,mu:0};          // Wirbelmodus: reine 2D-Strömung ohne Korrekturen, Wirbel lösen sich ab
-let grid=2, showAir=true, cssScale=0.47, topPx=130;   // Raster: 0 aus, 1 Meter, 2 zusätzlich 10 cm
+let grid=2, showAir=true, cssScale=0.47, topPx=9;   // Raster: 0 aus, 1 Meter, 2 zusätzlich 10 cm
 let vortex=false, kept=null, road=false;   // road = Sicht von der Straße aus: die Luft steht, die Läufer reißen sie mit               // kept = letzter Messwert für die aktuelle Aufstellung
 let F0=0.09838074913626746;                       // Widerstand allein, im selben Modell vorab berechnet
 let SETTLE=3000;                     // Schritte, bis sich die Strömung beruhigt hat
@@ -536,7 +547,6 @@ let sim={ux:new Float32Array(NX*NY),uy:new Float32Array(NX*NY).fill(PAR.U),body:
 const me={x:MX,y:MY,a:A,b:B};
 const MAXP=10;                         // höchstens zehn Pacemaker
 let pacers=[], sel=-1, paused=false, preset="p14";
-var opt;                                // läuft gerade eine Optimierung? (var: schon beim Aufbau gelesen)
 // ---- Messung im Web Worker: erst grob, dann fein --------------------------
 // Grob: halbe Auflösung (6 cm). Ein Viertel der Zellen und halb so viele Schritte: nach etwa einer Sekunde steht
 // eine erste Schätzung, und das grobe Feld dient als Startfeld der feinen Rechnung.
@@ -602,31 +612,7 @@ function topWorker(self,mkSim,REAL){
     sim.setBodies(list.map((q,i)=>({x:vortex?q.x+0.37:q.x,y:q.y,a:q.a,b:q.b,pd:behind(q,i)?PDF:0}))); if(!vortex) startMeasure(); dirty=true;
     self.postMessage({type:"body",id,body:sim.body.slice()});
   }
-  // Für "Optimieren": eine einzelne Aufstellung ausrechnen. mode 0 = nur grob, 1 = fein mit fester Schrittzahl (streut um 0,4 Punkte), 2 = derselbe Messablauf wie die Anzeige.
-  const tests={};
-  function* probe(d){
-    const T=tests[d.NX+"x"+d.NY]||(tests[d.NX+"x"+d.NY]={c:mkSim(d.NX/2,d.NY/2,PARC),f:null}), L=d.list, C=T.c, hind=(q,i)=>i>0&&(L[0].y-q.y)*0.03<=BEHIND+1e-9;
-    const block=function*(S,k,F){let s=0; for(let n=0;n<k;n+=10){S.run(10); s+=S.fs[1]; if(n%50===40) yield;} return 100*(1-s/k/F);};
-    C.setBodies([]); C.reset(); C.setBodies(L.map((q,i)=>({x:q.x/2,y:q.y/2,a:q.a/2,b:q.b/2,pd:hind(q,i)?PDC:0})));
-    let h=[];
-    if(d.mode<2){yield* block(C,600,d.F0c); h.push(yield* block(C,100,d.F0c));}
-    else for(let n=50;;n+=50){h.push(yield* block(C,50,d.F0c)); const w=h.slice(-5); if(n>=1600||(n>=500&&w.every((x,i)=>!i||Math.abs(x-w[i-1])<0.4))) break;}
-    if(!d.mode) return h.pop();
-    const S=T.f||(T.f=mkSim(d.NX,d.NY,PAR));
-    S.setBodies([]); S.reset(); S.setBodies(L.map((q,i)=>({x:q.x,y:q.y,a:q.a,b:q.b,pd:hind(q,i)?PDF:0}))); upscale(S,C); h=[];
-    if(d.mode===1){yield* block(S,1100,d.F0); return yield* block(S,100,d.F0);}
-    for(let n=100;;n+=100){h.push(yield* block(S,100,d.F0)); const w=h.slice(-8); if(n>=4000||(w.length===8&&Math.max(...w)-Math.min(...w)<=0.4)) break;}
-    return h.slice(-4).reduce((a,b)=>a+b,0)/4;
-  }
-  let halt=0;
-  function runProbe(d){
-    const it=probe(d), run=halt, go=()=>{const t0=performance.now(); let r;
-      do{ if(run!==halt) return; r=it.next(); }while(!r.done&&(REAL||performance.now()-t0<12));
-      if(r.done) self.postMessage({type:"val",job:d.job,v:r.value,fast:tests[d.NX+"x"+d.NY].c.fast}); else setTimeout(go,4);};
-    go();
-  }
-  self.onmessage=e=>{const d=e.data; if(d.cmd==="eval"){paused=true; runProbe(d); return;} if(d.cmd==="halt"){halt++; return;}
-    if(d.id!==undefined) id=d.id;
+  self.onmessage=e=>{const d=e.data; if(d.id!==undefined) id=d.id;
     if(d.cmd==="setup"){NX=d.NX; NY=d.NY; F0=d.F0; F0c=d.F0c; sim=mkSim(NX,NY,PAR,vortex); simC=mkSim(NX/2,NY/2,PARC); list=d.list; place();}
     else if(d.cmd==="bodies"){list=d.list; place();}
     else if(d.cmd==="vortex"){vortex=d.on; Object.assign(PAR,vortex?VOR:CAL); const u=sim.ux.slice(), v=sim.uy.slice(); sim=mkSim(NX,NY,PAR,vortex); if(vortex) sim.init(u,v); place();}
@@ -723,74 +709,74 @@ function syncWindDir(){const r=relKmh()<0; if(r===rev) return; rev=r;
   for(let i=0;i<NP;i++) py[i]=NY-1-py[i];                       // Teilchen bleiben im Bild, wo sie sind
   if(lastSetup) lastSetup.list=bodyList();
   place();}
-const syncPause=()=>post({cmd:"pause",on:paused||document.hidden||!!opt});   // beim Optimieren gehört die Rechenzeit der Suche
+const syncPause=()=>post({cmd:"pause",on:paused||document.hidden});
 document.addEventListener("visibilitychange",()=>syncPause());
 
 // vor = Meter vor dir, seit = Meter nach rechts
 const mk=(vor,seit)=>({x:MX+seit/DX,y:MY-vor/DX,a:A,b:B});
-// Beste gefundene Aufstellungen für 1 bis 10 Pacer, je Mindestabstand in einer Spur (12, 11 oder 10 Dezimeter): [Prozent in der Suche, Plätze in dm].
-// v = nur vor dir, a = auch hinter dir. Eichung ab Testversion 56. Sie stehen nicht als Knöpfe in der Reihe, sondern hinter den Zahlen 1 bis 10 darunter.
+// Rangliste für 1 bis 10 Pacer, je Mindestabstand in einer Spur (12, 11 oder 10 Dezimeter): je Pacerzahl mehrere verschiedene Aufstellungen [Prozent, Plätze in dm], die beste zuerst.
+// v = nur vor dir, a = auch hinter dir. Vorab gesucht mit tools/windkanal-rangliste.c, Eichung ab Testversion 56.
 const BEST={
-  12:{v:[[61.2,[[12,0]]],
-      [72.2,[[12,-2],[8,3]]],
-      [84.1,[[12,0],[5,-3],[5,3]]],
-      [86,[[15,-6],[12,0],[5,-3],[5,3]]],
-      [87.9,[[15,-6],[15,6],[12,0],[5,-3],[5,3]]],
-      [88,[[23,-11],[19,-5],[15,6],[12,0],[5,-3],[5,3]]],
-      [88,[[25,-11],[22,11],[19,-5],[19,5],[12,0],[5,-3],[5,3]]],
-      [88.2,[[25,-11],[25,14],[20,10],[19,-5],[17,5],[12,0],[5,-3],[5,3]]],
-      [88.3,[[36,-12],[34,6],[19,14],[18,-12],[14,-6],[14,7],[12,0],[5,-3],[5,3]]],
-      [88.4,[[36,-11],[36,14],[34,6],[20,14],[17,-12],[14,-6],[14,7],[12,0],[5,-3],[5,3]]]],
-    a:[[61.2,[[12,0]]],
-      [72.2,[[12,-2],[8,3]]],
-      [84.1,[[12,0],[5,-3],[5,3]]],
-      [87.2,[[16,-5],[12,1],[-5,-3],[-5,3]]],
-      [89.3,[[15,-6],[15,6],[12,0],[-5,-3],[-5,3]]],
-      [91.4,[[16,-5],[12,1],[-4,-9],[-4,9],[-5,-3],[-5,3]]],
-      [95,[[17,-12],[15,-6],[12,-1],[6,3],[-3,8],[-5,-3],[-6,3]]],
-      [95.9,[[19,-12],[16,-6],[12,-1],[6,3],[-2,9],[-6,-9],[-6,-3],[-6,3]]],
-      [97,[[19,-12],[16,-6],[12,-1],[6,3],[0,13],[-3,8],[-6,-9],[-6,-3],[-6,3]]],
-      [97.6,[[20,-12],[17,-6],[12,-1],[6,3],[0,13],[-3,8],[-5,-3],[-6,-9],[-6,3],[-12,0]]]]},
-  11:{v:[[63.3,[[11,0]]],
-      [74.9,[[11,-2],[8,3]]],
-      [84.1,[[12,0],[5,-3],[5,3]]],
-      [86.2,[[14,-6],[11,0],[5,-3],[5,3]]],
-      [88.2,[[14,-6],[14,6],[11,0],[5,-3],[5,3]]],
-      [88.5,[[18,-12],[15,6],[14,-6],[11,0],[5,-3],[5,3]]],
-      [88.8,[[19,-12],[19,12],[15,-6],[14,6],[11,0],[5,-3],[5,3]]],
-      [88.7,[[36,-13],[19,11],[18,-12],[15,-6],[14,6],[11,0],[5,-3],[5,3]]],
-      [88.8,[[36,-6],[36,13],[19,-11],[18,12],[15,6],[14,-6],[11,0],[5,-3],[5,3]]],
-      [88.8,[[36,-7],[36,12],[34,-14],[19,-11],[17,11],[14,-6],[14,6],[11,0],[5,-3],[5,3]]]],
-    a:[[63.3,[[11,0]]],
-      [74.9,[[11,-2],[8,3]]],
-      [84.1,[[12,0],[5,-3],[5,3]]],
-      [89.1,[[14,-5],[11,1],[-5,-3],[-5,3]]],
-      [91.1,[[14,-5],[11,1],[-5,-9],[-5,-3],[-5,3]]],
-      [94.5,[[15,-6],[11,-1],[6,3],[-2,9],[-5,-3],[-5,3]]],
-      [95.9,[[17,-12],[14,-6],[11,-1],[6,3],[-2,9],[-5,-3],[-5,3]]],
-      [97.3,[[17,-12],[15,-6],[11,-1],[6,3],[-2,9],[-5,-9],[-5,-3],[-5,3]]],
-      [98.4,[[18,-12],[14,-6],[11,-1],[5,3],[0,13],[-3,8],[-6,-9],[-6,-3],[-6,3]]],
-      [99.2,[[17,-12],[15,-6],[11,-1],[5,3],[0,13],[-3,8],[-5,-3],[-6,-9],[-6,3],[-11,0]]]]},
-  10:{v:[[65.8,[[10,0]]],
-      [76.1,[[13,-5],[10,1]]],
-      [84.1,[[12,0],[5,-3],[5,3]]],
-      [86.2,[[12,-6],[10,0],[5,-3],[5,3]]],
-      [88.4,[[12,-6],[12,6],[10,0],[5,-3],[5,3]]],
-      [88.5,[[18,-12],[15,6],[14,-6],[10,0],[5,-3],[5,3]]],
-      [88.9,[[18,-12],[17,11],[15,-6],[13,6],[10,0],[5,-3],[5,3]]],
-      [88.9,[[36,-6],[18,12],[17,-11],[15,6],[13,-6],[10,0],[5,-3],[5,3]]],
-      [89,[[36,-6],[36,11],[18,12],[17,-11],[13,-6],[13,6],[10,0],[5,-3],[5,3]]],
-      [89,[[36,-6],[35,5],[34,-14],[18,-12],[17,11],[13,-6],[13,6],[10,0],[5,-3],[5,3]]]],
-    a:[[65.8,[[10,0]]],
-      [76.1,[[13,-5],[10,1]]],
-      [85.4,[[10,0],[-5,-3],[-5,3]]],
-      [90.7,[[13,-5],[10,1],[-5,-3],[-5,3]]],
-      [92.7,[[13,-5],[10,1],[-5,-9],[-5,-3],[-5,3]]],
-      [94.8,[[14,-5],[10,1],[-4,-9],[-4,9],[-5,-3],[-5,3]]],
-      [95.9,[[13,-8],[10,-2],[7,3],[-3,8],[-5,-3],[-6,3],[-8,-8]]],
-      [97.8,[[21,-12],[17,-6],[11,-1],[5,3],[-2,9],[-5,-3],[-5,3],[-6,-9]]],
-      [99.5,[[21,-12],[17,-6],[10,-1],[5,3],[-2,9],[-5,-9],[-5,-3],[-5,3],[-10,0]]],
-      [100.1,[[20,-12],[18,-6],[10,-1],[5,3],[-2,9],[-5,-3],[-5,3],[-6,-9],[-10,0],[-10,6]]]]}};
+  12:{v:[[[61.2,[[12,0]]],[55.2,[[15,0]]],[49.7,[[18,0]]]],
+      [[72.2,[[12,-2],[8,3]]],[71.5,[[15,-4],[12,1]]],[70.3,[[5,-3],[5,3]]],[69.3,[[21,-5],[12,1]]]],
+      [[84.1,[[12,0],[5,-3],[5,3]]],[78.8,[[15,-6],[12,-1],[6,3]]],[77.1,[[18,-8],[13,-2],[9,3]]],[75.5,[[19,-5],[16,5],[12,0]]],[73.8,[[21,-10],[15,-4],[12,1]]]],
+      [[86,[[15,-6],[12,0],[5,-3],[5,3]]],[78.9,[[19,-13],[18,-7],[12,-2],[9,3]]],[77.6,[[20,-11],[16,-5],[16,5],[12,0]]],[76.5,[[21,-6],[15,-9],[13,-2],[10,3]]]],
+      [[87.9,[[15,-6],[15,6],[12,0],[5,-3],[5,3]]],[85.9,[[21,-9],[20,-3],[17,2],[5,-3],[5,3]]],[83.1,[[19,-6],[14,-9],[14,0],[9,-3],[5,3]]],[82.6,[[21,-10],[16,-13],[15,-6],[12,-1],[5,3]]],[81.8,[[15,-11],[13,0],[8,-14],[6,-3],[6,3]]],[79,[[21,-10],[19,11],[16,-5],[16,5],[12,0]]]],
+      [[88.2,[[19,-11],[15,6],[14,-6],[12,0],[5,-3],[5,3]]],[82.2,[[21,-10],[20,14],[16,-13],[15,-5],[12,0],[5,3]]],[80.6,[[21,-11],[20,9],[18,-6],[17,3],[13,-2],[5,3]]],[78.9,[[21,-14],[21,-8],[19,11],[16,-5],[16,5],[12,0]]],[78,[[21,-11],[20,10],[19,4],[15,-6],[14,7],[12,-1]]]],
+      [[88.5,[[19,-11],[18,11],[15,-6],[14,6],[12,0],[5,-3],[5,3]]],[84.4,[[21,-14],[19,-7],[15,0],[12,-10],[10,-3],[9,8],[6,3]]],[81.6,[[21,-11],[17,-4],[14,-14],[12,-7],[12,0],[9,8],[6,3]]],[81.1,[[21,-10],[21,-4],[16,-13],[16,-7],[15,8],[12,0],[5,3]]],[79,[[21,-14],[20,9],[18,-9],[15,-4],[15,6],[15,12],[12,1]]],[77.3,[[21,-7],[17,12],[16,-10],[15,-4],[15,6],[12,1],[10,9]]]],
+      [[88.5,[[21,-11],[20,-5],[19,11],[15,6],[13,-8],[12,0],[5,-3],[5,3]]],[84.7,[[19,-11],[18,-5],[18,7],[18,14],[15,0],[13,10],[7,3],[5,-3]]],[84.2,[[21,-14],[19,-7],[15,0],[15,11],[12,-10],[10,-3],[9,8],[6,3]]],[83.1,[[21,-10],[19,14],[16,-13],[16,-7],[15,0],[10,-3],[9,8],[6,3]]],[81.9,[[21,-8],[20,12],[15,-11],[15,-5],[15,6],[12,0],[9,9],[5,3]]],[77.8,[[21,-9],[21,10],[19,3],[17,-14],[15,-6],[15,13],[14,6],[12,-1]]]],
+      [[88.5,[[21,-11],[20,-5],[20,11],[18,5],[13,-8],[13,8],[12,0],[5,-3],[5,3]]],[88,[[21,-14],[20,-8],[17,-3],[17,12],[15,6],[12,0],[9,9],[5,-3],[5,3]]],[88,[[21,-5],[20,10],[16,-8],[14,6],[14,13],[12,0],[11,-11],[5,-3],[5,3]]],[87.4,[[21,-10],[20,14],[18,-4],[17,3],[17,9],[12,0],[12,6],[5,-3],[5,3]]],[82.7,[[21,-11],[21,-5],[19,11],[16,-8],[15,0],[14,14],[13,8],[9,3],[5,-3]]],[74.1,[[21,-12],[21,-6],[21,14],[20,8],[18,1],[15,11],[14,-9],[13,-2],[13,4]]]],
+      [[88.3,[[20,-9],[20,11],[18,5],[15,-12],[15,-6],[14,14],[13,8],[12,0],[5,-3],[5,3]]],[87.4,[[21,-14],[20,-8],[18,11],[17,-3],[14,6],[12,0],[9,-13],[6,10],[5,-3],[5,3]]]]],
+    a:[[[61.2,[[12,0]]],[55.2,[[15,0]]],[49.7,[[18,0]]]],
+      [[72.2,[[12,-2],[8,3]]],[71.5,[[15,-4],[12,1]]],[70.3,[[5,-3],[5,3]]],[70.2,[[12,0],[-5,-3]]],[65.6,[[12,0],[-12,0]]],[64.4,[[12,0],[-11,-6]]]],
+      [[84.1,[[12,0],[5,-3],[5,3]]],[81.2,[[12,0],[-5,-3],[-5,3]]],[78.8,[[15,-6],[12,-1],[6,3]]],[78.4,[[16,-5],[12,1],[-5,3]]],[77.8,[[12,-2],[8,3],[-6,-3]]],[77.2,[[16,-8],[13,-2],[10,3]]],[77.1,[[18,-8],[13,-2],[9,3]]],[75.9,[[13,-2],[10,3],[-7,3]]]],
+      [[87.3,[[13,0],[5,-3],[5,3],[-7,-3]]],[87.2,[[16,-5],[12,1],[-5,-3],[-5,3]]],[86,[[15,-6],[12,0],[5,-3],[5,3]]],[83.9,[[16,-8],[12,-2],[8,3],[-6,3]]],[83.1,[[12,0],[-4,-9],[-5,-3],[-5,3]]],[81.4,[[20,-6],[16,5],[12,0],[-6,-3]]],[81.2,[[19,-5],[12,1],[-9,-3],[-9,3]]],[80.9,[[16,-8],[13,-2],[10,3],[-10,3]]]],
+      [[90.6,[[14,0],[6,-3],[6,3],[-6,-3],[-6,3]]],[89.3,[[15,-6],[15,6],[12,0],[-5,-3],[-5,3]]],[88.9,[[15,-6],[12,0],[5,-3],[5,3],[-7,-3]]],[88.7,[[18,-5],[12,1],[-4,9],[-5,-3],[-5,3]]],[87.9,[[15,-6],[15,6],[12,0],[5,-3],[5,3]]],[87.4,[[15,-8],[12,-2],[9,3],[-7,-3],[-7,5]]],[85.9,[[21,-9],[20,-3],[17,2],[5,-3],[5,3]]],[84.6,[[16,-8],[13,-2],[10,3],[-10,-3],[-10,3]]]],
+      [[92.7,[[13,0],[6,-3],[6,3],[-4,-9],[-6,-3],[-6,3]]],[92.2,[[18,-5],[12,0],[6,3],[5,-3],[-6,3],[-7,-3]]],[91.4,[[16,-5],[12,1],[-4,-9],[-4,9],[-5,-3],[-5,3]]],[91.1,[[19,-13],[15,-6],[12,-1],[7,3],[-5,-3],[-6,3]]],[90.8,[[15,-6],[15,6],[12,0],[5,-3],[5,3],[-7,-3]]],[90.2,[[19,-5],[17,5],[12,0],[-5,-3],[-5,3],[-5,9]]],[90.2,[[21,-6],[20,6],[13,0],[5,-3],[5,3],[-7,-4]]],[85.3,[[20,-13],[17,-7],[13,-2],[10,3],[-10,-3],[-10,3]]]],
+      [[95,[[17,-12],[15,-6],[12,-1],[6,3],[-3,8],[-5,-3],[-6,3]]],[94.9,[[15,0],[6,-3],[6,3],[-5,-9],[-5,9],[-6,-3],[-6,3]]],[94,[[20,-6],[13,0],[6,3],[5,-3],[-5,-9],[-6,3],[-7,-3]]],[93.8,[[15,-6],[12,-1],[6,3],[-3,8],[-5,-3],[-6,3],[-8,11]]],[93.8,[[21,-5],[19,6],[12,0],[5,-3],[5,3],[-7,-3],[-7,3]]],[92.5,[[19,-5],[17,5],[12,0],[-4,-9],[-4,9],[-5,-3],[-5,3]]],[91.9,[[19,-5],[12,1],[-4,9],[-5,-3],[-5,3],[-6,-9],[-12,0]]],[86.4,[[16,-8],[13,-2],[10,3],[-10,-7],[-10,3],[-10,9],[-13,-2]]]],
+      [[96.2,[[17,-5],[12,0],[6,3],[5,-3],[-4,8],[-6,-9],[-7,-3],[-7,3]]],[96,[[15,0],[6,-3],[6,3],[-4,-9],[-4,9],[-6,-3],[-6,3],[-12,0]]],[95.6,[[20,-12],[15,-6],[12,-1],[6,3],[-3,8],[-5,-3],[-6,3],[-8,11]]],[95.5,[[21,-5],[20,5],[12,0],[5,-3],[5,3],[-6,-9],[-7,-3],[-7,3]]],[95.2,[[19,-11],[16,-6],[12,-1],[6,3],[4,13],[-3,8],[-5,-3],[-6,3]]],[95,[[15,-7],[12,-1],[6,3],[-3,8],[-6,-9],[-6,-3],[-6,3],[-8,11]]],[94.4,[[12,0],[5,-3],[5,3],[-4,-8],[-6,6],[-7,-3],[-11,3],[-12,9]]],[86.4,[[17,-8],[13,-2],[10,3],[-10,-7],[-10,3],[-10,9],[-13,-2],[-22,8]]]],
+      [[97,[[19,-12],[16,-6],[12,-1],[6,3],[0,13],[-3,8],[-6,-9],[-6,-3],[-6,3]]],[96.7,[[17,-4],[12,0],[6,3],[5,-3],[-4,9],[-5,-9],[-6,3],[-7,-3],[-12,0]]],[96.6,[[14,0],[6,-3],[6,3],[-3,-8],[-3,9],[-6,-3],[-6,3],[-10,12],[-14,6]]],[96.4,[[19,-12],[15,-6],[12,-1],[6,3],[-3,8],[-5,-3],[-6,-9],[-6,3],[-12,-6]]],[96.2,[[12,0],[5,-3],[5,3],[-4,-8],[-4,8],[-7,-3],[-7,3],[-16,-7],[-23,-3]]],[95.8,[[21,-9],[17,-3],[12,0],[6,3],[5,-3],[-4,8],[-6,-9],[-7,-3],[-7,3]]],[95.2,[[21,-10],[19,5],[16,-6],[13,0],[6,-3],[5,3],[-5,9],[-6,-3],[-7,3]]],[87.1,[[21,-9],[16,-5],[15,5],[12,0],[-10,-12],[-10,-4],[-10,3],[-10,9],[-16,-1]]]],
+      [[97.6,[[20,-12],[17,-6],[12,-1],[6,3],[0,13],[-3,8],[-5,-3],[-6,-9],[-6,3],[-12,0]]],[97.4,[[19,-3],[19,3],[14,0],[5,-3],[5,3],[-4,-8],[-4,9],[-7,-3],[-7,3],[-12,0]]],[97.2,[[18,-3],[13,0],[6,-3],[6,3],[-3,9],[-4,-9],[-6,-3],[-6,3],[-8,13],[-11,6]]],[97.1,[[14,0],[6,-3],[6,3],[-3,-8],[-3,9],[-6,-3],[-6,3],[-10,13],[-11,6],[-17,0]]],[97.1,[[20,-12],[16,-6],[12,-1],[6,3],[-3,8],[-5,-9],[-5,-3],[-6,3],[-10,-6],[-12,0]]],[97.1,[[21,-5],[12,0],[6,3],[5,-3],[-4,-8],[-4,8],[-7,-3],[-7,3],[-11,-11],[-16,7]]],[96.6,[[18,-10],[17,-3],[17,3],[12,0],[5,-3],[5,3],[-5,9],[-6,-9],[-7,-3],[-7,3]]],[86.5,[[17,-11],[16,5],[16,11],[15,-5],[12,0],[-10,-4],[-10,4],[-10,14],[-15,-9],[-16,0]]]]]},
+  11:{v:[[[63.3,[[11,0]]],[57.1,[[14,0]]],[51.4,[[17,0]]]],
+      [[74.9,[[11,-2],[8,3]]],[74.1,[[13,-5],[11,1]]],[72,[[19,-5],[11,1]]],[70.3,[[5,-3],[5,3]]]],
+      [[84.1,[[12,0],[5,-3],[5,3]]],[80.5,[[14,-6],[11,-1],[6,3]]],[80,[[19,-8],[11,-2],[8,3]]],[77.8,[[19,-5],[14,5],[11,0]]],[77,[[15,-8],[13,-2],[10,3]]],[76.2,[[14,-4],[13,8],[11,1]]]],
+      [[86.2,[[14,-6],[11,0],[5,-3],[5,3]]],[85.5,[[20,-6],[16,1],[5,-3],[5,3]]],[82.4,[[20,-12],[17,-6],[11,-1],[6,3]]],[79.6,[[21,-10],[15,-5],[14,5],[11,0]]],[78.1,[[21,-14],[19,-8],[13,-2],[10,3]]]],
+      [[88.2,[[14,-6],[14,6],[11,0],[5,-3],[5,3]]],[87.4,[[20,-6],[20,6],[12,0],[5,-3],[5,3]]],[86.1,[[21,-9],[20,-3],[16,2],[5,-3],[5,3]]],[84,[[21,-10],[15,-13],[14,-6],[11,-1],[5,3]]],[83.2,[[19,-6],[14,0],[13,-9],[9,-3],[5,3]]],[79.6,[[21,-7],[16,-10],[15,6],[14,-4],[11,1]]]],
+      [[88.5,[[19,-11],[16,-5],[14,6],[11,0],[5,-3],[5,3]]],[87.9,[[21,-6],[20,6],[15,9],[11,0],[5,-3],[5,3]]],[86.8,[[21,-8],[20,11],[18,5],[16,-1],[5,-3],[5,3]]],[85.3,[[18,-4],[17,-13],[13,-7],[12,0],[6,3],[5,-3]]],[84.3,[[21,-10],[15,-13],[14,-6],[11,-1],[7,9],[6,3]]],[80.9,[[21,-8],[19,11],[16,-11],[16,5],[14,-5],[11,0]]]],
+      [[88.8,[[19,-11],[18,11],[16,-5],[14,6],[11,0],[5,-3],[5,3]]],[85.5,[[21,-14],[19,-7],[15,0],[12,-10],[10,-3],[8,8],[5,3]]],[83.2,[[21,-11],[21,-5],[16,-14],[16,-8],[14,6],[11,-1],[5,3]]],[82.3,[[18,-13],[17,-4],[15,11],[12,-7],[11,-1],[9,8],[6,3]]],[80.9,[[21,-14],[21,-8],[17,11],[16,-11],[14,-5],[14,5],[11,0]]],[80.7,[[21,-10],[17,10],[16,-13],[15,-5],[12,0],[11,13],[6,3]]]],
+      [[88.7,[[21,-8],[21,10],[16,-11],[16,-5],[16,5],[11,0],[5,-3],[5,3]]],[88.6,[[21,-5],[20,11],[18,5],[13,-8],[11,0],[11,8],[5,-3],[5,3]]],[87.7,[[21,-12],[20,-5],[17,5],[15,-8],[12,0],[9,-11],[5,-3],[5,3]]],[84.7,[[19,-11],[18,-5],[18,7],[18,14],[15,0],[13,10],[7,3],[5,-3]]],[84.2,[[21,-14],[19,-7],[15,0],[15,11],[12,-10],[10,-3],[9,8],[6,3]]],[79.3,[[21,-12],[20,10],[18,-6],[18,3],[15,13],[13,-9],[13,6],[11,-1]]]],
+      [[88.8,[[20,-11],[20,12],[18,-5],[17,5],[13,-8],[12,8],[11,0],[5,-3],[5,3]]],[88.7,[[21,-12],[20,-5],[15,-8],[15,12],[13,6],[11,0],[10,-11],[5,-3],[5,3]]],[88.4,[[21,-14],[20,-8],[17,-3],[17,12],[14,6],[11,0],[9,9],[5,-3],[5,3]]],[88.3,[[21,-10],[21,3],[21,14],[18,9],[14,-6],[13,6],[11,0],[5,-3],[5,3]]],[84.2,[[21,-3],[21,14],[19,-11],[17,8],[16,-6],[15,0],[12,11],[7,3],[6,-3]]],[79.5,[[21,-10],[21,10],[18,-4],[18,4],[15,-13],[15,13],[13,-7],[13,7],[11,0]]]],
+      [[88.7,[[20,-9],[20,11],[18,5],[15,-12],[14,-6],[14,14],[13,8],[11,0],[5,-3],[5,3]]],[88.3,[[21,-10],[21,-4],[21,4],[21,11],[16,-13],[16,-7],[14,7],[11,0],[5,-3],[5,3]]],[88.1,[[21,-14],[20,11],[18,5],[17,-5],[16,-11],[13,8],[12,0],[11,-8],[5,-3],[5,3]]],[88.1,[[21,-10],[19,5],[19,11],[17,-3],[12,-13],[12,-6],[11,0],[11,8],[5,-3],[5,3]]],[87.8,[[21,-14],[20,-8],[18,11],[17,-3],[14,6],[11,0],[9,-13],[6,10],[5,-3],[5,3]]],[78,[[21,-8],[21,10],[20,-14],[19,4],[16,-2],[15,-11],[15,13],[14,7],[11,-5],[11,1]]]]],
+    a:[[[63.3,[[11,0]]],[57.1,[[14,0]]],[51.4,[[17,0]]]],
+      [[74.9,[[11,-2],[8,3]]],[74.1,[[13,-5],[11,1]]],[72.2,[[11,0],[-5,-3]]],[72,[[19,-5],[11,1]]],[66.8,[[12,0],[-10,-3]]],[66,[[11,0],[-9,-8]]]],
+      [[84.1,[[12,0],[5,-3],[5,3]]],[83.1,[[11,0],[-5,-3],[-5,3]]],[80.5,[[14,-6],[11,-1],[6,3]]],[80.4,[[13,-5],[11,1],[-6,-3]]],[80.1,[[15,-4],[11,1],[-5,3]]],[80,[[19,-8],[11,-2],[8,3]]],[79.4,[[11,-2],[8,3],[-8,3]]],[78.6,[[13,-5],[11,1],[-10,3]]]],
+      [[89.1,[[14,-5],[11,1],[-5,-3],[-5,3]]],[87.3,[[13,0],[5,-3],[5,3],[-7,-3]]],[86.2,[[14,-6],[11,0],[5,-3],[5,3]]],[85.5,[[20,-6],[16,1],[5,-3],[5,3]]],[85.5,[[14,-8],[11,-2],[8,3],[-6,3]]],[84.9,[[11,0],[-4,-9],[-5,-3],[-5,3]]],[82.9,[[14,-5],[11,1],[-10,-3],[-10,3]]],[82.4,[[20,-12],[17,-6],[11,-1],[6,3]]]],
+      [[91.1,[[14,-5],[11,1],[-5,-9],[-5,-3],[-5,3]]],[90.6,[[14,0],[6,-3],[6,3],[-6,-3],[-6,3]]],[90.1,[[19,-8],[14,5],[11,-1],[-5,-3],[-5,3]]],[89,[[15,-6],[11,0],[5,-3],[5,3],[-7,-3]]],[88.2,[[14,-6],[14,6],[11,0],[5,-3],[5,3]]],[87.9,[[16,-7],[11,-1],[6,3],[-7,5],[-8,-3]]],[87.4,[[20,-6],[20,6],[12,0],[5,-3],[5,3]]],[84.6,[[16,-8],[13,-2],[10,3],[-10,-3],[-10,3]]]],
+      [[94.5,[[15,-6],[11,-1],[6,3],[-2,9],[-5,-3],[-5,3]]],[93,[[13,0],[6,-3],[5,3],[-4,8],[-6,-3],[-7,3]]],[92.8,[[17,-5],[11,0],[5,-3],[5,3],[-6,-3],[-6,3]]],[92,[[14,-5],[11,1],[-5,-9],[-5,-3],[-5,3],[-13,0]]],[91.8,[[19,-14],[14,-8],[11,-2],[7,3],[-5,-3],[-5,3]]],[91.5,[[19,-5],[17,5],[11,0],[-5,-3],[-5,3],[-5,9]]],[91.3,[[19,-5],[11,1],[-4,9],[-5,-3],[-5,3],[-10,6]]],[85.5,[[17,-9],[14,-3],[11,2],[-10,-11],[-10,-3],[-10,3]]]],
+      [[95.9,[[17,-12],[14,-6],[11,-1],[6,3],[-2,9],[-5,-3],[-5,3]]],[95.4,[[14,0],[6,-3],[6,3],[-4,-8],[-4,8],[-7,-3],[-7,3]]],[94.9,[[14,-6],[11,-1],[6,3],[-3,8],[-5,-3],[-6,3],[-10,-6]]],[94.3,[[18,-5],[12,0],[6,3],[5,-3],[-5,9],[-6,-3],[-6,3]]],[94.2,[[18,-6],[17,5],[13,0],[5,-3],[5,3],[-6,-3],[-6,3]]],[94.1,[[16,-5],[16,5],[11,0],[-4,-9],[-4,9],[-5,-3],[-5,3]]],[93.8,[[19,-5],[11,1],[-4,9],[-5,-9],[-5,-3],[-5,3],[-11,0]]],[86.4,[[16,-8],[13,-2],[10,3],[-10,-7],[-10,3],[-10,9],[-13,-2]]]],
+      [[97.3,[[17,-12],[15,-6],[11,-1],[6,3],[-2,9],[-5,-9],[-5,-3],[-5,3]]],[96.9,[[21,-2],[16,1],[5,-3],[5,3],[-4,-8],[-4,8],[-7,-3],[-7,3]]],[96.3,[[14,0],[6,-3],[6,3],[-3,-8],[-3,8],[-6,-3],[-6,3],[-13,-11]]],[96,[[19,-11],[15,-6],[11,-1],[6,3],[4,13],[-3,8],[-5,-3],[-6,3]]],[95.7,[[21,-5],[20,5],[11,0],[5,-3],[5,3],[-6,-9],[-6,3],[-7,-3]]],[95,[[15,-7],[12,-1],[6,3],[-3,8],[-6,-9],[-6,-3],[-6,3],[-8,11]]],[94.9,[[16,-5],[16,5],[11,0],[-4,-9],[-4,9],[-5,-3],[-5,3],[-10,-6]]],[87.2,[[21,-8],[19,10],[16,-11],[16,5],[14,-5],[11,0],[-10,-3],[-10,3]]]],
+      [[98.5,[[17,-12],[14,-6],[11,-1],[5,3],[0,13],[-3,8],[-6,-9],[-6,-3],[-6,3]]],[97.2,[[18,-4],[12,0],[6,3],[5,-3],[-4,-9],[-4,9],[-6,-3],[-6,3],[-11,0]]],[97.2,[[20,-12],[15,-6],[11,-1],[6,3],[-3,8],[-6,-9],[-6,-3],[-6,3],[-12,-6]]],[96.8,[[14,0],[6,-3],[6,3],[-3,-9],[-3,9],[-6,-3],[-6,3],[-11,-6],[-11,6]]],[96.3,[[12,0],[5,-3],[5,3],[-4,-8],[-4,8],[-7,-3],[-7,3],[-15,-6],[-21,-1]]],[96.2,[[15,-7],[11,-1],[6,3],[-3,8],[-6,-9],[-6,-3],[-6,3],[-8,11],[-14,6]]],[96,[[19,-11],[18,-4],[12,0],[6,3],[5,-3],[-4,-9],[-4,9],[-6,-3],[-6,3]]],[88.9,[[21,-9],[16,-5],[15,5],[11,0],[-10,-12],[-10,-4],[-10,3],[-10,9],[-15,-1]]]],
+      [[99.2,[[17,-12],[15,-6],[11,-1],[5,3],[0,13],[-3,8],[-5,-3],[-6,-9],[-6,3],[-11,0]]],[98,[[17,-3],[17,3],[11,0],[5,-3],[5,3],[-4,-9],[-5,9],[-6,-3],[-6,3],[-17,2]]],[97.8,[[20,-12],[16,-6],[11,-1],[6,3],[-3,8],[-5,-9],[-5,-3],[-6,3],[-10,-6],[-12,0]]],[97.7,[[21,-11],[15,-14],[14,-6],[11,-1],[6,3],[-3,8],[-5,-9],[-5,-3],[-6,3],[-8,11]]],[97.4,[[20,-3],[13,0],[6,3],[5,-3],[-3,9],[-4,-9],[-6,-3],[-6,3],[-8,13],[-11,6]]],[97.3,[[14,0],[6,-3],[6,3],[-3,-8],[-3,9],[-6,-3],[-6,3],[-9,12],[-11,6],[-15,0]]],[97.1,[[21,-5],[12,0],[6,3],[5,-3],[-4,-8],[-4,8],[-7,-3],[-7,3],[-11,-11],[-16,7]]],[88.2,[[17,-11],[16,5],[16,11],[14,-5],[11,0],[-10,-4],[-10,4],[-10,14],[-15,-9],[-16,0]]]]]},
+  10:{v:[[[65.8,[[10,0]]],[59.5,[[13,0]]],[53.6,[[16,0]]],[48.2,[[19,0]]]],
+      [[76.1,[[13,-5],[10,1]]],[74.9,[[11,-2],[8,3]]],[73.8,[[19,-5],[10,1]]],[70.3,[[5,-3],[5,3]]]],
+      [[84.1,[[12,0],[5,-3],[5,3]]],[83.1,[[13,-6],[10,-1],[5,3]]],[80.8,[[13,-5],[13,5],[10,0]]],[80.6,[[16,-8],[11,-2],[8,3]]],[78.9,[[19,-5],[15,6],[10,0]]],[78,[[19,-9],[13,-4],[10,1]]]],
+      [[86.2,[[14,-6],[11,0],[5,-3],[5,3]]],[85.5,[[20,-6],[16,1],[5,-3],[5,3]]],[82.4,[[20,-12],[17,-6],[11,-1],[6,3]]],[81.9,[[19,-11],[13,-5],[13,5],[10,0]]],[79.6,[[19,-14],[17,-8],[13,-3],[10,2]]]],
+      [[88.4,[[13,-6],[12,6],[10,0],[5,-3],[5,3]]],[87.7,[[20,-6],[19,6],[11,0],[5,-3],[5,3]]],[86.4,[[21,-9],[19,-3],[15,2],[5,-3],[5,3]]],[85.5,[[21,-10],[15,-13],[13,-6],[10,-1],[5,3]]],[83.2,[[19,-6],[14,0],[13,-9],[9,-3],[5,3]]],[83.2,[[16,-11],[16,11],[13,-5],[13,5],[10,0]]]],
+      [[88.6,[[19,-11],[16,-5],[12,6],[10,0],[5,-3],[5,3]]],[87.9,[[21,-6],[20,6],[15,9],[11,0],[5,-3],[5,3]]],[87.1,[[21,-8],[20,11],[18,5],[15,-1],[5,-3],[5,3]]],[86.5,[[21,-10],[16,11],[13,5],[10,0],[9,-8],[5,-3]]],[85.4,[[18,-4],[17,-12],[13,-7],[12,0],[6,3],[5,-3]]],[82.9,[[20,-8],[20,11],[15,-11],[14,-5],[13,5],[10,0]]]],
+      [[88.9,[[19,-11],[18,11],[16,-5],[15,5],[10,0],[5,-3],[5,3]]],[88.6,[[19,-5],[14,12],[13,6],[12,-8],[11,0],[5,-3],[5,3]]],[87.8,[[21,-6],[21,11],[18,6],[12,0],[10,9],[5,-3],[5,3]]],[87.3,[[21,-14],[20,10],[16,-10],[13,-5],[10,0],[8,8],[5,3]]],[86.7,[[21,-4],[18,8],[17,-13],[16,-7],[12,0],[6,3],[5,-3]]],[82.8,[[21,-14],[20,8],[19,-8],[15,11],[14,-5],[13,5],[10,0]]]],
+      [[88.9,[[21,-8],[20,10],[16,-11],[16,5],[15,-5],[10,0],[5,-3],[5,3]]],[88.7,[[21,-5],[20,12],[18,5],[13,-8],[11,8],[10,0],[5,-3],[5,3]]],[88.5,[[21,-6],[16,-3],[15,-9],[15,12],[13,6],[11,0],[5,-3],[5,3]]],[88.2,[[21,-11],[19,-5],[18,11],[15,6],[13,-8],[13,0],[5,-3],[5,3]]],[84.7,[[19,-11],[18,-5],[18,7],[18,14],[15,0],[13,10],[7,3],[5,-3]]],[82.6,[[21,-8],[21,10],[18,4],[16,13],[15,-11],[13,-5],[12,7],[10,0]]]],
+      [[89,[[21,-11],[19,11],[18,5],[17,-5],[13,8],[12,-8],[10,0],[5,-3],[5,3]]],[88.9,[[21,-11],[20,-5],[15,-8],[15,12],[13,6],[10,-11],[10,0],[5,-3],[5,3]]],[88.9,[[21,-9],[20,8],[20,14],[15,-5],[15,5],[10,-9],[10,0],[5,-3],[5,3]]],[87.4,[[21,-10],[20,14],[18,-4],[17,3],[17,9],[12,0],[12,6],[5,-3],[5,3]]],[85.1,[[21,-3],[21,14],[19,-11],[17,8],[16,-6],[13,0],[12,11],[7,3],[6,-3]]],[82.1,[[21,-14],[20,10],[19,-8],[18,4],[14,-11],[14,13],[13,-5],[13,7],[10,0]]]],
+      [[88.8,[[20,-10],[19,11],[18,-3],[16,5],[13,-13],[12,-6],[11,8],[10,0],[5,-3],[5,3]]],[88.8,[[21,-14],[21,-8],[20,11],[18,5],[16,-11],[15,-5],[13,8],[11,0],[5,-3],[5,3]]],[88.6,[[21,-4],[20,11],[19,5],[17,-13],[15,-7],[11,8],[10,-10],[10,0],[5,-3],[5,3]]],[88.6,[[20,-11],[20,-5],[19,9],[13,-8],[13,6],[13,12],[10,0],[8,-11],[5,-3],[5,3]]],[88.1,[[21,-14],[20,-8],[18,11],[17,-3],[14,6],[10,0],[9,-13],[7,9],[5,-3],[5,3]]],[81.3,[[21,-9],[21,-3],[21,14],[18,8],[16,-12],[15,-6],[13,5],[13,11],[10,-9],[10,0]]]]],
+    a:[[[65.8,[[10,0]]],[59.5,[[13,0]]],[53.6,[[16,0]]]],
+      [[76.1,[[13,-5],[10,1]]],[74.9,[[11,-2],[8,3]]],[74.6,[[10,0],[-5,-3]]],[73.8,[[19,-5],[10,1]]],[69,[[10,0],[-11,-6]]],[69,[[11,0],[-10,-1]]]],
+      [[85.4,[[10,0],[-5,-3],[-5,3]]],[84.1,[[12,0],[5,-3],[5,3]]],[83.1,[[13,-6],[10,-1],[5,3]]],[82.3,[[13,-5],[10,1],[-6,-3]]],[80.8,[[13,-5],[13,5],[10,0]]],[80.4,[[14,-4],[11,1],[-5,3]]],[79.5,[[11,-2],[8,3],[-7,4]]],[78.4,[[10,0],[-9,-3],[-9,3]]]],
+      [[90.7,[[13,-5],[10,1],[-5,-3],[-5,3]]],[87.3,[[13,0],[5,-3],[5,3],[-7,-3]]],[87,[[10,0],[-5,-3],[-5,3],[-10,0]]],[86.5,[[13,-7],[10,-1],[5,3],[-7,5]]],[86.2,[[14,-6],[11,0],[5,-3],[5,3]]],[86.1,[[19,-5],[10,1],[-7,-3],[-8,3]]],[85.5,[[20,-6],[16,1],[5,-3],[5,3]]],[84.3,[[14,-5],[13,5],[10,0],[-10,-3]]]],
+      [[92.7,[[13,-5],[10,1],[-5,-9],[-5,-3],[-5,3]]],[91.9,[[13,-7],[10,-1],[5,3],[-5,-3],[-5,3]]],[91.2,[[19,-5],[19,5],[10,0],[-5,-3],[-5,3]]],[90.6,[[14,0],[6,-3],[6,3],[-6,-3],[-6,3]]],[90.1,[[19,-5],[10,1],[-5,-4],[-5,4],[-10,0]]],[89,[[15,-6],[11,0],[5,-3],[5,3],[-7,-3]]],[88.4,[[13,-6],[12,6],[10,0],[5,-3],[5,3]]],[87.3,[[13,-5],[13,5],[10,0],[-10,-1],[-10,5]]]],
+      [[96.2,[[14,-6],[10,-1],[5,3],[-2,9],[-5,-3],[-5,3]]],[94.9,[[13,-5],[10,1],[-4,-9],[-4,9],[-5,-3],[-5,3]]],[93.2,[[13,0],[5,-3],[5,3],[-4,-8],[-6,3],[-7,-3]]],[93.1,[[19,-5],[15,5],[10,0],[-5,-3],[-5,3],[-5,9]]],[93.1,[[16,-5],[10,1],[-5,-3],[-5,3],[-10,-6],[-10,0]]],[92.9,[[15,-5],[11,0],[5,-3],[5,3],[-6,-3],[-6,3]]],[92.8,[[19,-5],[10,1],[-5,-3],[-5,3],[-5,9],[-10,6]]],[89.6,[[13,-5],[13,5],[10,0],[-10,-5],[-10,1],[-10,7]]]],
+      [[95.9,[[17,-12],[14,-6],[11,-1],[6,3],[-2,9],[-5,-3],[-5,3]]],[95.9,[[13,-8],[10,-2],[7,3],[-3,8],[-5,-3],[-6,3],[-8,-8]]],[95.8,[[14,0],[6,-3],[6,3],[-3,-8],[-3,8],[-6,-3],[-6,3]]],[95.4,[[17,-5],[17,5],[10,0],[-4,-9],[-4,9],[-5,-3],[-5,3]]],[95.3,[[14,-5],[10,1],[-3,9],[-4,-9],[-5,-3],[-5,3],[-15,-3]]],[94.3,[[18,-5],[12,0],[6,3],[5,-3],[-5,9],[-6,-3],[-6,3]]],[94.2,[[18,-6],[17,5],[13,0],[5,-3],[5,3],[-6,-3],[-6,3]]],[89.4,[[20,-10],[13,-5],[13,5],[10,0],[-10,-1],[-10,5],[-12,-7]]]],
+      [[98.7,[[17,-12],[15,-6],[10,-1],[5,3],[-2,9],[-5,-9],[-5,-3],[-5,3]]],[97.1,[[20,-2],[15,1],[5,-3],[5,3],[-4,-8],[-4,8],[-7,-3],[-7,3]]],[96.5,[[14,0],[6,-3],[6,3],[-3,-8],[-3,8],[-6,-3],[-6,3],[-8,-11]]],[96.3,[[19,-5],[15,5],[10,0],[-4,-9],[-4,9],[-5,-3],[-5,3],[-10,-6]]],[96.1,[[18,-12],[15,-6],[11,-1],[6,3],[4,13],[-3,8],[-5,-3],[-6,3]]],[95.9,[[21,-5],[19,5],[11,0],[5,-3],[5,3],[-5,-9],[-6,-3],[-6,3]]],[95,[[21,-11],[19,-5],[19,5],[10,0],[-4,-9],[-5,-3],[-5,3],[-5,9]]],[91,[[21,-9],[13,-5],[13,5],[10,0],[-10,-7],[-10,-1],[-10,5],[-10,11]]]],
+      [[99.5,[[20,-12],[17,-6],[10,-1],[5,3],[-2,9],[-5,-9],[-5,-3],[-5,3],[-10,0]]],[99.3,[[17,-12],[14,-6],[10,-1],[5,3],[0,13],[-3,8],[-6,-9],[-6,-3],[-6,3]]],[98.1,[[20,-11],[14,-6],[10,-1],[5,3],[-3,8],[-4,-13],[-5,-3],[-6,3],[-8,11]]],[97.3,[[18,-5],[12,0],[6,3],[5,-3],[-3,8],[-4,-9],[-6,-3],[-6,3],[-11,0]]],[97,[[13,-7],[10,-1],[5,3],[-3,9],[-5,-4],[-5,3],[-9,-11],[-10,-1],[-10,6]]],[96.8,[[14,0],[6,-3],[6,3],[-3,-9],[-3,9],[-6,-3],[-6,3],[-11,-6],[-11,6]]],[96.3,[[12,0],[5,-3],[5,3],[-4,-8],[-4,8],[-7,-3],[-7,3],[-15,-6],[-21,-1]]],[90.5,[[21,-9],[16,-5],[14,5],[10,0],[-10,-12],[-10,-4],[-10,3],[-10,9],[-15,-1]]]],
+      [[100.3,[[20,-12],[17,-6],[10,-1],[5,3],[-2,9],[-5,-9],[-5,-3],[-5,3],[-10,0],[-10,6]]],[99.9,[[17,-12],[14,-6],[10,-1],[5,3],[0,13],[-3,8],[-5,-3],[-6,-9],[-6,3],[-11,0]]],[98.4,[[17,-3],[17,3],[10,0],[5,-3],[5,3],[-4,-9],[-4,9],[-6,-3],[-6,3],[-11,-6]]],[98,[[21,-2],[16,1],[6,-3],[6,3],[-3,9],[-4,-9],[-6,-3],[-6,3],[-11,-6],[-11,6]]],[97.7,[[21,-11],[15,-14],[14,-6],[11,-1],[6,3],[-3,8],[-5,-9],[-5,-3],[-6,3],[-8,11]]],[97.4,[[14,0],[6,-3],[6,3],[-3,-8],[-3,9],[-6,-3],[-6,3],[-9,12],[-11,6],[-14,0]]],[97.1,[[21,-5],[12,0],[6,3],[5,-3],[-4,-8],[-4,8],[-7,-3],[-7,3],[-11,-11],[-16,7]]],[89.7,[[17,-11],[16,5],[16,11],[14,-5],[10,0],[-10,-4],[-10,4],[-10,14],[-15,-9],[-16,0]]]]]}};
 const PRESETS=[
   {k:"solo",t:"Allein",p:[]},
   {k:"p14",t:"1 vorn, 1,4 m",p:[[1.4,0]],note:"Direkt hinter dem Pacer · etwa ± 7 Punkte"},
@@ -832,14 +818,15 @@ const $=id=>document.getElementById(id);
 const de=(x,n)=>x.toFixed(n).replace(".",",");
 const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 function place(){resetMirror(); post({cmd:"bodies",id:++cfgId,list:bodyList()});}
-function apply(){kept=null; if(opt) stopOpt(); place();}
-// Knopf oder "Beste mit n" (v3, a5 ...), passend zum Mindestabstand deines Tempos
-function formOf(k){const m=/^([va])(\d+)$/.exec(k); if(!m) return PRESETS.find(p=>p.k===k);
-  const [val,L]=BEST[Math.round(gapNow*10)][m[1]][m[2]-1], n=+m[2];
-  return {k,p:L.map(q=>[q[0]/10,q[1]/10]),big:L.some(q=>q[0]>21||q[0]<-38),note:"Beste mit "+n+(m[1]==="v"?" vor dir: ":n>1?" Pacern: ":" Pacer: ")+de(val,0)+" % in der Suche"};}
+function apply(){kept=null; place();}
+// Knopf oder Platz in der Rangliste (v3, a5.2 ...), passend zum Mindestabstand deines Tempos
+const VAR=/^([va])(\d+)(?:\.(\d+))?$/, ranks=(art,n)=>BEST[Math.round(gapNow*10)][art][n-1];
+function formOf(k){const m=VAR.exec(k); if(!m) return PRESETS.find(p=>p.k===k);
+  const V=ranks(m[1],+m[2]), i=Math.min(+(m[3]||0),V.length-1), [val,L]=V[i];
+  return {k:m[1]+m[2]+(i?"."+i:""),p:L.map(q=>[q[0]/10,q[1]/10]),val,rank:i,of:V.length,note:L.every(q=>Math.abs(q[0])>9)?"Alle ab 1 m Abstand: am ehesten belegt":L.some(q=>q[0]<0&&q[0]>-10)?"Dicht hinter dir: dazu gibt es keine Studie":"Platz "+(i+1)+" von "+V.length+" mit "+m[2]+(m[2]==="1"?" Pacer":" Pacern")};}
 function loadPreset(k){const P=formOf(k); wish=null;
   if(P.big&&sizeIx===0){pacers=[]; setZoom(1); fieldMsg=0;}   // Formation passt nur ins große Feld
-  preset=k; pacers=P.p.map(q=>mk(q[0],q[1])); sel=-1; apply(); ui();}
+  const L=P.p.map(q=>mk(q[0],q[1])); preset=P.k; pacers=P.of?nearer(L):L; sel=-1; apply(); ui();}
 // Mindestabstand längs (Mitte zu Mitte) je nach seitlichem Versatz.
 // Unter 25 cm laufen die Füße in einer Spur. Dort hängt der Abstand am Tempo, gemessen in Rennvideos: engste Paare 1,2 bis 1,3 m bei 2:40 bis 2:45 min/km
 // (5000-m-Finale Paris 2024), ein Paar mit 1,0 m bei 3:31 (Marathon Frankfurt). Dazwischen gerade Linie, auf 10 cm aufgerundet, langsamer bleibt es bei 1,0 m.
@@ -890,9 +877,9 @@ function settle(R){
 // Neues Tempo: Wird der Mindestabstand größer, rücken zu enge Pacer auseinander. Wird er wieder kleiner, stehen sie wie vorher (wish).
 let wish=null, gapT=0;
 function paceRule(){
-  const g=lineGap(+$("pace").value); if(g===gapNow) return; gapNow=g; if(opt) stopOpt();
+  const g=lineGap(+$("pace").value); if(g===gapNow) return; gapNow=g;
   clearTimeout(gapT); gapT=setTimeout(()=>{                                 // erst wenn das Rad zur Ruhe kommt
-    if(/^[va]\d+$/.test(preset)){const k=posKey(pacers); loadPreset(preset); if(posKey(pacers)!==k) tell("Beste Aufstellung für "+mmss(+$("pace").value)+" min/km geladen"); return;}
+    if(VAR.test(preset)){const k=posKey(pacers); reRank(); if(posKey(pacers)!==k) tell("Rangliste für "+mmss(+$("pace").value)+" min/km geladen"); return;}
     const src=wish&&wish.to===posKey(pacers)?wish:{from:pacers.map(relM),preset}, L=settle(src.from);
     if(!L){warn("Für "+de(gapNow,1)+" m Abstand ist das Feld zu klein."); return;}
     const k=posKey(L); if(k===posKey(pacers)) return;
@@ -920,7 +907,7 @@ function ui(){
   else $("selInfo").textContent=pacers.length?"Tippe einen Pacer an, um ihn zu wählen":"Kein Pacer im Feld";
   ["nU","nD","nL","nR","del"].forEach(id=>$(id).disabled=!s);
   $("clr").disabled=!pacers.length;
-  $("pwarn").textContent="Hintereinander ab "+de(gapNow,1)+" m"; optUi();
+  $("pwarn").textContent="Hintereinander ab "+de(gapNow,1)+" m"; rankUi();
   const pace=+$("pace").value, wind=+$("wind").value, v=3600/pace;
   const ms=Math.round(KM*pace);
   $("paceState").textContent=de(v,1)+" km/h";
@@ -964,142 +951,43 @@ function nudge(dx,dy,btn){const q=pacers[sel];if(!q)return;
   if(check(q,sel)) for(let k=2;k<=6&&check(n,sel);k++) if(!check(at(k),sel)) n=at(k);
   if(block(n,sel,btn)){q.x=n.x;q.y=n.y;preset="";apply();ui();}}
 $("nU").onclick=()=>nudge(0,-1,$("nU")); $("nD").onclick=()=>nudge(0,1,$("nD")); $("nL").onclick=()=>nudge(-1,0,$("nL")); $("nR").onclick=()=>nudge(1,0,$("nR"));
-// ---- Optimieren -----------------------------------------------------------
-// Gesucht wird die beste Aufstellung mit gleich vielen Pacern vor und hinter dir, in drei Stufen (danach der Vergleich mit einer anderen Aufteilung vorn/hinten):
-// 1. Grob: Von deiner und von der besten bekannten Aufstellung aus wird jeder Pacer in acht Richtungen verschoben, solange dein Widerstand sinkt. Danach wird jeder
-//    einzelne Pacer herausgenommen und auf alle anderen freien Plätze probiert. Nur Verschieben reicht nicht: Muss einer an einem anderen vorbei die Seite wechseln, ist jeder kleine Schritt dorthin schlechter.
-// 2. Fein: Die besten groben Aufstellungen werden fein gerechnet (grob streut um gut 2 Punkte) und um je 10 cm nachgestellt.
-// 3. Messen: Die vier besten, deine eigene und die beste bekannte mit anderer Aufteilung vorn/hinten laufen durch denselben Messablauf wie die Anzeige.
-// Gerechnet wird immer aus gleichmäßiger Strömung. Die Reihenfolge hängt nicht von der Rechenzeit ab: gleiche Aufstellung, gleiches Ergebnis.
-var undo=null, alt=null; opt=null;            // alt: zweite Aufstellung mit anderer Aufteilung vorn/hinten, zum Umschalten auf dem Knopf
-const hasAlt=()=>!!alt&&alt.g===gapNow&&alt.to===posKey(pacers);
-// "3 vorn + 1 hinten" aus Plätzen in Metern
+// ---- Beste Varianten ------------------------------------------------------
+// Welche Aufstellung die beste ist, hängt nur von der Zahl der Pacer und vom Mindestabstand ab. Deshalb ist die Rangliste vorab gerechnet (BEST), die App sucht nicht mehr selbst.
+// Name einer Variante: a4 = Platz 1 mit vier Pacern (auch hinter dir), a4.2 = Platz 3. v = nur vor dir.
+var undo=null;
 function splitTxt(R){const c=f=>R.filter(p=>f(Math.round(p[0]*10))).length, t=[[c(d=>d>0),"vorn"],[c(d=>d===0),"neben dir"],[c(d=>d<0),"hinten"]].filter(x=>x[0]); return t.map(x=>x.join(" ")).join(" + ");}
-function swapAlt(){const a=alt, R=pacers.map(relM); putRel(a.L); preset=""; sel=-1; if(undo) undo={...undo,to:posKey(pacers)}; alt={g:gapNow,to:posKey(pacers),L:R,v:a.now,now:a.v}; ui(); readout();
-  tell("Umgestellt auf "+splitTxt(a.L)+": "+drag(a.v)+" Luftwiderstand.");}
-// Beste bekannte Aufstellung mit f Pacern vor und h hinter dir, aus den Bestenlisten zusammengesetzt (Plätze in dm)
-function bestKnown(f,h){
-  const T=BEST[Math.round(gapNow*10)], hint=L=>L.filter(q=>q[0]<0); if(f+h>10) return null;
-  const e=h&&T.a.find(a=>a[1].length===f+h&&hint(a[1]).length===h&&a[1].every(q=>q[0])); if(e) return e[1].map(q=>q[0]<0&&q[0]>-3?[-3,q[1]]:q);   // hinter dir zählt ab 30 cm
-  const b=!h?[]:h===1?[[-5,-3]]:T.a.map(a=>hint(a[1])).find(L=>L.length===h); return b?(f?T.v[f-1][1]:[]).concat(b):null;
-}
+// Wie weit müssten die Pacer laufen? Damit wird von zwei Spiegelbildern das genommen, das näher an deiner eigenen Aufstellung liegt.
+function walk(A0,B0){const rest=B0.slice(); let d=0; for(const q of A0){let b=0; rest.forEach((r,i)=>{if(Math.hypot(r.x-q.x,r.y-q.y)<Math.hypot(rest[b].x-q.x,rest[b].y-q.y)) b=i;}); d+=Math.hypot(rest[b].x-q.x,rest[b].y-q.y); rest.splice(b,1);} return d;}
+const mirror=L=>L.map(q=>{const p=toDm(q); return fromDm([p[0],-p[1]]);}), nearer=L=>{const R=undo&&undo.to===posKey(pacers)?undo.from.map(p=>mk(p[0],p[1])):null; return R&&R.length===L.length&&walk(R,mirror(L))<walk(R,L)-0.5?mirror(L):L;};
 // Aufstellung aus Metern setzen, wenn nötig im großen Feld
 function putRel(R){if(sizeIx===0&&R.some(p=>check(mk(p[0],p[1]),-1,[])==="ist der Rand des Felds.")) setZoom(1); pacers=R.map(p=>mk(p[0],p[1])); wish=null; apply();}
-function stopOpt(){if(!opt) return; const o=opt; opt=null; o.pool.forEach(w=>{if(w.terminate) w.terminate(); else w.postMessage({cmd:"halt"});}); syncPause(); ui(); readout();}
-function optUi(){const b=$("opt"); b.disabled=!pacers.length; b.textContent=opt?"Stopp":hasAlt()?splitTxt(alt.L)+": "+de(alt.v,0)+" %":"Optimieren für "+mmss(+$("pace").value)+" min/km"; b.classList.toggle("main",!opt); b.style.flex="1";
-  $("undo").hidden=!!opt||!(undo&&undo.to===posKey(pacers));}
-const COST=[1,8,14];                         // Rechenaufwand grob, fein, messen
-function optStart(front,back){
-  const o={pool:[],jobs:[],memo:new Map(),n:0,id:0,u:0,est:1,best:null,fast:true,t0:performance.now()}, Z=SIZES[sizeIx], F0c=sizeIx?0.0503024328989932:0.05029469033331829;
-  // Grob und fein rechnet ein Ausschnitt: 2,8 m hinter dir reichen, und ohne weit vorn laufende Pacer auch 2,7 m vor dir
-  const cut=sizeIx&&front<=2.15?50:0, low=2*Math.ceil((MY+Math.max(94,back/DX+44))/2), H=Math.min(NY,low)-cut;
-  // Jeder Worker hat bis zu drei Aufträge auf Vorrat, damit er nicht auf das Bild wartet
-  const load=w=>w.jobs.reduce((s,j)=>s+(j.mode?3:1),0);
-  const pump=()=>{for(let hit=true;hit&&o.jobs.length;){hit=false; for(const w of o.pool.slice().sort((a,b)=>load(a)-load(b))){if(!o.jobs.length||load(w)>=(w.terminate?3:1)) continue; const j=o.jobs.shift(), c=j.mode<2?cut:0; w.jobs.push(j); hit=true;
-    w.postMessage({cmd:"eval",job:j.id,NX,NY:j.mode<2?H:NY,F0:Z.F0,F0c,mode:j.mode,list:j.list.map(q=>({...q,y:q.y-c}))});}}};
-  const on=w=>e=>{if(opt!==o||e.data.type!=="val") return; const i=w.jobs.findIndex(j=>j.id===e.data.job); if(i<0) return; const j=w.jobs.splice(i,1)[0]; o.fast=e.data.fast; o.n++; o.u+=COST[j.mode];
-    const v=e.data.v; if(v===v){const b=j.mode?v:v-1.5; if(o.best===null||(j.mode>=o.lev&&b>o.best)||j.mode>o.lev){o.best=b; o.lev=j.mode;}} j.res(v===v?v:-999); pump();};
-  const add=()=>{const w=localWorker(e=>on(w)(e)); w.jobs=[]; o.pool.push(w); return w;};
-  const k=workerReal?Math.max(2,Math.min(6,(navigator.hardwareConcurrency||5)-1)):0; o.lev=0;
-  for(let i=0;i<k;i++){const w=newWorker(); w.jobs=[]; w.onmessage=on(w); o.pool.push(w);
-    w.onerror=()=>{if(opt!==o) return; o.pool=o.pool.filter(x=>x!==w); o.jobs.unshift(...w.jobs); w.jobs=[]; if(!o.pool.length) add(); pump();};}
-  if(!k) add();
-  // Wert einer Aufstellung (Prozent weniger Widerstand), jede nur einmal gerechnet. Spiegelbilder zählen als dieselbe.
-  o.ask=(L,mode)=>{const key=mode+symKey(L); if(!o.memo.has(key)) o.memo.set(key,new Promise(res=>{o.jobs.push({id:++o.id,mode,res,list:[me].concat(L).map(q=>({x:q.x,y:q.y,a:q.a,b:q.b}))}); pump();}));
-    return o.memo.get(key);};
-  return o;
+// Variante laden, "Zurück" führt weiter zur eigenen Aufstellung
+function loadRank(k){const u=undo&&undo.to===posKey(pacers)?undo:null; fieldMsg=0; loadPreset(k); undo=u&&{...u,to:posKey(pacers)}; ui();}
+function showRank(art,n,i){const N=ranks(art,n).length; i=(i+N)%N; if(!VAR.test(preset)&&pacers.length) undo={from:pacers.map(relM),preset,to:posKey(pacers)}; loadRank(art+n+(i?"."+i:"")); showAll();}
+// Alle Läufer in den sichtbaren Ausschnitt rücken: so weit nach unten wie nötig, aber nie den vordersten unter die Leiste oben
+function showAll(){
+  if(sideView) return;
+  const v=document.querySelector(".view"), w=v.getBoundingClientRect(), r=cv.getBoundingClientRect(), s=r.height/NY, a=[me].concat(pacers).map(q=>q.y);
+  const up=r.top+(Math.min(...a)-B)*s-24-w.top-document.querySelector(".viewbar").offsetHeight, down=r.top+(Math.max(...a)+B)*s+6-w.bottom, d=Math.min(up,Math.max(0,down));
+  if(Math.abs(d)>1) v.scrollBy({top:d,behavior:"smooth"});
 }
-const drag=v=>Math.abs(v)<0.5?"gleich viel":de(Math.abs(v),0)+(v>0?" % weniger":" % mehr");
-const mirror=L=>L.map(q=>{const p=toDm(q); return fromDm([p[0],-p[1]]);});
-function symKey(L){const P=L.map(toDm), s=z=>P.map(p=>p[0]+","+(z*p[1]||0)).sort().join(";"), a=s(1), b=s(-1); return a<b?a:b;}
-// Wie weit müssten deine Pacer laufen? Damit wird von zwei Spiegelbildern das nähere genommen.
-function walk(A0,B0){const rest=B0.slice(); let d=0; for(const q of A0){let b=0; rest.forEach((r,i)=>{if(Math.hypot(r.x-q.x,r.y-q.y)<Math.hypot(rest[b].x-q.x,rest[b].y-q.y)) b=i;}); d+=Math.hypot(rest[b].x-q.x,rest[b].y-q.y); rest.splice(b,1);} return d;}
-async function optimize(){
-  if(opt){stopOpt(); return;}
-  if(hasAlt()&&!vortex&&relKmh()>=3){swapAlt(); return;}
-  const why=!pacers.length?"Setze zuerst Pacer ins Feld.":vortex?"Schalte zuerst die Wirbel aus.":relKmh()<3?"Optimieren geht nur mit Fahrtwind von vorn.":"";
-  if(why){warn(why); return;}
-  const known=M.done?100*(1-M.rel[1]):null, fromPreset=preset, R=pacers.map(relM), start=settle(pacers.map(q=>toDm(q).map(v=>v/10))), from=R.map(p=>mk(p[0],p[1]));
-  if(!start){warn("Für "+de(gapNow,1)+" m Abstand ist das Feld zu klein."); return;}
-  const legal=L=>L.every((q,i)=>!check(q,-1,[me].concat(L.filter((_,j)=>j!==i)))), okStart=legal(from);
-  // Wer vor dir läuft, bleibt mindestens 30 cm vor dir, wer hinter dir läuft, 30 cm dahinter. Wer neben dir steht, darf beides werden.
-  const n=start.length, P0=start.map(toDm), side=P0.map(p=>p[0]>=3?1:p[0]<=-3?-1:0), sideOk=L=>L.every((q,i)=>{const d=toDm(q)[0]; return side[i]>0?d>=3:side[i]<0?d<=-3:true;});
-  const nf=side.filter((x,i)=>x>0||(!x&&P0[i][0]>=0)).length, far=Math.max(21,sizeIx&&nf>5?36:21,...P0.map(p=>p[0])), rear=Math.max(15,...P0.map(p=>-p[0]));
-  warn(null); const o=opt=optStart(far/10,rear/10); syncPause(); ui(); readout();
-  const found=new Map(), coarse=async L=>{const v=await o.ask(L,0), k=symKey(L); if(!found.has(k)) found.set(k,{L,v}); return v;};
-  const D8=s=>[[s,0],[-s,0],[0,s],[0,-s],[s,s],[s,-s],[-s,s],[-s,-s]];
-  const shift=(L,ix,a,w)=>{const N=L.map((q,i)=>{if(!ix.includes(i)) return q; const p=toDm(q); return fromDm([p[0]+a,p[1]+w]);});
-    if(N.some((q,i)=>ix.includes(i)&&(check(q,-1,[me])||toDm(q)[0]>far||toDm(q)[0]<-rear))) return null;
-    const T=legal(N)?N:ix.length>1?null:tidy(N,ix[0]); return T&&sideOk(T)&&T.every(q=>toDm(q)[0]<=far&&toDm(q)[0]>=-rear)?T:null;};
-  // Stufe 1a: jeden Pacer (und die Gruppen vor und hinter dir) verschieben, solange es hilft
-  const groups=[side.map((x,i)=>x>0?i:-1).filter(i=>i>=0),side.map((x,i)=>x<0?i:-1).filter(i=>i>=0)].filter(g=>g.length>1);
-  const climb=async(L,steps)=>{let cur=L, v=await coarse(cur);
-    for(const s of steps) for(let round=0;round<3;round++){let gain=0;
-      for(const ix of groups.concat(cur.map((q,i)=>[Math.abs(q.y-MY),i]).sort((a,b)=>a[0]-b[0]).map(x=>[x[1]]))){
-        const D=ix.length>1?D8(s).slice(0,4):D8(s), C=D.map(d=>({d,L:shift(cur,ix,d[0],d[1])})).filter(c=>c.L); if(!C.length) continue;
-        const V=await Promise.all(C.map(c=>coarse(c.L))); let b=0; V.forEach((x,i)=>{if(x>V[b]) b=i;}); if(V[b]<=v+0.05) continue;
-        const v0=v; v=V[b]; cur=C[b].L;
-        for(;;){const N=shift(cur,ix,C[b].d[0],C[b].d[1]); if(!N) break; const x=await coarse(N); if(x<=v+0.05) break; v=x; cur=N;}
-        gain+=v-v0;}
-      if(gain<0.3) break;}
-    return {L:cur,v};};
-  // Stufe 1b: einen Pacer herausnehmen und auf jeden freien Platz probieren (20-cm-Raster, auf Lücke, dazu die engsten erlaubten Plätze vor und hinter dir).
-  // Die anderen dürfen ihm dafür ausweichen, zusammen höchstens 40 cm.
-  const G=Math.round(gapNow*10), spots=[[G,0],[-G,0],[5,3],[5,-3],[-5,3],[-5,-3]]; for(let a=-rear;a<=far;a++) for(let w=-14;w<=14;w+=2) if(!((a+100)%2||((a+w+100)>>1)%2)) spots.push([a,w]);
-  const steps=(L,N)=>N.reduce((d,q,j)=>{const a=toDm(q), b=toDm(L[j]); return d+Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);},0);
-  const moves=(L,i)=>{const p=toDm(L[i]), C=[];
-    for(const [a,w] of spots){if((a>0?side[i]<0||a<3:side[i]>0||a>-3)||Math.abs(a-p[0])+Math.abs(w-p[1])<4) continue;
-      const N=L.map((q,j)=>j===i?fromDm([a,w]):q); if(check(N[i],-1,[me])) continue;
-      const T=legal(N)?N:tidy(N,i); if(T&&steps(N,T)<=4&&sideOk(T)) C.push(T);}
-    return C;};
-  const best=()=>[...found.values()].sort((a,b)=>b.v-a.v||(symKey(a.L)<symKey(b.L)?-1:1));
-  const kn=bestKnown(nf,n-nf), seeds=[start]; if(kn){let S=kn.map(fromDm); if(!legal(S)) S=tidy(S); if(S&&legal(S)) seeds.push(S);}
-  // Bestenliste in die Reihenfolge deiner Pacer bringen: vorn zu vorn, hinten zu hinten
-  if(seeds[1]){const f=seeds[1].filter(q=>q.y<MY), h=seeds[1].filter(q=>q.y>=MY); seeds[1]=side.map((x,i)=>(x>0||(!x&&P0[i][0]>=0)?f:h).shift()); if(seeds[1].some(q=>!q)||!sideOk(seeds[1])) seeds.pop();}
-  const X=n>4?{...OPT,...OPT.many}:OPT; o.est=OPT.est[Math.min(n,OPT.est.length)-1]*(sizeIx?1.1:1);
-  const A1=await Promise.all(seeds.map((L,i)=>climb(L,i&&!OPT.full?[1]:[2,1])));
-  const lean=!o.fast;                        // ohne WebAssembly rechnet jede Aufstellung zehnmal so lange: dann nur verschieben
-  // In jeder Runde von der besten bisherigen Aufstellung aus (die erste Runde auch von deiner)
-  const from2=new Set(); let still=0, topV=best()[0].v;
-  if(!lean) for(let r=0;r<X.rounds&&still<X.still;r++){
-    const B=[]; if(!r) B.push(A1[0].L); for(const t of best()){if(B.length>=X.bases) break; if(!from2.has(symKey(t.L))&&B.every(L=>steps(L,t.L)>=3)) B.push(t.L);} B.forEach(L=>from2.add(symKey(L)));
-    const C=B.flatMap(L=>L.flatMap((_,i)=>moves(L,i))), V=await Promise.all(C.map(coarse)), S=[];
-    for(const j of V.map((_,j)=>j).sort((a,b)=>V[b]-V[a]||a-b)){if(S.length>=X.climbs||V[j]<topV-12) break; if(S.every(L=>steps(L,C[j])>=4)) S.push(C[j]);}
-    await Promise.all(S.map(L=>climb(L,X.after)));
-    const t=best()[0].v; if(t<topV+0.3) still++; else still=0; topV=t;}
-  // Stufe 2: die besten fein rechnen und um 10 cm nachstellen
-  o.fine=true; const T=best(), fine=new Map(), F=async L=>{const v=await o.ask(L,1); fine.set(symKey(L),{L,v}); return v;};
-  const seedK=new Set(seeds.concat(A1.map(a=>a.L)).map(symKey)), top=T.filter((t,i)=>t.v>T[0].v-5&&(i<(lean?3:OPT.top)||seedK.has(symKey(t.L)))).slice(0,lean?3:OPT.top+4);
-  await Promise.all(top.map(t=>F(t.L)));
-  const ranked=()=>[...fine.values()].sort((a,b)=>b.v-a.v||(symKey(a.L)<symKey(b.L)?-1:1));
-  if(!lean) for(let r=0;r<OPT.fineRounds;r++){const c=ranked()[0], C=[];
-    for(let i=0;i<n;i++) for(const d of D8(1)){const N=shift(c.L,[i],d[0],d[1]); if(N&&!fine.has(symKey(N))) C.push({N,i,d});}
-    if(!C.length) break; const V=await Promise.all(C.map(x=>F(x.N)));
-    // die besten Einzelschritte verschiedener Pacer auch zusammen probieren
-    const g=C.map((x,j)=>({...x,g:V[j]-c.v})).filter(x=>x.g>0.05).sort((a,b)=>b.g-a.g).filter((x,j,Q)=>Q.findIndex(y=>y.i===x.i)===j);
-    if(g.length>1){const two=[]; for(let k=2;k<=Math.min(4,g.length);k++){const N=c.L.map((q,i)=>{const x=g.slice(0,k).find(x=>x.i===i); if(!x) return q; const p=toDm(q); return fromDm([p[0]+x.d[0],p[1]+x.d[1]]);}); if(legal(N)&&sideOk(N)) two.push(N);} await Promise.all(two.map(F));}
-    if(ranked()[0].v<c.v+0.15) break;}
-  // Stufe 3: messen wie in der Anzeige. Dazu die beste bekannte Aufstellung mit gleich vielen Pacern, aber anderer Aufteilung vorn und hinten.
-  let other=BEST[Math.round(gapNow*10)].a[n-1][1].map(fromDm); const cnt=L=>L.filter(q=>q.y<MY-1).length; if(cnt(other)===cnt(start)||!legal(other)) other=null;
-  const last=ranked().slice(0,lean?2:4).map(x=>x.L), V=await Promise.all(last.map(L=>o.ask(L,2)).concat(known===null?o.ask(from,2):known,other?o.ask(other,2):-999)); if(opt!==o) return;
-  const vo=V.pop(), v1=V.pop(), b=V.indexOf(Math.max(...V)), own=last[b], sw=vo>=V[b]+1, v2=sw?vo:V[b], sec=(performance.now()-o.t0)/1000, info=" "+o.n+" Aufstellungen in "+de(sec,sec<9.95?1:0)+" s geprüft.";
-  optLast={n:o.n,sec,from:v1,to:v2,own:V[b],other:other?vo:null,fast:o.fast,u:o.u,est:o.est,g:T.length}; stopOpt();
-  if(okStart&&v2<v1+0.5){tell("Besser geht es mit "+(n===1?"einem Pacer":n+" Pacern")+" kaum: "+drag(v1)+" Luftwiderstand."+info); return;}
-  const side2=L=>{const m=mirror(L); return legal(m)&&walk(from,m)<walk(from,L)-0.5?m:L;}, L=side2(sw?other:own);
-  pacers=L.map(q=>({...q})); preset=""; wish=null; sel=-1; apply(); undo={from:R,preset:fromPreset,to:posKey(pacers),prev:undo&&undo.to===posKey(from)?undo:null};
-  alt=sw?{g:gapNow,to:posKey(pacers),L:side2(own).map(relM),v:V[b],now:vo}:null; ui(); readout();
-  tell("Optimiert für "+mmss(+$("pace").value)+" min/km: "+(v1<0.5?"vorher "+drag(v1)+", jetzt "+drag(v2):de(v1,0)+" → "+drag(v2))+" Luftwiderstand"+(sw?" mit "+splitTxt(pacers.map(relM))+" (mit "+splitTxt(own.map(relM))+" sind es "+de(V[b],0)+" %)":"")+"."+info);
+// Neues Tempo, neuer Mindestabstand: Platz 1 bleibt Platz 1, sonst die ähnlichste Variante der neuen Liste
+function reRank(){const m=VAR.exec(preset), V=ranks(m[1],+m[2]); let b=0; if(m[3]) V.forEach((x,i)=>{const d=j=>{const L=V[j][1].map(fromDm); return Math.min(walk(pacers,L),walk(pacers,mirror(L)));}; if(d(i)<d(b)-1e-6) b=i;}); loadRank(m[1]+m[2]+(b?"."+b:""));}
+function rankUi(){
+  const m=VAR.exec(preset), back=!!undo&&undo.to===posKey(pacers), P=m&&formOf(preset); if(m) bestVar=m[1];
+  document.querySelectorAll(".vrow").forEach(r=>{const t=r.querySelector(".vt"); if(r.id==="vPac") r.hidden=!m; else t.classList.toggle("leer",!m);
+    t.innerHTML=m?"<b>Platz "+(P.rank+1)+"/"+P.of+" · "+de(P.val,0)+" %</b><span>"+splitTxt(P.p)+"</span>":"<span>Zahl antippen, dann durch die besten Aufstellungen blättern.</span>";
+    r.querySelectorAll(".vp,.vn").forEach(b=>{b.hidden=!m; b.disabled=!!m&&P.of<2;});});
+  document.querySelector(".vu").hidden=!back;
+  const b=$("opt"); b.hidden=!!m; b.disabled=!pacers.length; b.textContent=pacers.length?"Beste Varianten mit "+pacers.length+(pacers.length===1?" Pacer":" Pacern"):"Beste Varianten";
 }
-// Aufwand der Suche. many: ab fünf Pacern sparsamer. est: üblicher Rechenaufwand für 1, 2, 3 ... Pacer (für den Fortschrittsbalken)
-const OPT={after:[2,1],full:false,rounds:4,still:1,bases:2,climbs:4,top:12,fineRounds:3,many:{rounds:2,climbs:3,after:[1]},est:[150,480,680,900,1200,1450,1700,1950,2200,2450]};
-let optLast=null;
-$("opt").onclick=optimize;
-$("undo").onclick=()=>{if(!undo) return; const u=undo; warn(null); putRel(u.from); preset=u.preset; undo=u.prev; ui(); readout();};
+document.querySelectorAll(".vrow").forEach(r=>{const go=d=>()=>{const m=VAR.exec(preset); if(m) showRank(m[1],+m[2],+(m[3]||0)+d);}; r.querySelector(".vp").onclick=go(-1); r.querySelector(".vn").onclick=go(1);});
+document.querySelector(".vu").onclick=()=>{if(!undo) return; const u=undo; undo=null; warn(null); putRel(u.from); preset=u.preset; sel=-1; ui(); readout(); showAll();};
+$("opt").onclick=()=>{if(!pacers.length) return; if(relKmh()<3){warn("Die Rangliste gilt nur für Fahrtwind von vorn."); return;} showRank(bestVar,pacers.length,0);};
 $("del").onclick=()=>{if(sel<0)return;pacers.splice(sel,1);sel=-1;preset=pacers.length?"":"solo";apply();ui();};
 $("clr").onclick=()=>loadPreset("solo");
 $("pause").onclick=()=>{paused=!paused; syncPause();$("pause").setAttribute("aria-pressed",String(paused));$("pause").textContent=paused?"▶":"❚❚";$("pause").setAttribute("aria-label",paused?"Weiter":"Pause");};
 $("vor").onclick=()=>{
-  if(opt) stopOpt();
   if(!vortex&&M.done) kept=1-M.rel[1];
   vortex=!vortex; $("vor").setAttribute("aria-pressed",String(vortex));
   resetMirror(); post({cmd:"vortex",id:++cfgId,on:vortex}); readout();};   // der Worker schwingt beim Zurückschalten sauber neu ein
@@ -1141,8 +1029,7 @@ function setZoom(z){
     sendSetup(); apply(); ui();
   } else lost=0;
   const st=document.querySelector(".stage"), v=document.querySelector(".view");
-  if(fit){st.style.maxWidth=Math.max(150,Math.floor((v.clientHeight-78-document.querySelector(".viewbar").offsetHeight-2)*NX/NY))+"px"; v.scrollTop=0;} else st.style.maxWidth="";
-  st.classList.toggle("tiny",fit);
+  if(fit){v.scrollTop=0; st.style.maxWidth=Math.max(150,Math.floor((v.clientHeight-(st.getBoundingClientRect().top-v.getBoundingClientRect().top)-2)*NX/NY))+"px";} else st.style.maxWidth="";
   $("zOut").disabled=zoom===ZOOMS.length-1; $("zIn").disabled=zoom===0; measure();
   fieldMsg=40; readout();
 }
@@ -1151,14 +1038,13 @@ function showTab(t){document.querySelectorAll(".tabs [role=tab]").forEach(b=>b.s
   ["form","pacer","wind","view"].forEach(k=>$("pane-"+k).hidden=k!==t);}
 document.querySelector(".tabs").addEventListener("click",ev=>{const b=ev.target.closest("[role=tab]");if(b)showTab(b.dataset.t);});
 $("presets").innerHTML=PRESETS.filter(p=>!p.hide).map(p=>'<button type="button" data-k="'+p.k+'" aria-pressed="false">'+p.t+'</button>').join("");
-var bestVar="v";   // var: ui() darf bestUI schon vor dieser Zeile aufrufen
-function bestUI(){document.querySelectorAll("#bestN button").forEach(b=>b.setAttribute("aria-pressed",String(preset===bestVar+b.dataset.n)));
-  $("bestV").setAttribute("aria-pressed",String(bestVar==="v")); $("bestA").setAttribute("aria-pressed",String(bestVar==="a"));}
+var bestVar="a";   // var: ui() darf bestUI schon vor dieser Zeile aufrufen
+function bestUI(){document.querySelectorAll("#bestN button").forEach(b=>{const m=VAR.exec(preset); b.setAttribute("aria-pressed",String(!!m&&m[1]===bestVar&&m[2]===b.dataset.n));});
+  $("bestA").setAttribute("aria-pressed",String(bestVar==="a"));}
 $("bestN").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>'<button type="button" data-n="'+n+'" aria-label="Beste Aufstellung mit '+n+' Pacern">'+n+'</button>').join("");
-$("bestN").addEventListener("click",ev=>{const b=ev.target.closest("button"); if(!b) return; loadPreset(bestVar+b.dataset.n); bestUI();});
-$("bestV").onclick=()=>{bestVar="v"; const m=/^[va](\d+)$/.exec(preset); if(m) loadPreset("v"+m[1]); bestUI();};
-$("bestA").onclick=()=>{bestVar="a"; const m=/^[va](\d+)$/.exec(preset); if(m) loadPreset("a"+m[1]); bestUI();};
-$("presets").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)loadPreset(b.dataset.k);});
+$("bestN").addEventListener("click",ev=>{const b=ev.target.closest("button"); if(!b) return; showRank(bestVar,+b.dataset.n,0); bestUI();});
+$("bestA").onclick=()=>{bestVar=bestVar==="a"?"v":"a"; const m=VAR.exec(preset); if(m) showRank(bestVar,+m[2],0); bestUI();};
+$("presets").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){loadPreset(b.dataset.k); showAll();}});
 // Rad wie im Laufzeit-Rechner: senkrecht drehen, rastet ein. Tippen auf den oberen oder unteren Wert geht einen Schritt.
 function makeWheel(mountId,vals,fmt,onChange,color,mini){
   const ITEM=32, el=$(mountId), max=(vals.length-1)*ITEM, OFF=mini?4:ITEM;      // mini: nur eine Zeile sichtbar
@@ -1288,7 +1174,7 @@ function draw(k){
 }
 
 // Raster in Metern, Nullpunkt bist du. Linien und Schrift behalten auf dem Bildschirm ihre Größe, egal wie groß das Feld ist.
-function measure(){cssScale=cv.getBoundingClientRect().width/cv.width||0.47; topPx=(document.querySelector(".hud").offsetHeight+14)/cssScale;}
+function measure(){cssScale=cv.getBoundingClientRect().width/cv.width||0.47; topPx=4/cssScale;}
 function drawGrid(){
   const W=cv.width,H=cv.height,x0=MX*S,y0=MY*S,d=0.1/DX*S,k=showAir?1:1.7;   // d = 10 cm in Bildpunkten
   const lines=(step,skip,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w/cssScale;ctx.beginPath();
@@ -1314,7 +1200,7 @@ function drawScale(){
     ctx.fillStyle="#e8edf3"; ctx.textAlign=al; ctx.fillText(t,al==="left"?x+fs*0.3:x,y+fs*0.05);};
   for(let m=-Math.floor((H-y0)/(10*d));y0-m*10*d>topPx+fs*2.2;m++){
     tag(m===0?"0":(m>0?"+":"−")+Math.abs(m)+" m",2/cssScale,y0-m*10*d,"left");}
-  for(let m=-Math.floor(x0/(10*d));x0+m*10*d<W-fs;m++){ if(x0+m*10*d<fs*3.2) continue;
+  for(let m=-Math.floor(x0/(10*d));x0+m*10*d<W-fs;m++){ if(x0+m*10*d<fs*3.2||pacers.some(q=>(q.y+0.5-q.b)*S<topPx+fs*2.6&&Math.abs((q.x+0.5)*S-x0-m*10*d)<fs*2.8)) continue;   // Platz für die Zahl eines Läufers ganz vorn
     tag(m===0?"0":Math.abs(m)+" m",x0+m*10*d,topPx+fs*0.8,"center");}
   ctx.textBaseline="alphabetic";
 }
@@ -1723,10 +1609,9 @@ function enterSide(on){
   sideView=on; $("vTop").setAttribute("aria-pressed",String(!on)); $("vSide").setAttribute("aria-pressed",String(on)); $("figRow").hidden=$("slowRow").hidden=!on;   // Zeitlupe und Figuren wirken nur in der Seitenansicht
  
   cv.hidden=on; cvS.hidden=!on; const st=document.querySelector(".stage");
-  st.classList.toggle("side",on);
   if(on){ if(!sim2) sim2=createSim(NX2,NY2,PAR2); startSideWorker(); sideGrow.length=0;
     for(let i=0;i<NP2;i++) bornSide(i,true);
-    st.style.maxWidth=""; st.classList.remove("tiny"); }
+    st.style.maxWidth=""; }
   else setZoom(zoom);
   $("vor").disabled=on; $("zOut").disabled=on||zoom===ZOOMS.length-1; $("zIn").disabled=on||zoom===0;
   setView(road);
@@ -1874,10 +1759,6 @@ function readout(){
     $("result").textContent="Kaum Fahrtwind: Der Rückenwind ist so schnell wie du.";
     st.textContent="Die Luft steht fast um dich. Hier gibt es nichts zu sparen."; st.className="status warn"; return;
   }
-  if(opt){const o=opt, pr=Math.min(97,Math.round(97*o.u/o.est)), bz=$("busy"); o.pr=Math.max(o.pr||0,pr); bz.style.opacity=1; bz.style.width=o.pr+"%";
-    $("drag").textContent=o.best===null?"…":"≈ "+de(o.best,0)+" % weniger"; $("dragSub").textContent=(o.fine?"beste werden fein gemessen":"beste bisher")+" · "+o.pr+" %";
-    $("inflow").textContent=o.best===null?"…":de(rel*Math.sqrt(Math.max(0,1-o.best/100)),1)+" km/h"; $("inflowSub").textContent="gefühlter Wind · allein "+de(rel,1);
-    $("result").textContent="Optimiert für "+mmss(pace)+" min/km …"; st.textContent=o.n+(o.n===1?" Aufstellung":" Aufstellungen")+" geprüft"; return;}
   // Wind von hinten (rel < 0): Die Luft schiebt. Wer hinter dir läuft, nimmt dir Schub weg. Gleiche Rechnung, gespiegelt, aber nicht an Studien geeicht.
   const back=rel<0, ar=Math.abs(rel), Fs=kd()*Math.pow(ar/3.6,2), Fn=Fs*(1-p);
   // Solange gemessen wird, steht ein ≈ davor. Der Endwert steht ohne ≈ und mit Haken darunter.
