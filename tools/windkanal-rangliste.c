@@ -5,8 +5,8 @@
 //   gcc -O3 -march=native -ffast-math -mprefer-vector-width=512 -fopenmp -fsingle-precision-constant windkanal-rangliste.c -o rangliste -lm
 //   ./rangliste 10 0.5 > rang.txt                  (Pacer höchstens, Rechenaufwand ab 5 Pacern)
 //   ./rangliste 10 0.8 5 rang.txt > rang2.txt      (zweiter Lauf ab 5 Pacern, startet mit den Aufstellungen aus dem ersten)
-// Die Liste in der App ist aus beiden Läufen zusammengelegt und danach nach den Regeln von waehl() neu ausgewählt.
-// Ausgabe: v = nur vor dir, a = auch hinter dir | Mindestabstand in dm | Pacer | Prozent weniger Luftwiderstand | Plätze in dm [vor dir, rechts von dir]
+// Die Liste in der App ist aus drei Läufen zusammengelegt und danach nach den Regeln von waehl() neu ausgewählt (6 Plätze nur vorn, 8 mit Pacern hinten).
+// Ausgabe: v = nur vor dir, a = auch hinter dir | Mindestabstand in dm | Pacer | Prozent weniger Luftwiderstand | Plätze in dm [vor dir, rechts von dir] | extra = alle ab 1 m Abstand, außer der Reihe
 #include <stdio.h>
 #include <time.h>
 #include <math.h>
@@ -149,8 +149,7 @@ static int mut(const Set*b,Set*o,int nurvorn){*o=*b;int n=b->n,j=RR(n),r=RR(100)
  else{o->q[j][0]=o->q[j][0]>0?-(3+RR(14)):4+RR(18);o->q[j][1]=RR(25)-12;}
  if(!okall(o)&&(!okq(o,j,0,0)||!tidy(o,j)||!okall(o)))return 0;if(nurvorn&&hin(o))return 0;for(int i=0;i<n;i++)if(abs(o->q[i][0])<3||(o->q[i][0]>0&&o->q[i][0]<4))return 0;norm(o);return 1;}
 static int waehl(E*P,int m,int n,int nv,int K,E*o){int k=0;double top=-1;double cut=n==1?25:n==2?16:12;static E dum;(void)dum;for(int i=0;i<m&&k<K;i++){if(nv&&hin(&P[i].s))continue;if(top<0)top=P[i].v;if(P[i].v<top-cut)break;int h=hin(&P[i].s),gl=0,ok=1;for(int j=0;j<k&&ok;j++)if(hin(&o[j].s)==h){gl++;ok=dist(&o[j].s,&P[i].s)>=DN[n];}if(!ok||(!nv&&gl>=3))continue;o[k++]=P[i];}
- // Eine Aufstellung, in der alle mindestens 1 m Abstand zu dir halten, ist immer dabei
- int d=0;for(int j=0;j<k;j++)d|=!nah(&o[j].s,1)&&!nah(&o[j].s,-1);if(!d)for(int i=0;i<m;i++)if(!nah(&P[i].s,1)&&!nah(&P[i].s,-1)&&!(nv&&hin(&P[i].s))){if(k==K)k--;o[k++]=P[i];break;}return k;}
+ return k;}
 // Startpunkte aus einer früheren Ausgabe dieses Programms (gleiches Zeilenformat)
 static Set SA[4000];static int SG[4000],ns=0;
 static void saat(const char*d){FILE*f=fopen(d,"r");char z[4096];while(f&&ns<4000&&fgets(z,sizeof z,f)){char a;int g,n,p;double v;if(sscanf(z," %c %d %d %lf %n",&a,&g,&n,&v,&p)<4||n<1||n>10)continue;for(char*t=z+p;*t;t++)if(*t=='['||*t==']'||*t==',')*t=' ';char*t=z+p;Set s;memset(&s,0,sizeof s);s.n=n;for(int i=0;i<n;i++){s.q[i][0]=strtol(t,&t,10);s.q[i][1]=strtol(t,&t,10);}SG[ns]=g;SA[ns++]=s;}if(f)fclose(f);}
@@ -170,16 +169,18 @@ int main(int c,char**av){back=1;FB=0;int n1=atoi(av[1]);double fak0=atof(av[2]),
    #pragma omp parallel for schedule(dynamic)
    for(int i=0;i<q;i++)Q[i].v=ev(&Q[i].s,1);
    for(int i=0;i<q;i++)PL[np++]=Q[i];
-   for(int r=0;r<3;r++){qsort(PL,np,sizeof(E),fe);static E O[32],Z[4096];static int zu[4096];int k=waehl(PL,np,n,1,6,O);k+=waehl(PL,np,n,0,8,O+k);int z=0;for(int a=0;a<k;a++){int d=0;for(int b=0;b<a;b++)d|=!memcmp(O[a].s.q,O[b].s.q,8*n);if(d)continue;for(int j=0;j<n;j++)for(int da=-1;da<=1;da++)for(int dx=-1;dx<=1;dx++){if(!da&&!dx)continue;Set s=O[a].s;s.q[j][0]+=da;s.q[j][1]+=dx;if(abs(s.q[j][0])<3||(s.q[j][0]>0&&s.q[j][0]<4)||!okall(&s))continue;norm(&s);if(inPool(&s))continue;zu[z]=a;Z[z++].s=s;if(z>=4000)break;}}
+   for(int r=0;r<3;r++){qsort(PL,np,sizeof(E),fe);static E O[32],Z[4096];static int zu[4096];int k=waehl(PL,np,n,1,8,O);k+=waehl(PL,np,n,0,11,O+k);int z=0;for(int a=0;a<k;a++){int d=0;for(int b=0;b<a;b++)d|=!memcmp(O[a].s.q,O[b].s.q,8*n);if(d)continue;for(int j=0;j<n;j++)for(int da=-1;da<=1;da++)for(int dx=-1;dx<=1;dx++){if(!da&&!dx)continue;Set s=O[a].s;s.q[j][0]+=da;s.q[j][1]+=dx;if(abs(s.q[j][0])<3||(s.q[j][0]>0&&s.q[j][0]<4)||!okall(&s))continue;norm(&s);if(inPool(&s))continue;zu[z]=a;Z[z++].s=s;if(z>=4000)break;}}
     #pragma omp parallel for schedule(dynamic)
     for(int i=0;i<z;i++)Z[i].c=ev(&Z[i].s,0);
     q=0;for(int a=0;a<k;a++)for(int t=0;t<5;t++){int b=-1;for(int i=0;i<z;i++)if(zu[i]==a&&(b<0||Z[i].c>Z[b].c))b=i;if(b<0||Z[b].c<-50)break;int d=0;for(int i=0;i<q;i++)d|=!memcmp(Q[i].s.q,Z[b].s.q,8*n);if(!d)Q[q++]=Z[b];Z[b].c=-99;}
     #pragma omp parallel for schedule(dynamic)
     for(int i=0;i<q;i++)Q[i].v=ev(&Q[i].s,1);
-    double alt=0,ne=0;for(int a=0;a<k;a++)alt+=O[a].v;for(int i=0;i<q&&np<39000;i++)PL[np++]=Q[i];qsort(PL,np,sizeof(E),fe);k=waehl(PL,np,n,1,6,O);k+=waehl(PL,np,n,0,8,O+k);for(int a=0;a<k;a++)ne+=O[a].v;if(ne<alt+.1*k)break;}
-   for(int nv=1;nv>=0;nv--){static E O[32];qsort(PL,np,sizeof(E),fe);int k=waehl(PL,np,n,nv,nv?6:8,O);
+    double alt=0,ne=0;for(int a=0;a<k;a++)alt+=O[a].v;for(int i=0;i<q&&np<39000;i++)PL[np++]=Q[i];qsort(PL,np,sizeof(E),fe);k=waehl(PL,np,n,1,8,O);k+=waehl(PL,np,n,0,11,O+k);for(int a=0;a<k;a++)ne+=O[a].v;if(ne<alt+.1*k)break;}
+   for(int nv=1;nv>=0;nv--){static E O[32];qsort(PL,np,sizeof(E),fe);int k=waehl(PL,np,n,nv,nv?8:11,O);
     #pragma omp parallel for schedule(dynamic)
     for(int i=0;i<k;i++)O[i].v=ev(&O[i].s,2);
-    qsort(O,k,sizeof(E),fe);for(int i=0;i<k;i++){printf("%s %d %d %.1f [",nv?"v":"a",G,n,O[i].v);for(int j=0;j<n;j++)printf("%s[%d,%d]",j?",":"",O[i].s.q[j][0],O[i].s.q[j][1]);printf("]\n");}}
+    qsort(O,k,sizeof(E),fe);for(int i=0;i<k;i++){printf("%s %d %d %.1f [",nv?"v":"a",G,n,O[i].v);for(int j=0;j<n;j++)printf("%s[%d,%d]",j?",":"",O[i].s.q[j][0],O[i].s.q[j][1]);printf("]\n");}
+    // Hält keine davon überall 1 m Abstand zu dir, kommt die beste solche Aufstellung als Extra dazu
+    int d=0;for(int i=0;i<k;i++)d|=!nah(&O[i].s,1)&&!nah(&O[i].s,-1);for(int i=0;i<np&&!d;i++){const Set*s=&PL[i].s;if(nah(s,1)||nah(s,-1)||(nv&&hin(s)))continue;d=1;printf("%s %d %d %.1f [",nv?"v":"a",G,n,ev(s,2));for(int j=0;j<n;j++)printf("%s[%d,%d]",j?",":"",s->q[j][0],s->q[j][1]);printf("] extra\n");}}
    clock_gettime(0,&t1);zahl+=0;fprintf(stderr,"n=%d G=%d fertig nach %ld s, %d fein, %ld grob gesamt\n",n,G,(long)(t1.tv_sec-t0.tv_sec),np,zahl);fflush(stdout);}
  }}
