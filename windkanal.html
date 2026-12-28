@@ -151,7 +151,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="inner">
   <header>
     <h1>Windkanal für Läufer</h1>
-    <div class="kicker">Testversion 60</div>
+    <div class="kicker">Testversion 61</div>
   </header>
 
   <div class="viewbar">
@@ -1762,8 +1762,8 @@ function readout(){
   // Wind von hinten (rel < 0): Die Luft schiebt. Wer hinter dir läuft, nimmt dir Schub weg. Gleiche Rechnung, gespiegelt, aber nicht an Studien geeicht.
   const back=rel<0, ar=Math.abs(rel), Fs=kd()*Math.pow(ar/3.6,2), Fn=Fs*(1-p);
   // Solange gemessen wird, steht ein ≈ davor. Der Endwert steht ohne ≈ und mit Haken darunter.
-  $("drag").textContent=!M.shown?"…":(settling?"≈ ":"")+(Math.abs(p)<0.005?"wie allein":(p>=0?de(100*p,0)+" % weniger":de(-100*p,0)+" % mehr")+(back?" Schub":""));
-  $("dragSub").textContent=!settling?"✓ fertig · "+de(Fn,1)+" statt "+de(Fs,1)+" N"
+  $("drag").textContent=!M.shown?"…":(settling?"≈ ":"")+(Math.abs(p)<0.005?"wie allein":de(100*Math.abs(p),settling?0:1)+(p>=0?" % weniger":" % mehr"));   // Nachkommastelle erst, wenn der Wert steht
+  $("dragSub").textContent=!settling?(back?"✓ Schub · ":"✓ fertig · ")+de(Fn,1)+" statt "+de(Fs,1)+" N"
     :coarse?"erste Schätzung · "+Math.round(prog)+" %":"Messung läuft · "+Math.round(prog)+" %";
   const bz=$("busy"); bz.style.opacity=settling?1:0.35;
   bz.style.width=settling?Math.round(prog)+"%":M.idle?"0":Math.round(100*M.rn/6000)+"%";
@@ -1777,7 +1777,7 @@ function readout(){
   if(back){if(!keepMsg){st.textContent="Wind von hinten: gleiche Rechnung gespiegelt, nicht an Studien geeicht."; st.className="status warn";} return;}
   // 85 %: Grenze nach da Silva et al. Für Pacer dicht schräg vor dir gibt es keinen Studienwert. Bei 1,2 m und 30 cm Versatz liegt das Modell mit 33 % über der einzigen Studie (18 %).
   const eng=pacers.some(q=>{const [d,w]=relM(q); return d>0.05&&d<0.95&&Math.abs(w)<0.6;});
-  if(!keepMsg) st.textContent=M.shown&&p>0.855?"Mehr als 85 % sind in echt kaum möglich":eng?"Pacer näher als 1 m: Wert eher zu hoch":!P?"Eigene Aufstellung · etwa ± 7 Punkte"
+  if(!keepMsg) st.textContent=M.shown&&p>0.855?"Mehr als 85 %: Wert vermutlich zu hoch":eng?"Pacer näher als 1 m: Wert eher zu hoch":!P?"Eigene Aufstellung · etwa ± 7 Punkte"
     :P.note?P.note
     :P.k==="solo"?"Ohne Pacer. Das ist der Bezugswert.":"Für diese Aufstellung gibt es keinen Studienwert.";
 }
