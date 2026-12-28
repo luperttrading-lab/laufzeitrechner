@@ -151,7 +151,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
 <div class="inner">
   <header>
     <h1>Windkanal für Läufer</h1>
-    <div class="kicker">Testversion 62</div>
+    <div class="kicker">Testversion 63</div>
   </header>
 
   <div class="viewbar">
@@ -176,7 +176,7 @@ dl{margin:0} dt{font-weight:700;margin-top:8px} dd{margin:0;color:var(--text2);m
       <span><i id="lg1c"></i><span id="lg1"></span></span>
       <span><i id="lg2c"></i><span id="lg2"></span></span>
     </div>
-    <p class="small" style="margin:8px 0 0">Jeder Strich ist ein Luftteilchen, seine Länge zeigt das Tempo. Dunkle Flächen sind ruhige Luft. Tippe auf eine freie Stelle, um einen Pacer zu setzen, und ziehe ihn mit dem Finger. Er rastet in 10-cm-Schritten ein. „Beste Varianten“ unter „Pacer“ zeigt dir die besten Aufstellungen mit so vielen Pacern. Das Raster zeigt Meter ab dir, die goldenen Linien laufen durch dich. Unter „Bild“ schaltest du ein feines 10-cm-Raster zu und die Luft aus, wenn du nur aufstellen willst. Bis zu zehn Pacer sind möglich. Du bist der goldene Läufer. Mit − rechts über den Reitern wird das Feld größer und die Darstellung kleiner: erst 4,8 × 9,6 m, dann das ganze Feld auf einen Blick. Mit + geht es zurück.</p>
+    <p class="small" style="margin:8px 0 0">Jeder Strich ist ein Luftteilchen, seine Länge zeigt das Tempo. Dunkle Flächen sind ruhige Luft. Tippe auf eine freie Stelle, um einen Pacer zu setzen, und ziehe ihn mit dem Finger. Er rastet in 10-cm-Schritten ein. Ziehst du ihn über den Rand hinaus, wechselt die App ins große Feld und setzt ihn dort ab. „Beste Varianten“ unter „Pacer“ zeigt dir die besten Aufstellungen mit so vielen Pacern. Das Raster zeigt Meter ab dir, die goldenen Linien laufen durch dich. Unter „Bild“ schaltest du ein feines 10-cm-Raster zu und die Luft aus, wenn du nur aufstellen willst. Bis zu zehn Pacer sind möglich. Du bist der goldene Läufer. Mit − rechts über den Reitern wird das Feld größer und die Darstellung kleiner: erst 4,8 × 9,6 m, dann das ganze Feld auf einen Blick. Mit + geht es zurück.</p>
   </section>
 
   <section class="panel" id="luft">
@@ -838,9 +838,12 @@ const minGap=w=>w<0.25?gapNow:w<0.45?0.5:w<0.6?0.3:0;
 const cm=v=>Math.round(v*100);
 // Liefert null, wenn q frei ist, sonst den Grund. skip = Index des Pacers, der gerade bewegt wird (−1 für einen neuen).
 let near=[], foul=[];   // near: wer der zuletzt geprüften Stelle zu nah ist (0 = du), foul: davon gerade orange markiert
-function check(q,skip,all=[me].concat(pacers)){
+// Außerhalb des Felds? Im kleinen Feld kann derselbe Platz im großen noch frei sein (draussen): dann wechselt die App beim Absetzen dorthin.
+const rand=(q,nx=NX,ny=NY)=>q.x<A+1||q.x>nx-A-2||q.y<B+14||q.y>ny-B-16;
+const draussen=q=>{const Z=SIZES[1]; return sizeIx===0&&rand(q)&&!rand({x:q.x-MX+Z.NX/2,y:q.y-MY+Z.MY},Z.NX,Z.NY);};
+function check(q,skip,all=[me].concat(pacers),weit=false){
   near=[]; let why=null;
-  if(q.x<A+1||q.x>NX-A-2||q.y<B+14||q.y>NY-B-16) return "ist der Rand des Felds.";
+  if(rand(q)&&!(weit&&draussen(q))) return "ist der Rand des Felds.";
   for(let i=0;i<all.length;i++){
     if(skip>=0&&i===skip+1) continue;
     const o=all[i], w=cm(Math.abs(o.x-q.x)*DX)/100, d=cm(Math.abs(o.y-q.y)*DX)/100, g=minGap(w);
@@ -894,7 +897,7 @@ function warn(t){const w=$("toast"); clearTimeout(warnT);   // Warnung als Banne
   if(t){w.textContent="⚠ "+t; w.classList.remove("info"); w.classList.add("show"); warnT=setTimeout(()=>warn(null),3500);}
   else {w.classList.remove("show"); foul=[];}}
 function tell(t){warn(t); const w=$("toast"); w.textContent=t; w.classList.add("info"); clearTimeout(warnT); warnT=setTimeout(()=>warn(null),Math.max(3500,60*t.length));}   // Mitteilung, keine Warnung
-function block(q,skip,btn){const r=pacers.length>=MAXP&&skip<0?"Höchstens "+MAXP+" Pacer.":check(q,skip);
+function block(q,skip,btn){const r=pacers.length>=MAXP&&skip<0?"Höchstens "+MAXP+" Pacer.":check(q,skip,undefined,true);
   if(r){const wo={nU:"Nach vorn ",nD:"Nach hinten ",nL:"Nach links ",nR:"Nach rechts "}[btn&&btn.id]||""; foul=near;
     warn(wo?wo+r:/^ist/.test(r)?"Rand des Felds erreicht.":r[0].toUpperCase()+r.slice(1));
     if(btn){btn.classList.remove("nope"); void btn.offsetWidth; btn.classList.add("nope");}}
@@ -902,7 +905,7 @@ function block(q,skip,btn){const r=pacers.length>=MAXP&&skip<0?"Höchstens "+MAX
   readout(); return !r;}
 function ui(){
   document.querySelectorAll("#presets button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===preset))); bestUI();
-  const s=pacers[sel];
+  const s=ghost||pacers[sel];
   if(s){const v=(MY-s.y)*DX, w=(s.x-MX)*DX;
     $("selInfo").textContent=de(Math.abs(v),2)+" m "+(v>=0?"vor":"hinter")+" dir, "+de(Math.abs(w),2)+" m "+(Math.abs(w)<0.005?"seitlich":w>0?"rechts":"links");}
   else $("selInfo").textContent=pacers.length?"Tippe einen Pacer an, um ihn zu wählen":"Kein Pacer im Feld";
@@ -928,6 +931,13 @@ const cell=ev=>{const r=cv.getBoundingClientRect();return [(ev.clientX-r.left)/r
 // Trefferfläche wächst mit, wenn das Feld klein dargestellt wird (mindestens 16 Bildpunkte Rand für den Finger)
 function hit(x,y){const pad=Math.max(4,16*NX/cv.getBoundingClientRect().width); let best=-1,bd=1e9;
   pacers.forEach((q,i)=>{const dx=Math.abs(q.x-x),dy=Math.abs(q.y-y); if(dx<A+pad&&dy<B+pad&&dx+dy<bd){bd=dx+dy;best=i;}}); return best;}
+var ghost=null;   // wird gerade ein Pacer über den Rand des kleinen Felds gezogen: sein neuer Platz (var: ui() liest es schon beim Aufbau)
+// Pacer i (oder einen neuen, i=-1) absetzen, notfalls im großen Feld
+function putAt(n,i){
+  const [d,w]=relM(n), weiter=draussen(n); if(weiter){setZoom(1); fieldMsg=0;}
+  const q=mk(d,w); if(i<0) i=pacers.push(q)-1; else {pacers[i].x=q.x; pacers[i].y=q.y;}
+  sel=i; preset=""; apply(); ui(); if(weiter){showAll(); tell("Großes Feld: Platz bis 3,6 m vor dir");}
+}
 let dragging=-1, moved=false, grab=null;   // grab: wo der Finger aufsetzte und wo der Pacer da stand
 cv.addEventListener("touchstart",ev=>{const t=ev.touches[0];if(hit(...cell(t))>=0)ev.preventDefault();},{passive:false});
 cv.addEventListener("touchmove",ev=>{if(dragging>=0)ev.preventDefault();},{passive:false});
@@ -935,22 +945,25 @@ cv.addEventListener("pointerdown",ev=>{const [x,y]=cell(ev);dragging=hit(x,y);mo
   if(dragging>=0){sel=dragging;grab={x,y,px:pacers[sel].x,py:pacers[sel].y};try{cv.setPointerCapture(ev.pointerId);}catch(e){}ui();}});
 cv.addEventListener("pointermove",ev=>{if(dragging<0)return;const [cx,cy]=cell(ev),q=pacers[dragging],dx=cx-grab.x,dy=cy-grab.y;
   if(!moved&&Math.hypot(dx,dy)*cv.getBoundingClientRect().width/NX<4) return;   // Zittern beim Antippen ist noch kein Ziehen
-  moved=true; const n={x:snap(grab.px+dx,MX),y:snap(grab.py+dy,MY),a:A,b:B};
-  if(n.x===q.x&&n.y===q.y) return;
-  if(block(n,dragging)){q.x=n.x;q.y=n.y;preset="";apply();ui();}});
-const drop=()=>{dragging=-1;};
+  // höchstens bis an den sichtbaren Bildrand, damit der Pacer beim Ziehen zu sehen bleibt
+  const lim=(v,o,a,b)=>snap(Math.max(a,Math.min(b,v)),o);
+  moved=true; const n={x:lim(grab.px+dx,MX,A-1,NX-A),y:lim(grab.py+dy,MY,B+1,NY-B-2),a:A,b:B};
+  if(n.x===q.x&&n.y===q.y){if(ghost){ghost=null;warn(null);ui();} return;}
+  if(!block(n,dragging)) return;
+  if(draussen(n)){ghost=n;ui();} else {ghost=null;putAt(n,dragging);}});
+const drop=ev=>{const g=ghost, i=dragging; dragging=-1; if(!g) return; ghost=null; if(ev.type==="pointerup") putAt(g,i); else ui();};
 cv.addEventListener("pointerup",drop); cv.addEventListener("pointercancel",drop);
 cv.addEventListener("click",ev=>{if(moved){moved=false;return;}const [x,y]=cell(ev);const h=hit(x,y);
   if(h>=0){sel=h;showTab("pacer");ui();return;}
   const n={x:snap(x,MX),y:snap(y,MY),a:A,b:B};
-  if(block(n,-1)){pacers.push(n);sel=pacers.length-1;preset="";apply();showTab("pacer");ui();}});
+  if(block(n,-1)){showTab("pacer");putAt(n,-1);}});
 const snap=(v,o)=>o+Math.round((v-o)*DX*10)/10/DX;      // auf volle 10 cm Abstand zu dir
 function nudge(dx,dy,btn){const q=pacers[sel];if(!q)return;
   const at=k=>({x:dx?snap(q.x+dx*k*0.1/DX,MX):q.x,y:dy?snap(q.y+dy*k*0.1/DX,MY):q.y,a:A,b:B}); let n=at(1);
   // Studienknöpfe stehen teils enger als die Regel (1,2 m). Mit einzelnen 10-cm-Schritten käme der Pacer dort nie heraus,
   // deshalb springt der Pfeil auf den ersten erlaubten Platz in seiner Richtung.
   if(check(q,sel)) for(let k=2;k<=6&&check(n,sel);k++) if(!check(at(k),sel)) n=at(k);
-  if(block(n,sel,btn)){q.x=n.x;q.y=n.y;preset="";apply();ui();}}
+  if(block(n,sel,btn)) putAt(n,sel);}
 $("nU").onclick=()=>nudge(0,-1,$("nU")); $("nD").onclick=()=>nudge(0,1,$("nD")); $("nL").onclick=()=>nudge(-1,0,$("nL")); $("nR").onclick=()=>nudge(1,0,$("nR"));
 // ---- Beste Varianten ------------------------------------------------------
 // Welche Aufstellung die beste ist, hängt nur von der Zahl der Pacer und vom Mindestabstand ab. Deshalb ist die Rangliste vorab gerechnet (BEST), die App sucht nicht mehr selbst.
@@ -1163,7 +1176,7 @@ function draw(k){
   drawScale();
   // Läufer
   [me].concat(pacers).forEach((q,i)=>{
-    const X=q.x*S, Y=q.y*S;
+    const X=q.x*S, Y=q.y*S; if(ghost&&i-1===dragging){ctx.globalAlpha=0.3; ctx.fillStyle="#aab8c8"; ctx.beginPath(); ctx.ellipse(X,Y,q.a*S,q.b*S,0,0,7); ctx.fill(); ctx.globalAlpha=1; return;}
     ctx.fillStyle=i===0?"#dba84a":"#aab8c8"; ctx.beginPath(); ctx.ellipse(X,Y,q.a*S,q.b*S,0,0,7); ctx.fill();
     ctx.fillStyle=i===0?"#8a6410":"#6c7c8e"; ctx.beginPath(); ctx.arc(X,Y,3.3*S,0,7); ctx.fill();
     if(foul.includes(i)){ctx.strokeStyle="#ff9a4d";ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(X,Y,q.a*S+8,q.b*S+8,0,0,7);ctx.stroke();}
@@ -1172,6 +1185,8 @@ function draw(k){
       ctx.font="700 "+((i===0?13:11)/cssScale)+"px system-ui,sans-serif";ctx.textAlign="center";ctx.fillStyle=i===0?"#f3c86a":"#e8edf3";   // du in Gold und etwas größer
       ctx.fillText((Math.round(p)===0?"±":p>0?"+":"−")+Math.abs(p).toFixed(0)+" %",X,Y-q.b*S-12);}
   });
+  if(ghost){const X=ghost.x*S, Y=ghost.y*S; ctx.fillStyle="#aab8c8"; ctx.beginPath(); ctx.ellipse(X,Y,A*S,B*S,0,0,7); ctx.fill(); ctx.fillStyle="#6c7c8e"; ctx.beginPath(); ctx.arc(X,Y,3.3*S,0,7); ctx.fill();
+    ctx.strokeStyle="#fff"; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(X,Y,A*S+7,B*S+7,0,0,7); ctx.stroke();}
 }
 
 // Raster in Metern, Nullpunkt bist du. Linien und Schrift behalten auf dem Bildschirm ihre Größe, egal wie groß das Feld ist.
